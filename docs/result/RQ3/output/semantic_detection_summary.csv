@@ -1,0 +1,4 @@
+Semantic Rule,Total Records,Keyword Matched,Keyword Missed,Matched Error,Matched Failed,Matched Failure
+OOM Killer,10404,0,10404,0,0,0
+SSH/PAM Authentication Failure,3934,3923,11,0,0,3923
+rpc.statd Special Logs,20,20,0,20,0,0

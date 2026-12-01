@@ -61,35 +61,21 @@ Matches](output/figure2_keyword_overlap.png)
 
 ### 3.3 代表性日誌案例
 
-  -----------------------------------------------------------------------------------------------------------
-  關鍵字           Process            代表性日誌內容                                                 出現次數
-  ---------------- ------------------ ------------------------------------------------- ---------------------
-  `error`          `rpc.statd`        `gethostbyname error for ...`（含特殊格式字串）                      20
+| 關鍵字 | Process | 代表性日誌內容 | 出現次數 |
+|---|---|---|---:|
+| `error` | `rpc.statd` | `gethostbyname error for ...`（含特殊格式字串） | 20 |
+| `error` | `rsyncd` | `rsync protocol data stream error` | 1 |
+| `failed` | `klogind` | `Kerberos authentication failed` | 25 |
+| `failed` | `klogind` | `Authentication failed ... Software caused connection abort` | 15 |
+| `failed` | `xinetd` | `bind failed (Address already in use)` | 8 |
+| `failed` | `mdmpd` | `mdmpd failed` | 8 |
+| `failed` | `xinetd` | `Service telnet failed to start and is deactivated` | 8 |
+| `failed` | `kernel` | `cdrom: open failed` | 8 |
+| `failed` | `kernel` | `register_security failed` | 8 |
+| `failure` | `sshd(pam_unix)` | `SSH/PAM authentication failure` | 3,923* |
+| `failure` | `kernel` | `httpd: page allocation failure` | 44 |
 
-  `error`          `rsyncd`           rsync protocol data stream error                                      1
-
-  `failed`         `klogind`          Kerberos authentication failed                                       25
-
-  `failed`         `klogind`          Authentication failed ... Software caused                            15
-                                      connection abort                                  
-
-  `failed`         `xinetd`           bind failed (Address already in use)                                  8
-
-  `failed`         `mdmpd`            mdmpd failed                                                          8
-
-  `failed`         `xinetd`           Service telnet failed to start and is deactivated                     8
-
-  `failed`         `kernel`           cdrom: open failed                                                    8
-
-  `failed`         `kernel`           register_security failed                                              8
-
-  `failure`        `sshd(pam_unix)`   SSH/PAM authentication failure                                  3,923\*
-
-  `failure`        `kernel`           httpd: page allocation failure                                       44
-  -----------------------------------------------------------------------------------------------------------
-
-\* 3,923 是 `sshd(pam_unix)` 這個 Process
-的全部命中紀錄數，不是單一日誌模板的數量。
+註：* 3,923 為 `sshd(pam_unix)` Process 的紀錄數量，不代表單一日誌模板出現 3,923 次。
 
 **`error`：** 共找到 21 筆紀錄，其中 20 筆來自 `rpc.statd`，訊息包含
 `%8x`、`%hn` 及大量 `\220`
