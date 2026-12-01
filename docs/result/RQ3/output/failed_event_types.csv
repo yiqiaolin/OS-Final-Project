@@ -1,0 +1,27 @@
+﻿process,message,record_count
+klogind,Kerberos authentication failed ,25
+klogind,Authentication failed from 163.27.187.39 (163.27.187.39): Software caused connection abort ,15
+xinetd,bind failed (Address already in use (errno = 98)). service = telnet,8
+mdmpd,mdmpd failed,8
+xinetd,Service telnet failed to start and is deactivated.,8
+klogind,Authentication failed from 163.27.187.39 (163.27.187.39): Permission denied in replay cache code ,8
+kernel,cdrom: open failed.,8
+kernel,"There is already a security framework initialized, register_security failed.",8
+sendmail,sendmail shutdown failed,5
+sendmail,sm-client shutdown failed,3
+klogind,Authentication failed from 81.181.213.88 (88-213-181-81-cable.canals.ro): Software caused connection abort ,2
+mysqld,Stopping MySQL:  failed,2
+login,"FAILED LOGIN 2 FROM (null) FOR , Authentication failure",2
+named,named shutdown failed,2
+xfs,xfs shutdown failed,1
+portmap,portmap shutdown failed,1
+nfslock,rpc.statd shutdown failed,1
+FreeWnn,jserver shutdown failed,1
+messagebus,messagebus shutdown failed,1
+login,"FAILED LOGIN SESSION FROM (null) FOR root, Authentication failure",1
+PAM-rootok,"pam_check_access failed, user does not have proper access: system_u:system_r:kernel_t",1
+login,"FAILED LOGIN 2 FROM (null) FOR nf, Authentication failure",1
+login,"FAILED LOGIN 1 FROM (null) FOR root, Authentication failure",1
+login,"FAILED LOGIN 1 FROM (null) FOR   , Authentication failure",1
+login,"FAILED LOGIN 1 FROM (null) FOR    , Authentication failure",1
+login,"FAILED LOGIN 3 FROM (null) FOR root, Authentication failure",1

@@ -1,0 +1,8 @@
+﻿matched_keywords,record_count
+failure,4024
+failed,108
+failed + failure,8
+error,21
+error + failure,0
+error + failed,0
+error + failed + failure,0

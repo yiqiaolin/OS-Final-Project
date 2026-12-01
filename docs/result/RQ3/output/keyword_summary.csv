@@ -1,0 +1,4 @@
+﻿keyword,matched_records,unique_records,overlapping_records,percentage_of_all_logs
+error,21,21,0,0.0822
+failed,116,108,8,0.454
+failure,4032,4024,8,15.7814
