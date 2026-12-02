@@ -1,0 +1,16 @@
+﻿process,template,count,percentage
+kernel,Out of Memory: Killed process <NUM> (httpd).,8903,34.82
+sshd(pam_unix),authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> user=root,1597,6.25
+kernel,Out of Memory: Killed process <NUM> (python).,1153,4.51
+sshd(pam_unix),check pass; user unknown,888,3.47
+sshd(pam_unix),authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP>,452,1.77
+sshd(pam_unix),authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> user=test,242,0.95
+su(pam_unix),session closed for user news,231,0.9
+su(pam_unix),session opened for user cyrus by (uid=<NUM>),231,0.9
+logrotate,ALERT exited abnormally with [<NUM>],231,0.9
+su(pam_unix),session closed for user cyrus,231,0.9
+su(pam_unix),session opened for user news by (uid=<NUM>),231,0.9
+kernel,Out of Memory: Killed process <NUM> (sendmail).,230,0.9
+ftpd,connection from <IP> (dslb-<NUM>-<NUM>-<NUM>-<NUM>.pools.arcor-ip.net) at Sat Nov <NUM> <NUM>:<NUM>:<NUM> <NUM>,189,0.74
+named,"listening on IPv4 interface eth0:<NUM>, <IP>#<NUM>",176,0.69
+kernel,[<<NUM>>] do_page_fault+<HEX>/<HEX>,175,0.68
