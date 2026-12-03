@@ -1,6 +1,6 @@
 ﻿minute,message_type,count
-08-29 07:23,SSH Authentication Failure,50
-06-30 20:53,Kerberos Authentication Failure,23
 06-30 20:53,Connection Abort,15
+06-30 20:53,Kerberos Authentication Failure,23
 06-30 20:53,Replay Cache Permission Denied,8
 07-10 16:02,SSH Authentication Failure,46
+08-29 07:23,SSH Authentication Failure,50
