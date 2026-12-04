@@ -1,0 +1,225 @@
+﻿window_id,start,end,duration_buckets,total_logs,peak_per_bucket,top_processes,top_events
+0,2005-06-09 06:06:00,2005-06-09 06:08:00,2,304,245,"{'kernel': 183, 'udev': 45, 'smartd': 10}","{'kernel: NET: Registered protocol family <NUM>': 6, ""udev: creating device node '/udev/vcs1'"": 2}"
+1,2005-06-09 10:07:00,2005-06-09 10:08:00,1,30,30,{'named': 30},"{'named: listening on IPv4 interface eth0:<NUM>, <IP>#<NUM>': 22, 'named: starting BIND <NUM>.<NUM>.<NUM> -u named -t /var/named/chroot': 1}"
+2,2005-06-10 11:31:00,2005-06-10 11:33:00,2,295,213,"{'kernel': 181, 'udev': 37, 'smartd': 10}","{'kernel: NET: Registered protocol family <NUM>': 6, ""udev: creating device node '/udev/vcs3'"": 2}"
+3,2005-06-10 15:32:00,2005-06-10 15:33:00,1,30,30,{'named': 30},"{'named: listening on IPv4 interface eth0:<NUM>, <IP>#<NUM>': 22, 'named: starting BIND <NUM>.<NUM>.<NUM> -u named -t /var/named/chroot': 1}"
+4,2005-06-11 03:28:00,2005-06-11 03:29:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Sat Jun <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+5,2005-06-11 09:46:00,2005-06-11 09:47:00,1,20,20,{'sshd(pam_unix)': 20},{'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=unknown.sagonet.net  user=root': 20}
+6,2005-06-12 00:07:00,2005-06-12 00:08:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Sun Jun <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+7,2005-06-12 14:10:00,2005-06-12 14:11:00,1,26,26,{'sshd(pam_unix)': 26},"{'sshd(pam_unix): check pass; user unknown': 13, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 13}"
+8,2005-06-13 02:01:00,2005-06-13 02:02:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (mail.net-star.com.tw) at Mon Jun <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+9,2005-06-13 09:09:00,2005-06-13 09:10:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (host-<NUM>.STSK.macomnet.net) at Mon Jun <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+10,2005-06-13 12:49:00,2005-06-13 12:50:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (<NUM>-<NUM>.<NUM>-<NUM>.tampabay.res.rr.com) at Mon Jun <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+11,2005-06-13 15:03:00,2005-06-13 15:04:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 10}"
+12,2005-06-13 20:13:00,2005-06-13 20:14:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=under-eepc58.kaist.ac.kr ': 10}"
+13,2005-06-14 15:14:00,2005-06-14 15:15:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 10}"
+14,2005-06-15 12:12:00,2005-06-15 12:13:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 10}"
+15,2005-06-15 14:53:00,2005-06-15 14:54:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<NUM>.ctinets.com ': 10}"
+16,2005-06-18 01:30:00,2005-06-18 01:31:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=adsl-<NUM>-<NUM>-<NUM>-<NUM>.dsl.ksc2mo.swbell.net ': 10}"
+17,2005-06-20 09:20:00,2005-06-20 09:21:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 10}"
+18,2005-06-22 04:30:00,2005-06-22 04:31:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=ip-<NUM>-<NUM>-<NUM>-<NUM>.ip.secureserver.net ': 10}"
+19,2005-06-22 13:16:00,2005-06-22 13:17:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Wed Jun <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+20,2005-06-25 04:41:00,2005-06-25 04:42:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=massive.merukuru.org ': 10}"
+21,2005-06-29 03:22:00,2005-06-29 03:23:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Wed Jun <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+22,2005-06-29 10:48:00,2005-06-29 10:49:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Wed Jun <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+23,2005-06-30 20:53:00,2005-06-30 20:54:00,1,46,46,{'klogind': 46},"{'klogind: Kerberos authentication failed ': 23, 'klogind: Authentication failed from <IP> (<IP>): Software caused connection abort ': 15}"
+24,2005-06-30 22:16:00,2005-06-30 22:17:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): session opened for user test by (uid=<NUM>)': 10, 'sshd(pam_unix): session closed for user test': 10}"
+25,2005-07-01 07:57:00,2005-07-01 07:58:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Fri Jul  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+26,2005-07-02 04:15:00,2005-07-02 04:16:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=zummit.com ': 10}"
+27,2005-07-03 10:05:00,2005-07-03 10:06:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (dsl-Chn-static-<IP>.touchtelindia.net) at Sun Jul  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+28,2005-07-03 23:16:00,2005-07-03 23:17:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (<IP>.sh.interxion.inode.at) at Sun Jul  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+29,2005-07-04 12:52:00,2005-07-04 12:53:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (adsl-<NUM>-<NUM>-<NUM>-<NUM>.dsl.mtry01.pacbell.net) at Mon Jul  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+30,2005-07-05 13:52:00,2005-07-05 13:53:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Tue Jul  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+31,2005-07-06 18:00:00,2005-07-06 18:01:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Wed Jul  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+32,2005-07-09 11:35:00,2005-07-09 11:36:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Sat Jul  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+33,2005-07-09 12:59:00,2005-07-09 13:00:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Sat Jul  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+34,2005-07-09 22:53:00,2005-07-09 22:54:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (host129.<NUM>.<NUM>.<NUM>.maximumasp.com) at Sat Jul  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+35,2005-07-10 03:55:00,2005-07-10 03:56:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Sun Jul <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+36,2005-07-10 07:24:00,2005-07-10 07:25:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (dsl-<NUM>-<NUM>-<NUM>-<NUM>.arcor-ip.net) at Sun Jul <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+37,2005-07-10 13:17:00,2005-07-10 13:18:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Sun Jul <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+38,2005-07-10 16:02:00,2005-07-10 16:03:00,1,46,46,{'sshd(pam_unix)': 46},{'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP>  user=root': 46}
+39,2005-07-15 23:42:00,2005-07-15 23:43:00,1,22,22,{'ftpd': 22},{'ftpd: connection from <IP> () at Fri Jul <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 22}
+40,2005-07-16 08:14:00,2005-07-16 08:15:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Sat Jul <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+41,2005-07-17 08:06:00,2005-07-17 08:07:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Sun Jul <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+42,2005-07-17 12:30:00,2005-07-17 12:31:00,1,21,21,{'ftpd': 21},{'ftpd: connection from <IP> (host8.topspot.net) at Sun Jul <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 21}
+43,2005-07-17 15:09:00,2005-07-17 15:10:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (dsl-Chn-static-<IP>.touchtelindia.net) at Sun Jul <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+44,2005-07-17 21:23:00,2005-07-17 21:24:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (<NUM>-<NUM>-<NUM>-<NUM>.dsl.in-addr.zen.co.uk) at Sun Jul <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+45,2005-07-17 23:21:00,2005-07-17 23:22:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (<NUM>-<NUM>-<NUM>-<NUM>.dsl.in-addr.zen.co.uk) at Sun Jul <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+46,2005-07-18 03:26:00,2005-07-18 03:27:00,1,21,21,{'ftpd': 21},{'ftpd: connection from <IP> () at Mon Jul <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 21}
+47,2005-07-18 23:01:00,2005-07-18 23:02:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<NUM>-<NUM>-<NUM>-<NUM>.ebix.net.tw ': 10}"
+48,2005-07-21 09:04:00,2005-07-21 09:05:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Thu Jul <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+49,2005-07-22 09:27:00,2005-07-22 09:28:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Fri Jul <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+50,2005-07-22 19:29:00,2005-07-22 19:30:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Fri Jul <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+51,2005-07-24 02:38:00,2005-07-24 02:39:00,1,25,25,{'ftpd': 25},"{'ftpd: connection from <IP> () at Sun Jul <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23, 'ftpd: ANONYMOUS FTP LOGIN FROM <IP>,  (anonymous)': 2}"
+52,2005-07-25 06:39:00,2005-07-25 06:40:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Mon Jul <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+53,2005-07-26 05:47:00,2005-07-26 05:48:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Tue Jul <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+54,2005-07-27 14:41:00,2005-07-27 14:44:00,3,295,170,"{'kernel': 181, 'udev': 37, 'smartd': 10}","{'kernel: NET: Registered protocol family <NUM>': 6, ""udev: creating device node '/udev/vcsa6'"": 2}"
+55,2005-07-27 18:42:00,2005-07-27 18:43:00,1,30,30,{'named': 30},"{'named: listening on IPv4 interface eth0:<NUM>, <IP>#<NUM>': 22, 'named: starting BIND <NUM>.<NUM>.<NUM> -u named -t /var/named/chroot': 1}"
+56,2005-08-02 00:41:00,2005-08-02 00:42:00,1,21,21,{'ftpd': 21},{'ftpd: connection from <IP> () at Tue Aug  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 21}
+57,2005-08-02 05:53:00,2005-08-02 05:54:00,1,32,32,{'sshd(pam_unix)': 32},"{'sshd(pam_unix): check pass; user unknown': 16, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 16}"
+58,2005-08-03 06:20:00,2005-08-03 06:21:00,1,22,22,{'ftpd': 22},{'ftpd: connection from <IP> () at Wed Aug  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 22}
+59,2005-08-04 07:00:00,2005-08-04 07:01:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=arx58.internetdsl.tpnet.pl ': 10}"
+60,2005-08-07 06:52:00,2005-08-07 06:53:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (host190-<NUM>.pool8253.interbusiness.it) at Sun Aug  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+61,2005-08-07 21:36:00,2005-08-07 21:37:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (p508B53BA.dip.t-dialin.net) at Sun Aug  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+62,2005-08-09 19:19:00,2005-08-09 19:20:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Tue Aug  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+63,2005-08-16 03:59:00,2005-08-16 04:00:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (iis.willowtec.com) at Tue Aug <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+64,2005-08-17 03:39:00,2005-08-17 03:40:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Wed Aug <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+65,2005-08-19 00:14:00,2005-08-19 00:15:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (klik18.klik.bydgoszcz.pl) at Fri Aug <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+66,2005-08-22 03:48:00,2005-08-22 03:49:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (host-<NUM>-<NUM>-<NUM>-<NUM>.apid.com) at Mon Aug <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+67,2005-08-22 14:42:00,2005-08-22 14:43:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=srv2.alfahost.nl ': 10}"
+68,2005-08-23 08:28:00,2005-08-23 08:29:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (host181-<NUM>.pool8255.interbusiness.it) at Tue Aug <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+69,2005-08-23 12:41:00,2005-08-23 12:42:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 10}"
+70,2005-08-27 13:03:00,2005-08-27 13:04:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=s010600112fb9bd72.vf.shawcable.net ': 10}"
+71,2005-08-27 13:40:00,2005-08-27 13:41:00,1,22,22,{'ftpd': 22},{'ftpd: connection from <IP> () at Sat Aug <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 22}
+72,2005-08-27 15:56:00,2005-08-27 15:57:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 10}"
+73,2005-08-27 18:15:00,2005-08-27 18:16:00,1,21,21,{'ftpd': 21},{'ftpd: connection from <IP> (ip-<NUM>-<NUM>-<NUM>-<NUM>.evc.net) at Sat Aug <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 21}
+74,2005-08-28 02:06:00,2005-08-28 02:07:00,1,20,20,{'ftpd': 20},{'ftpd: connection from <IP> (ip-<NUM>-<NUM>-<NUM>-<NUM>.evc.net) at Sun Aug <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 20}
+75,2005-08-28 09:59:00,2005-08-28 10:00:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (<NUM>.fln.virtua.com.br) at Sun Aug <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+76,2005-08-29 07:22:00,2005-08-29 07:24:00,2,80,50,{'sshd(pam_unix)': 80},{'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP>  user=root': 80}
+77,2005-08-31 05:33:00,2005-08-31 05:34:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Wed Aug <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+78,2005-08-31 19:10:00,2005-08-31 19:11:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 10}"
+79,2005-09-02 20:49:00,2005-09-02 20:50:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Fri Sep  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+80,2005-09-04 10:31:00,2005-09-04 10:32:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 10}"
+81,2005-09-05 07:21:00,2005-09-05 07:22:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Mon Sep  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+82,2005-09-06 16:03:00,2005-09-06 16:04:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (static-<NUM>-<NUM>-<NUM>-<NUM>.nwrk.east.verizon.net) at Tue Sep  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+83,2005-09-07 04:23:00,2005-09-07 04:24:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (mail2.systemsevolution.com) at Wed Sep  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+84,2005-09-07 10:57:00,2005-09-07 10:58:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (mail2.systemsevolution.com) at Wed Sep  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+85,2005-09-12 07:41:00,2005-09-12 07:42:00,1,24,24,{'sshd(pam_unix)': 24},"{'sshd(pam_unix): check pass; user unknown': 12, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 12}"
+86,2005-09-13 11:02:00,2005-09-13 11:03:00,1,21,21,{'ftpd': 21},{'ftpd: connection from <IP> () at Tue Sep <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 21}
+87,2005-09-15 17:30:00,2005-09-15 17:31:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (<NUM>-<NUM>-<NUM>-<NUM>.dsl.telesp.net.br) at Thu Sep <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+88,2005-09-15 18:30:00,2005-09-15 18:31:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (host26-<NUM>.pool81112.interbusiness.it) at Thu Sep <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+89,2005-09-19 05:57:00,2005-09-19 05:59:00,2,294,229,"{'kernel': 181, 'udev': 37, 'smartd': 10}","{'kernel: NET: Registered protocol family <NUM>': 6, ""udev: creating device node '/udev/vcsa4'"": 2}"
+90,2005-09-19 09:58:00,2005-09-19 09:59:00,1,30,30,{'named': 30},"{'named: listening on IPv4 interface eth0:<NUM>, <IP>#<NUM>': 22, 'named: starting BIND <NUM>.<NUM>.<NUM> -u named -t /var/named/chroot': 1}"
+91,2005-09-22 15:57:00,2005-09-22 15:58:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (l03m-<NUM>-<NUM>-<NUM>-<NUM>.d4.club-internet.fr) at Thu Sep <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+92,2005-09-22 19:26:00,2005-09-22 19:27:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (pc3.digi-aube-unet.ocn.ne.jp) at Thu Sep <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+93,2005-09-22 22:41:00,2005-09-22 22:42:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (l03m-<NUM>-<NUM>-<NUM>-<NUM>.d4.club-internet.fr) at Thu Sep <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+94,2005-09-23 14:08:00,2005-09-23 14:09:00,1,24,24,"{'telnetd': 23, 'snmpd': 1}","{'telnetd: ttloop:  peer died: Invalid or incomplete multibyte or wide character': 23, 'snmpd: Received SNMP packet(s) from <IP> ': 1}"
+95,2005-09-25 14:06:00,2005-09-25 14:07:00,1,31,31,{'sshd(pam_unix)': 31},{'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP>  user=root': 31}
+96,2005-09-25 14:16:00,2005-09-25 14:17:00,1,24,24,{'sshd(pam_unix)': 24},{'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP>  user=root': 24}
+97,2005-09-27 15:51:00,2005-09-27 15:52:00,1,21,21,{'ftpd': 21},{'ftpd: connection from <IP> (p54A0B08D.dip0.t-ipconnect.de) at Tue Sep <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 21}
+98,2005-09-28 09:08:00,2005-09-28 09:13:00,5,355,204,"{'kernel': 180, 'udev': 57, 'smartd': 13}","{'kernel: NET: Registered protocol family <NUM>': 6, ""udev: creating device node '/udev/vcs7'"": 2}"
+99,2005-09-28 13:09:00,2005-09-28 13:10:00,1,26,26,{'named': 26},"{'named: no longer listening on <IP>#<NUM>': 24, 'named: shutting down': 1}"
+100,2005-09-28 13:12:00,2005-09-28 13:13:00,1,30,30,{'named': 30},"{'named: listening on IPv4 interface eth0:<NUM>, <IP>#<NUM>': 22, 'named: starting BIND <NUM>.<NUM>.<NUM> -u named -t /var/named/chroot': 1}"
+101,2005-09-29 18:20:00,2005-09-29 18:21:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<NUM>-<NUM>-<NUM>-<NUM>.hinet-ip.hinet.net ': 10}"
+102,2005-10-01 06:24:00,2005-10-01 06:25:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Sat Oct  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+103,2005-10-01 06:50:00,2005-10-01 06:51:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=llekm-static-<IP>.vsnl.net.in ': 10}"
+104,2005-10-01 07:07:00,2005-10-01 07:08:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Sat Oct  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+105,2005-10-03 17:52:00,2005-10-03 17:53:00,1,26,26,{'sshd(pam_unix)': 26},"{'sshd(pam_unix): check pass; user unknown': 13, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=secure.vision-xxl.com ': 13}"
+106,2005-10-04 05:20:00,2005-10-04 05:21:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=ponteix.ssd.sk.ca ': 10}"
+107,2005-10-04 06:40:00,2005-10-04 06:41:00,1,38,38,{'sshd(pam_unix)': 38},"{'sshd(pam_unix): check pass; user unknown': 19, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=secure.vision-xxl.com ': 19}"
+108,2005-10-07 03:12:00,2005-10-07 03:13:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Fri Oct  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+109,2005-10-08 13:17:00,2005-10-08 13:18:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=test.mtc.ntnu.edu.tw ': 10}"
+110,2005-10-08 22:31:00,2005-10-08 22:32:00,1,21,21,{'ftpd': 21},{'ftpd: connection from <IP> () at Sat Oct  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 21}
+111,2005-10-12 21:52:00,2005-10-12 21:53:00,1,39,39,{'ftpd': 39},{'ftpd: connection from <IP> () at Wed Oct <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 39}
+112,2005-10-14 01:52:00,2005-10-14 01:53:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (p549A68CF.dip.t-dialin.net) at Fri Oct <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+113,2005-10-14 13:15:00,2005-10-14 13:16:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 10}"
+114,2005-10-15 15:50:00,2005-10-15 15:51:00,1,40,40,{'sshd(pam_unix)': 40},{'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP>  user=root': 40}
+115,2005-10-16 12:31:00,2005-10-16 12:32:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Sun Oct <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+116,2005-10-16 21:24:00,2005-10-16 21:25:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<NUM>-<NUM>-<NUM>-<NUM>.saransk.ru ': 10}"
+117,2005-10-17 08:03:00,2005-10-17 08:04:00,1,22,22,{'ftpd': 22},{'ftpd: connection from <IP> () at Mon Oct <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 22}
+118,2005-10-21 00:55:00,2005-10-21 00:56:00,1,21,21,{'ftpd': 21},{'ftpd: connection from <IP> (p549E7BA5.dip.t-dialin.net) at Fri Oct <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 21}
+119,2005-10-21 09:52:00,2005-10-21 09:53:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (p5785FD9E.dip0.t-ipconnect.de) at Fri Oct <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+120,2005-10-23 01:21:00,2005-10-23 01:22:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=vit94-<NUM>-<NUM>-<NUM>-<NUM>-<NUM>.fbx.proxad.net ': 10}"
+121,2005-10-25 10:06:00,2005-10-25 10:11:00,5,364,184,"{'kernel': 180, 'udev': 57, 'smartd': 13}","{'kernel: NET: Registered protocol family <NUM>': 6, ""udev: creating device node '/udev/vcs3'"": 2}"
+122,2005-10-25 14:07:00,2005-10-25 14:08:00,1,26,26,{'named': 26},"{'named: no longer listening on <IP>#<NUM>': 24, 'named: shutting down': 1}"
+123,2005-10-25 14:09:00,2005-10-25 14:10:00,1,30,30,{'named': 30},"{'named: listening on IPv4 interface eth0:<NUM>, <IP>#<NUM>': 22, 'named: starting BIND <NUM>.<NUM>.<NUM> -u named -t /var/named/chroot': 1}"
+124,2005-11-05 06:40:00,2005-11-05 06:45:00,5,176,46,{'ftpd': 176},{'ftpd: connection from <IP> (dslb-<NUM>-<NUM>-<NUM>-<NUM>.pools.arcor-ip.net) at Sat Nov  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 176}
+125,2005-11-07 07:54:00,2005-11-07 07:55:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (ASte-Genev-Bois-<NUM>-<NUM>-<NUM>-<NUM>.w82-<NUM>.abo.wanadoo.fr) at Mon Nov  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+126,2005-11-07 15:26:00,2005-11-07 15:27:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Mon Nov  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+127,2005-11-08 10:56:00,2005-11-08 10:57:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (p549A6259.dip.t-dialin.net) at Tue Nov  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+128,2005-11-10 08:12:00,2005-11-10 08:13:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=ridsdale.plus.com ': 10}"
+129,2005-11-11 08:45:00,2005-11-11 08:46:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Fri Nov <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+130,2005-11-12 12:21:00,2005-11-12 12:22:00,1,21,21,{'ftpd': 21},{'ftpd: connection from <IP> (merton.whererwerunning.com) at Sat Nov <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 21}
+131,2005-11-12 23:54:00,2005-11-12 23:55:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=ns.cs-net.cz ': 10}"
+132,2005-11-14 13:07:00,2005-11-14 13:08:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (dslb-<NUM>-<NUM>-<NUM>-<NUM>.pools.arcor-ip.net) at Mon Nov <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+133,2005-11-14 20:33:00,2005-11-14 20:34:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=mail.ntsec.gov.tw ': 10}"
+134,2005-11-14 20:48:00,2005-11-14 20:49:00,1,20,20,{'ftpd': 20},{'ftpd: connection from <IP> (e182021189.adsl.alicedsl.de) at Mon Nov <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 20}
+135,2005-11-15 05:42:00,2005-11-15 05:43:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<NUM>-<NUM>.adsl.lpoy.dnainternet.fi ': 10}"
+136,2005-11-17 14:28:00,2005-11-17 14:29:00,1,24,24,{'sshd(pam_unix)': 24},{'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP>  user=root': 24}
+137,2005-11-18 00:12:00,2005-11-18 00:13:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 10}"
+138,2005-11-18 10:40:00,2005-11-18 10:41:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=adsl-dynamic-pool-xxx.fpt.vn ': 10}"
+139,2005-11-18 11:10:00,2005-11-18 11:11:00,1,21,21,{'sshd(pam_unix)': 21},{'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP>  user=root': 21}
+140,2005-11-19 11:36:00,2005-11-19 11:37:00,1,20,20,{'sshd(pam_unix)': 20},{'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=pc180-<NUM>.nttu.edu.tw  user=root': 20}
+141,2005-11-19 11:52:00,2005-11-19 11:53:00,1,26,26,{'sshd(pam_unix)': 26},{'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=pc180-<NUM>.nttu.edu.tw  user=root': 26}
+142,2005-11-21 12:41:00,2005-11-21 12:42:00,1,26,26,{'kernel': 26},"{'kernel: httpd: page allocation failure. order:<NUM>, mode:0xd2': 2, 'kernel: Call Trace:': 2}"
+143,2005-11-22 07:35:00,2005-11-22 07:37:00,2,82,62,{'kernel': 82},"{'kernel: [<0212ebf3>] __alloc_pages+0x274/0x281': 4, 'kernel: Call Trace:': 4}"
+144,2005-11-22 09:25:00,2005-11-22 09:27:00,2,64,35,{'kernel': 64},"{'kernel: [<<NUM>>] do_page_fault+0x0/0x446': 6, 'kernel: httpd: page allocation failure. order:<NUM>, mode:0xd2': 3}"
+145,2005-11-22 09:31:00,2005-11-22 09:32:00,1,59,59,{'kernel': 59},"{'kernel: Out of Memory: Killed process <NUM> (httpd).': 3, 'kernel: Call Trace:': 3}"
+146,2005-11-22 09:35:00,2005-11-22 09:37:00,2,55,30,{'kernel': 55},"{'kernel: Call Trace:': 4, 'kernel: httpd: page allocation failure. order:<NUM>, mode:0x1d2': 4}"
+147,2005-11-22 12:25:00,2005-11-22 12:26:00,1,25,25,{'kernel': 25},"{'kernel: Out of Memory: Killed process <NUM> (httpd).': 2, 'kernel: Call Trace:': 2}"
+148,2005-11-22 14:31:00,2005-11-22 14:33:00,2,218,127,{'kernel': 218},"{'kernel: [<<NUM>>] do_page_fault+0x0/0x446': 16, 'kernel: [<0212ebf3>] __alloc_pages+0x274/0x281': 13}"
+149,2005-11-22 17:26:00,2005-11-22 17:27:00,1,43,43,{'kernel': 43},"{'kernel: [<<NUM>>] follow_page+0xda/0xe5': 2, 'kernel: [<0213f1ba>] rw_vm+0x1ce/0x1ea': 2}"
+150,2005-11-22 19:25:00,2005-11-22 19:27:00,2,87,66,{'kernel': 87},"{'kernel: [<<NUM>>] do_page_fault+0x0/0x446': 6, 'kernel: Call Trace:': 5}"
+151,2005-11-23 06:16:00,2005-11-23 06:17:00,1,27,27,"{'sshd(pam_unix)': 20, 'kernel': 7}","{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 10}"
+152,2005-11-23 08:16:00,2005-11-23 08:17:00,1,63,63,{'kernel': 63},"{'kernel: [<<NUM>>] do_page_fault+0x0/0x446': 5, 'kernel: Call Trace:': 3}"
+153,2005-11-23 08:21:00,2005-11-23 08:22:00,1,40,40,{'kernel': 40},"{'kernel: httpd: page allocation failure. order:<NUM>, mode:0xd2': 3, 'kernel: Call Trace:': 3}"
+154,2005-11-23 13:41:00,2005-11-23 13:42:00,1,62,62,{'kernel': 62},"{'kernel: [<0212ebf3>] __alloc_pages+0x274/0x281': 3, 'kernel: Call Trace:': 3}"
+155,2005-11-23 14:40:00,2005-11-23 14:42:00,2,106,83,{'kernel': 106},"{'kernel: [<0212ebf3>] __alloc_pages+0x274/0x281': 6, 'kernel: Call Trace:': 6}"
+156,2005-11-23 14:46:00,2005-11-23 14:47:00,1,45,45,{'kernel': 45},"{'kernel: [<0212ebf3>] __alloc_pages+0x274/0x281': 2, 'kernel: [<<NUM>>] recalc_task_prio+0x141/0x14c': 2}"
+157,2005-11-23 20:27:00,2005-11-23 20:28:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=cfp.acm.org ': 10}"
+158,2005-11-23 21:36:00,2005-11-23 21:37:00,1,74,74,{'kernel': 74},"{'kernel: [<0212ebf3>] __alloc_pages+0x274/0x281': 4, 'kernel: Call Trace:': 4}"
+159,2005-11-24 09:36:00,2005-11-24 09:37:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=ev1s-<NUM>-<NUM>-<NUM>-<NUM>.ev1servers.net ': 10}"
+160,2005-11-24 11:10:00,2005-11-24 11:11:00,1,20,20,"{'ftpd': 15, 'kernel': 5}","{'ftpd: connection from <IP> (<NUM>-<NUM>-<NUM>-<NUM>.fnsce303.ipd.brasiltelecom.net.br) at Thu Nov <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 15, 'kernel: Out of Memory: Killed process <NUM> (sendmail).': 3}"
+161,2005-11-25 02:10:00,2005-11-25 02:12:00,2,129,85,{'kernel': 129},"{'kernel: [<0212ebf3>] __alloc_pages+0x274/0x281': 7, 'kernel: [<<NUM>>] do_page_fault+0x0/0x446': 7}"
+162,2005-11-29 04:42:00,2005-11-29 04:44:00,2,155,123,{'kernel': 155},"{'kernel: [<0213d341>] read_swap_cache_async+0x41/0x84': 11, 'kernel: [<0212ebf3>] __alloc_pages+0x274/0x281': 10}"
+163,2005-11-30 05:33:00,2005-11-30 05:34:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=ip67-<NUM>-<NUM>-<NUM>.z174-<NUM>-<NUM>.customer.algx.net ': 10}"
+164,2005-12-03 07:55:00,2005-12-03 07:56:00,1,22,22,"{'ftpd': 21, 'kernel': 1}","{'ftpd: connection from <IP> (<NUM>-<NUM>-<NUM>-<NUM>.cust.telepacific.net) at Sat Dec  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 21, 'kernel: Out of Memory: Killed process <NUM> (httpd).': 1}"
+165,2005-12-03 16:19:00,2005-12-03 16:20:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=ap00.atfdc2-unet.ocn.ne.jp ': 10}"
+166,2005-12-04 03:49:00,2005-12-04 03:50:00,1,60,60,{'kernel': 60},"{'kernel: [<<NUM>>] do_page_fault+0x12f/0x446': 5, 'kernel: ': 5}"
+167,2005-12-06 00:27:00,2005-12-06 00:28:00,1,52,52,{'kernel': 52},"{'kernel: Call Trace:': 4, 'kernel: httpd: page allocation failure. order:<NUM>, mode:0x1d2': 4}"
+168,2005-12-06 05:01:00,2005-12-06 05:02:00,1,20,20,"{'kernel': 18, 'su(pam_unix)': 2}","{'kernel: Out of Memory: Killed process <NUM> (httpd).': 4, 'kernel: httpd: page allocation failure. order:<NUM>, mode:0xd2': 1}"
+169,2005-12-06 12:20:00,2005-12-06 12:25:00,5,368,150,"{'kernel': 180, 'udev': 61, 'smartd': 13}","{'kernel: NET: Registered protocol family <NUM>': 6, ""udev: creating device node '/udev/vcs1'"": 3}"
+170,2005-12-06 17:24:00,2005-12-06 17:25:00,1,30,30,{'named': 30},"{'named: listening on IPv4 interface eth0:<NUM>, <IP>#<NUM>': 22, 'named: starting BIND <NUM>.<NUM>.<NUM> -u named -t /var/named/chroot': 1}"
+171,2005-12-07 03:28:00,2005-12-07 03:29:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=port0034-abx-adsl.cwjamaica.com ': 10}"
+172,2006-01-08 16:24:00,2006-01-08 16:25:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (www.zajelgate.net) at Sun Jan  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+173,2006-01-09 23:44:00,2006-01-09 23:45:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Mon Jan  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+174,2006-01-10 10:12:00,2006-01-10 10:13:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 10}"
+175,2006-01-11 09:06:00,2006-01-11 09:07:00,1,22,22,{'ftpd': 22},{'ftpd: connection from <IP> (<NUM>-<NUM>-<NUM>-<NUM>.fnsce303.ipd.brasiltelecom.net.br) at Wed Jan <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 22}
+176,2006-01-12 01:56:00,2006-01-12 01:57:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (AFontenayssB-<NUM>-<NUM>-<NUM>-<NUM>.w82-<NUM>.abo.wanadoo.fr) at Thu Jan <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+177,2006-01-12 22:37:00,2006-01-12 22:38:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=ip67-<NUM>-<NUM>-<NUM>.z201-<NUM>-<NUM>.customer.algx.net ': 10}"
+178,2006-01-13 07:06:00,2006-01-13 07:07:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Fri Jan <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+179,2006-01-13 17:47:00,2006-01-13 17:48:00,1,32,32,{'sshd(pam_unix)': 32},"{'sshd(pam_unix): check pass; user unknown': 16, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 16}"
+180,2006-01-14 02:38:00,2006-01-14 02:39:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 10}"
+181,2006-01-14 16:54:00,2006-01-14 16:55:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<NUM>-<NUM>-<NUM>-<NUM>.hinet-ip.hinet.net ': 6}"
+182,2006-01-14 18:23:00,2006-01-14 18:24:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Sat Jan <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+183,2006-01-16 04:52:00,2006-01-16 04:53:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<NUM>-<NUM>-<NUM>-<NUM>.hebragasse.xdsl-line.inode.at ': 10}"
+184,2006-01-16 04:55:00,2006-01-16 04:57:00,2,40,20,{'sshd(pam_unix)': 40},"{'sshd(pam_unix): check pass; user unknown': 20, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<NUM>-<NUM>-<NUM>-<NUM>.hebragasse.xdsl-line.inode.at ': 20}"
+185,2006-01-16 04:58:00,2006-01-16 04:59:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<NUM>-<NUM>-<NUM>-<NUM>.hebragasse.xdsl-line.inode.at ': 10}"
+186,2006-01-16 12:39:00,2006-01-16 12:40:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 10}"
+187,2006-01-18 00:03:00,2006-01-18 00:04:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 10}"
+188,2006-01-18 04:34:00,2006-01-18 04:35:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 10}"
+189,2006-01-18 12:42:00,2006-01-18 12:43:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Wed Jan <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+190,2006-01-19 05:15:00,2006-01-19 05:16:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Thu Jan <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+191,2006-01-20 11:27:00,2006-01-20 11:28:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<NUM>-<NUM>-<NUM>-<NUM>.hinet-ip.hinet.net ': 10}"
+192,2006-01-22 20:01:00,2006-01-22 20:02:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 10}"
+193,2006-01-23 06:57:00,2006-01-23 06:58:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 10}"
+194,2006-01-23 10:06:00,2006-01-23 10:07:00,1,20,20,{'ftpd': 20},{'ftpd: connection from <IP> (<NUM>-<NUM>-<NUM>.ded.tie.cl) at Mon Jan <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 20}
+195,2006-01-25 01:48:00,2006-01-25 01:49:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (<NUM>-<NUM>-<NUM>-<NUM>.getnet.net) at Wed Jan <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+196,2006-01-26 12:20:00,2006-01-26 12:21:00,1,53,53,"{'udev': 10, 'squid': 4, 'smartd': 3}","{""udev: removing device node '/udev/vcs4'"": 3, ""udev: removing device node '/udev/vcsa4'"": 3}"
+197,2006-01-26 12:22:00,2006-01-26 12:24:00,2,611,513,"{'kernel': 487, 'udev': 45, 'smartd': 10}","{'kernel: audit(<NUM>.<NUM>:<NUM>): syscall=<NUM> exit=<NUM> a0=<NUM> a1=fef535e0 a2=70aa2c a3=<NUM> items=<NUM> pid=<NUM> loginuid=-<NUM> uid=<NUM> gid=<NUM> euid=<NUM> suid=<NUM> fsuid=<NUM> egid=<NUM> sgid=<NUM> fsgid=<NUM>': 14, 'kernel: NET: Registered protocol family <NUM>': 6}"
+198,2006-01-26 16:30:00,2006-01-26 16:31:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (<NUM>-<NUM>-<NUM>-<NUM>.getnet.net) at Thu Jan <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+199,2006-01-26 17:23:00,2006-01-26 17:24:00,1,30,30,{'named': 30},"{'named: listening on IPv4 interface eth0:<NUM>, <IP>#<NUM>': 22, 'named: starting BIND <NUM>.<NUM>.<NUM> -u named -t /var/named/chroot': 1}"
+200,2006-01-30 11:30:00,2006-01-30 11:31:00,1,20,20,"{'unix_chkpwd': 10, 'sshd(pam_unix)': 10}","{'unix_chkpwd: check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 10}"
+201,2006-01-31 05:01:00,2006-01-31 05:02:00,1,20,20,"{'unix_chkpwd': 10, 'sshd(pam_unix)': 10}","{'unix_chkpwd: check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=dsl092-<NUM>-<NUM>.phl1.dsl.speakeasy.net ': 10}"
+202,2006-01-31 14:44:00,2006-01-31 14:45:00,1,20,20,{'ftpd': 20},{'ftpd: connection from <IP> () at Tue Jan <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 20}
+203,2006-02-05 18:17:00,2006-02-05 18:18:00,1,20,20,{'sshd(pam_unix)': 20},{'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP>  user=root': 20}
+204,2006-02-06 12:09:00,2006-02-06 12:10:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Mon Feb  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+205,2006-02-06 12:24:00,2006-02-06 12:25:00,1,23,23,{'ftpd': 23},{'ftpd: User unknown timed out after <NUM> seconds at Mon Feb  <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+206,2006-02-10 07:43:00,2006-02-10 07:44:00,1,20,20,"{'unix_chkpwd': 10, 'sshd(pam_unix)': 10}","{'unix_chkpwd: check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 10}"
+207,2006-02-10 15:07:00,2006-02-10 15:08:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (mail.nrms.org) at Fri Feb <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+208,2006-02-11 20:37:00,2006-02-11 20:38:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (dco001.actionhosting.ca) at Sat Feb <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+209,2006-02-12 13:11:00,2006-02-12 13:12:00,1,38,38,"{'ftpd': 29, 'xinetd': 9}","{'ftpd: getpeername (ftpd): Transport endpoint is not connected': 17, ""xinetd: warning: can't get client address: Connection reset by peer"": 9}"
+210,2006-02-12 19:42:00,2006-02-12 19:43:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Sun Feb <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+211,2006-02-13 17:58:00,2006-02-13 17:59:00,1,22,22,{'ftpd': 22},{'ftpd: connection from <IP> (host202-<NUM>-<NUM>-<NUM>.khi.dancom.net.pk) at Mon Feb <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 22}
+212,2006-02-14 01:42:00,2006-02-14 01:43:00,1,20,20,"{'unix_chkpwd': 10, 'sshd(pam_unix)': 10}","{'unix_chkpwd: check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=debsnet1.americannetlink.propagation.net ': 10}"
+213,2006-02-15 14:10:00,2006-02-15 14:11:00,1,21,21,{'sshd(pam_unix)': 21},{'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP>  user=root': 21}
+214,2006-02-19 11:29:00,2006-02-19 11:30:00,1,20,20,"{'unix_chkpwd': 10, 'sshd(pam_unix)': 10}","{'unix_chkpwd: check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> ': 10}"
+215,2006-02-20 12:14:00,2006-02-20 12:15:00,1,32,32,"{'unix_chkpwd': 16, 'sshd(pam_unix)': 16}","{'unix_chkpwd: check pass; user unknown': 16, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=vedgi-gw.rosprint.net ': 16}"
+216,2006-02-22 01:55:00,2006-02-22 01:56:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Wed Feb <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+217,2006-02-22 23:41:00,2006-02-22 23:42:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (<IP>.res-cmts.sm.ptd.net) at Wed Feb <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+218,2006-02-23 13:54:00,2006-02-23 13:55:00,1,20,20,"{'unix_chkpwd': 10, 'sshd(pam_unix)': 10}","{'unix_chkpwd: check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<NUM>-<NUM>-<NUM>-<NUM>.prtc.net ': 9}"
+219,2006-02-23 18:10:00,2006-02-23 18:11:00,1,20,20,"{'unix_chkpwd': 10, 'sshd(pam_unix)': 10}","{'unix_chkpwd: check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<NUM>-<NUM>-<NUM>-<NUM>.prtc.net ': 10}"
+220,2006-02-24 15:43:00,2006-02-24 15:44:00,1,20,20,"{'unix_chkpwd': 10, 'sshd(pam_unix)': 10}","{'unix_chkpwd: check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=adsl-<NUM>-<NUM>-<NUM>-<NUM>.dsl.scrm01.pacbell.net ': 10}"
+221,2006-02-25 18:33:00,2006-02-25 18:34:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Sat Feb <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 23}
+222,2006-02-26 01:43:00,2006-02-26 01:44:00,1,23,23,{'ftpd': 23},"{'ftpd: connection from <IP> () at Sun Feb <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 21, 'ftpd: connection from <IP> (bby35.neoplus.adsl.tpnet.pl) at Sun Feb <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 2}"
+223,2006-02-26 17:21:00,2006-02-26 17:22:00,1,23,23,{'ftpd': 23},"{'ftpd: connection from <IP> () at Sun Feb <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 21, 'ftpd: connection from <IP> (alpu2nts.alpura.com) at Sun Feb <NUM> <NUM>:<NUM>:<NUM> <NUM> ': 2}"
