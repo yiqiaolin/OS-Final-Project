@@ -1,24 +1,980 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="An example GitHub Pages technical report for an operating systems student final project."><title>System Log Analysis | OS Research Project Demo</title><link rel="stylesheet" href="assets/style.css"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23172d35'/%3E%3Cpath d='M14 22l12 10-12 10m18 0h18' fill='none' stroke='%23a9ddcf' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"></head>
-<body><aside class="sidebar"><div class="brand"><div class="brand-icon">⌁</div><div><strong>OS Final Project</strong><small>Example technical report</small></div></div><nav aria-label="Report sections"><span class="nav-label">PROJECT REPORT</span><a href="#overview">01 &nbsp; Overview</a><a href="#questions">02 &nbsp; Research questions</a><a href="#dataset">03 &nbsp; Dataset</a><a href="#methods">04 &nbsp; Methodology</a><a href="#results">05 &nbsp; Results &amp; figures</a><a href="#discussion">06 &nbsp; Discussion</a><a href="#learning">07 &nbsp; What we learned</a><a href="#conclusion">08 &nbsp; Conclusion</a><a href="#reproduce">09 &nbsp; Reproduce</a><a href="#references">10 &nbsp; References</a></nav><div class="sidebar-bottom"><strong>For student teams</strong><p>This is an example of how to organize the final report. Your own report should use the dataset, analysis, and findings from your group project.</p><span>See README.md in the repository</span></div></aside>
-<div class="mobilebar"><strong>OS Final Project</strong><a href="#overview">Read report ↓</a></div><main><div class="content">
-<section class="hero" id="overview"><div class="eyebrow"><span class="status-dot"></span> OPERATING SYSTEMS / FINAL PROJECT / DEMONSTRATION</div><h1>Understanding system activity through <em>log analysis</em></h1><p class="dek">We examine how recorded system events vary across services and over time, then use a simple screening rule to identify periods worth investigating.</p><div class="hero-meta"><span><strong>Topic</strong> System log analysis</span><span><strong>Tools</strong> Python · Pandas · Matplotlib</span><span><strong>Format</strong> Technical report + code</span></div><div class="notice"><strong>About this example</strong><p>The data used here were generated for demonstration. The charts are real outputs of the supplied code, but they do not describe an actual Linux or OpenStack installation. For the course project, each group must analyze a real public dataset and report its own findings.</p></div></section>
-<section class="report-section" id="questions"><div class="section-kicker">01 / BACKGROUND</div><h2>Introduction</h2><p>System logs provide a record of what services and processes report during operation. They include routine activity as well as warnings and errors. By examining these records over time, we can describe activity patterns and identify intervals that may need closer inspection. We cannot, however, conclude that a system has failed simply because it produced many messages.</p><div class="question-grid"><div class="question"><span>RQ 01</span><strong>System activity</strong><p>Which services produce the most events, and how does activity change over time?</p></div><div class="question"><span>RQ 02</span><strong>Error patterns</strong><p>When do error-level messages cluster, and can a simple rule prioritize intervals for inspection?</p></div></div><p class="subtle-note">These questions guide the analyses presented below.</p></section>
-<section class="report-section" id="dataset"><div class="section-kicker">02 / DATA</div><h2>Dataset and preparation</h2><p>For this example, we generated a small log dataset with a fixed random seed so that the analysis can be reproduced. Each record contains a <code>timestamp</code>, <code>service</code>, <code>level</code>, <code>event</code>, and <code>message</code>. Because these entries are simulated, their frequencies and timing should not be taken as typical of a production system.</p><div class="stats"><div><b>5,325</b><span>Log records</span></div><div><b>5</b><span>Illustrative services</span></div><div><b>415</b><span>Error-level events</span></div><div><b>3</b><span>Flagged hours</span></div></div><div class="two-col"><div><h3>Data profile</h3><dl class="details"><dt>Source</dt><dd>Locally generated synthetic CSV</dd><dt>Time coverage</dt><dd>12–18 January 2026 (illustrative)</dd><dt>Generator</dt><dd><code>scripts/make_sample.py</code></dd><dt>Random seed</dt><dd>42</dd></dl></div><div class="aside-card"><h3>Using a real dataset</h3><p>For the final project, use the exact source, time coverage, fields, and preprocessing decisions for your chosen dataset. Possible sources include <a href="https://github.com/logpai/loghub/tree/master/Linux">Loghub Linux</a> or <a href="https://github.com/logpai/loghub/tree/master/OpenStack">Loghub OpenStack</a>.</p></div></div></section>
-<section class="report-section" id="methods"><div class="section-kicker">03 / APPROACH</div><h2>Methodology</h2><p>We first check that the expected fields are present and the timestamps can be read. We then calculate event counts by service, severity, and hour. Finally, we examine the distribution of error messages and mark hours with unusually high counts according to a simple rule.</p><div class="pipeline"><div><span>1</span><strong>Read</strong><small>Input CSV</small></div><i>→</i><div><span>2</span><strong>Validate</strong><small>Fields, timestamps</small></div><i>→</i><div><span>3</span><strong>Aggregate</strong><small>Counts per hour</small></div><i>→</i><div><span>4</span><strong>Interpret</strong><small>Plots &amp; limitations</small></div></div><div class="method-note"><strong>Rule used to flag high-error periods</strong><p>An hour is flagged when it contains <strong>more than 12 ERROR records</strong>. We use this fixed threshold to demonstrate the method; it has not been validated as a failure-detection threshold.</p></div></section>
-<section class="report-section" id="results"><div class="section-kicker">04 / RESULTS</div><h2>Results and analysis</h2><p>We organized the results around the two research questions. The first three figures describe overall activity; the final two focus on the timing of error messages and the intervals selected for closer examination.</p><div class="figure-list"><article class="figure-card" id="figure-01"><div class="figure-top"><span class="figure-no">FIGURE 01 / 05</span><span class="figure-tag">System activity</span></div><h3>Which services are most active?</h3><a href="figures/01_events_by_service.png" target="_blank" aria-label="Open figure 01 full size"><img src="figures/01_events_by_service.png" loading="lazy" alt="Which services are most active?: plot generated from illustrative synthetic log data"></a><p class="caption">The number of messages differs across the five simulated services. This is useful for describing where logging activity is concentrated, but it does not tell us which service is most reliable. A service that records routine activity frequently can have a higher count without experiencing more faults.</p><a class="text-link" href="figures/01_events_by_service.png" target="_blank">View full-size figure ↗</a></article>
-<article class="figure-card" id="figure-02"><div class="figure-top"><span class="figure-no">FIGURE 02 / 05</span><span class="figure-tag">Temporal patterns</span></div><h3>When does activity increase?</h3><a href="figures/02_events_over_time.png" target="_blank" aria-label="Open figure 02 full size"><img src="figures/02_events_over_time.png" loading="lazy" alt="When does activity increase?: plot generated from illustrative synthetic log data"></a><p class="caption">The hourly counts change across the observation period, including several clear peaks. These peaks were deliberately introduced when the sample was generated. In a real dataset, we would examine the messages around each peak before discussing possible changes in workload or service behavior.</p><a class="text-link" href="figures/02_events_over_time.png" target="_blank">View full-size figure ↗</a></article>
-<article class="figure-card" id="figure-03"><div class="figure-top"><span class="figure-no">FIGURE 03 / 05</span><span class="figure-tag">Severity patterns</span></div><h3>How are severities distributed?</h3><a href="figures/03_severity_distribution.png" target="_blank" aria-label="Open figure 03 full size"><img src="figures/03_severity_distribution.png" loading="lazy" alt="How are severities distributed?: plot generated from illustrative synthetic log data"></a><p class="caption">Informational and warning messages make up most of the sample; 415 records are labeled ERROR. This distribution helps describe the dataset, but it should not be read as a measure of system health. Different services and logging configurations may use severity labels differently.</p><a class="text-link" href="figures/03_severity_distribution.png" target="_blank">View full-size figure ↗</a></article>
-<article class="figure-card" id="figure-04"><div class="figure-top"><span class="figure-no">FIGURE 04 / 05</span><span class="figure-tag">Error investigation</span></div><h3>Are errors concentrated in particular periods?</h3><a href="figures/04_errors_over_time.png" target="_blank" aria-label="Open figure 04 full size"><img src="figures/04_errors_over_time.png" loading="lazy" alt="Are errors concentrated in particular periods?: plot generated from illustrative synthetic log data"></a><p class="caption">Error messages appear more frequently during certain hours than others. This gives us a smaller set of time windows to examine in detail. To establish what happened, we would still need the surrounding messages and, where available, independent records of actual incidents.</p><a class="text-link" href="figures/04_errors_over_time.png" target="_blank">View full-size figure ↗</a></article>
-<article class="figure-card" id="figure-05"><div class="figure-top"><span class="figure-no">FIGURE 05 / 05</span><span class="figure-tag">Screening rule</span></div><h3>Which periods should we inspect?</h3><a href="figures/05_hourly_anomaly_flags.png" target="_blank" aria-label="Open figure 05 full size"><img src="figures/05_hourly_anomaly_flags.png" loading="lazy" alt="Which periods should we inspect?: plot generated from illustrative synthetic log data"></a><p class="caption">Using the threshold defined in the methodology, three hours are flagged for inspection. The figure shows how a simple rule can narrow the search. It does not establish that three failures occurred: the flags have not been checked against confirmed incidents.</p><a class="text-link" href="figures/05_hourly_anomaly_flags.png" target="_blank">View full-size figure ↗</a></article></div></section>
-<section class="report-section" id="discussion"><div class="section-kicker">05 / DISCUSSION</div><h2>Discussion</h2><div class="insight"><span>ACTIVITY</span><div><h3>Message volume and service behavior</h3><p>The event-count plots show differences between services and across time. These differences may reflect service activity, but logging frequency and configuration also affect them. We therefore interpret them as patterns in recorded messages rather than direct measures of reliability.</p></div></div><div class="insight"><span>ERRORS</span><div><h3>Error clusters and possible incidents</h3><p>The error timeline shows why looking only at the total number of errors can hide important temporal patterns. Three hours passed our screening threshold. Because the sample has no independently verified incident labels, we cannot measure detection accuracy or identify the cause of any supposed failure.</p></div></div><div class="insight"><span>LIMITATION</span><div><h3>Limits of this demonstration</h3><p>The synthetic records were designed to make the workflow easy to follow. They are suitable for checking the scripts and the presentation of results, not for drawing conclusions about real systems. An analysis of public logs would require a parser matched to the source format and a careful review of the chosen anomaly threshold.</p></div></div></section>
-<section class="report-section" id="learning"><div class="section-kicker">06 / LESSONS</div><h2>What we learned</h2><p>This exercise highlights several practical lessons about log analysis and the interpretation of operating-system activity.</p><div class="learning-grid"><div><b>01</b><h3>Data preparation changes the results</h3><p>Missing timestamps and inconsistent formats can create misleading hourly trends. Validating the records is as important as plotting them.</p></div><div><b>02</b><h3>Counts do not explain causes</h3><p>Event frequency, severity labels, and threshold flags answer different questions. None of them independently establishes why an event occurred.</p></div><div><b>03</b><h3>Link the plots to OS behavior</h3><p>Understanding services, process activity, and error handling helps decide which patterns are worth investigating.</p></div><div><b>04</b><h3>Make the analysis repeatable</h3><p>Keeping the input format, scripts, dependencies, and chosen threshold documented allows others to reproduce the figures.</p></div></div></section>
-<section class="report-section" id="conclusion"><div class="section-kicker">07 / CONCLUSION</div><h2>Conclusion</h2><p>In this demonstration, log records were used to compare service activity, examine changes over time, and identify three hours with elevated error counts under a fixed screening rule. The analysis shows what can be learned from log summaries, but also where their interpretation stops. <strong>Unusual activity is a reason to investigate, not evidence on its own of a system failure.</strong></p></section>
-<section class="report-section" id="reproduce"><div class="section-kicker">08 / CODE</div><h2>Code and reproducibility</h2><p>The code and sample-data generator are provided in the same repository as this report. With Python 3.10 or later, the following commands regenerate the dataset, the five figures, and a JSON summary.</p><pre><code>python -m venv .venv
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Linux System Log Analysis - Operating Systems Final Project">
+    <title>Linux System Log Analysis | OS Final Project</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23172d35'/%3E%3Cpath d='M14 22l12 10-12 10m18 0h18' fill='none' stroke='%23a9ddcf' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+
+<body>
+
+    <!-- ========================================= -->
+    <!-- SIDEBAR：左側導覽列                       -->
+    <!-- [DO NOT EDIT] 保留原本的連結與區塊 ID       -->
+    <!-- ========================================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">⌁</div>
+            <div>
+                <strong>OS Final Project</strong>
+                <small>Linux System Log Analysis</small>
+            </div>
+        </div>
+
+        <nav aria-label="Report sections">
+            <span class="nav-label">PROJECT REPORT</span>
+            <a href="#overview">01 &nbsp; Overview</a>
+            <a href="#questions">02 &nbsp; Introduction</a>
+            <a href="#dataset">03 &nbsp; Dataset</a>
+            <a href="#methods">04 &nbsp; Methodology</a>
+            <a href="#results">05 &nbsp; Results and Analysis</a>
+            <a href="#discussion">06 &nbsp; Discussion</a>
+            <a href="#learning">07 &nbsp; What We Learned</a>
+            <a href="#conclusion">08 &nbsp; Conclusion</a>
+            <a href="#reproduce">09 &nbsp; Reproducibility</a>
+            <a href="#references">10 &nbsp; References</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <strong>About this project</strong>
+            <p>
+                An experimental analysis of Linux system logs
+                using real-world operating system data.
+            </p>
+        </div>
+
+    </aside>
+
+
+    <!-- ========================================= -->
+    <!-- MOBILE NAVIGATION                         -->
+    <!-- [DO NOT EDIT] 手機版導覽列                  -->
+    <!-- ========================================= -->
+
+    <div class="mobilebar">
+        <strong>OS Final Project</strong>
+        <a href="#overview">Read report ↓</a>
+    </div>
+
+
+    <main>
+        <div class="content">
+
+
+            <!-- ========================================= -->
+            <!-- OVERVIEW                                  -->
+            <!-- [EDIT] 修改專題名稱、簡介與組別資訊         -->
+            <!-- ========================================= -->
+
+            <section id="overview" class="hero">
+
+                <!-- [EDIT] 專題標題 -->
+                <h1>
+                    Analyzing Linux System Logs:
+                </h1>
+                <h2>
+                    Activity Patterns, Event Detection, and Method Comparison
+                </h2>
+
+                <!-- [EDIT] 專題簡介 -->
+                <p class="hero-description">
+                    This project analyzes Linux system logs to explore the
+                    distribution of system activities, changes in event patterns
+                    over time, and the occurrence of concentrated or repeated events.
+                    It also compares different event detection methods, including
+                    keyword-based searching, operating system semantic rules,
+                    and time-based burst detection, to investigate their differences
+                    in identifying potential anomalies.
+                </p>
+
+            </section>
+
+
+            <!-- ========================================= -->
+            <!-- 01 INTRODUCTION                           -->
+            <!-- [EDIT] 研究背景與三個研究問題                -->
+            <!-- ========================================= -->
+
+            <section class="report-section" id="questions">
+
+                <div class="section-kicker">01 / BACKGROUND</div>
+                <h2>Introduction</h2>
+
+                <!-- [EDIT] 研究背景與動機 -->
+                <p>
+                    System logs record events generated by operating systems,
+                    services, and processes during system operation.
+                    By analyzing these records, we can understand system activities,
+                    identify recurring events, and investigate unusual patterns.
+
+                    This project focuses on Linux system logs to explore
+                    activity patterns and compare different approaches
+                    to identifying potential abnormal events.
+                </p>
+
+                <!-- 三個研究問題 -->
+                <div class="question-grid">
+
+                    <!-- RQ1 -->
+                    <div class="question">
+                        <span>RQ 01</span>
+                        <strong>Activity Distribution and Temporal Changes</strong>
+                        <p>
+                            Which system activities occur most frequently?
+                            How do activity patterns change over time?
+                        </p>
+                        <!-- [EDIT] 可補充 RQ1 的研究目的 -->
+                    </div>
+
+                    <!-- RQ2 -->
+                    <div class="question">
+                        <span>RQ 02</span>
+                        <strong>Event Concentration and Repetition</strong>
+                        <p>
+                            Are candidate events such as SSH authentication failures
+                            and OOM events concentrated or repeated?
+                        </p>
+                        <!-- [EDIT] 可補充 RQ2 的研究目的 -->
+                    </div>
+
+                    <!-- RQ3 -->
+                    <div class="question">
+                        <span>RQ 03</span>
+                        <strong>Comparison of Detection Methods</strong>
+                        <p>
+                            How do keyword-based detection, OS-semantic rule-based
+                            detection, and temporal burst detection differ in identifying
+                            potential abnormal events, and what unique findings can
+                            each method provide?
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- [EDIT] 說明三個研究問題之間的關係 -->
+                <p class="subtle-note">
+                    These three research questions follow a progressive analysis approach.
+                    RQ1 examines the distribution and temporal patterns of Linux system
+                    activities. RQ2 investigates specific candidate abnormal events,
+                    focusing on their occurrence, concentration, and recurrence over time.
+                    Finally, RQ3 compares different detection methods to understand
+                    their findings, differences, and limitations.
+                </p>
+            </section>
+
+
+
+            <!-- ========================================= -->
+            <!-- 02 DATASET                                -->
+            <!-- [EDIT] 資料來源、欄位與前處理                -->
+            <!-- ========================================= -->
+
+            <section class="report-section" id="dataset">
+
+                <div class="section-kicker">02 / DATA</div>
+                <h2>Dataset and Preparation</h2>
+
+                <!-- [EDIT] 資料集來源與介紹 -->
+                <p>
+                    This project uses the Linux system log dataset from Loghub.
+                    The original dataset contains 25,567 log records.
+                    Each record describes an event generated during system operation,
+                    including kernel activities, SSH authentication events,
+                    FTP activities, and other system-related messages.
+
+                    The raw logs are processed into structured records to support
+                    statistical analysis, event classification, and temporal
+                    investigation.
+                </p>
+
+                <div class="two-col">
+
+                    <div>
+                        <h3>Data Profile</h3>
+
+                        <dl class="details">
+
+                            <!-- [EDIT] 以下為目前已確認的資料資訊 -->
+                            <dt>Source</dt>
+                            <dd>
+                                <a href="https://github.com/logpai/loghub/tree/master/Linux" target="_blank">
+                                    Loghub - Linux
+                                </a>
+                            </dd>
+
+                            <dt>Dataset</dt>
+                            <dd>Linux System Logs</dd>
+
+                            <dt>Original Records</dt>
+                            <dd>25,567 lines</dd>
+
+                            <dt>Parsed Records</dt>
+                            <dd>25,549 records</dd>
+
+                            <dt>Unparsed Records</dt>
+                            <dd>18 records</dd>
+
+                            <dt>Format</dt>
+                            <dd>Raw Log Text / CSV</dd>
+
+                        </dl>
+                    </div>
+
+                    <div class="aside-card">
+                        <h3>Data Preparation</h3>
+
+                        <!-- [EDIT] 說明實際資料處理流程 -->
+                        <p>
+                            The original log file is processed line by line.
+                            Each record is parsed to extract information such as
+                            timestamp, host, process, PID, and message content.
+
+                            The extracted messages are further classified into
+                            event categories, while recurring message patterns
+                            are normalized into templates.
+
+                            The processed data are then organized into multiple
+                            CSV files for process frequency, event frequency,
+                            template frequency, keyword statistics, and temporal
+                            analysis. Records that cannot be parsed are preserved
+                            separately for further inspection.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- [EDIT] CSV 資料概覽 -->
+                <h3>Processed Data Overview</h3>
+
+                <p>
+                    The processed dataset consists of ten CSV files,
+                    each providing a different perspective on the original logs.
+                </p>
+
+
+
+                <!-- [EDIT] CSV 資料檔案清單 -->
+                <h3>Processed Data Files</h3>
+
+                <p>
+                    The processed dataset consists of ten CSV files.
+                    Each file provides a different view of the Linux system logs
+                    for further analysis.
+                </p>
+
+                <div class="table-wrap">
+                    <table class="dataset-table">
+                        <thead>
+                            <tr>
+                                <th>CSV File</th>
+                                <th>Records</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><a href="linux_analysis/parsed_logs.csv" target="_blank">parsed_logs.csv</a></td>
+                                <td>25,549</td>
+                                <td>Structured log records</td>
+                            </tr>
+                            <tr>
+                                <td><a href="linux_analysis/process_frequency.csv"
+                                        target="_blank">process_frequency.csv</a></td>
+                                <td>72</td>
+                                <td>Process frequency statistics</td>
+                            </tr>
+                            <tr>
+                                <td><a href="linux_analysis/event_frequency.csv" target="_blank">event_frequency.csv</a>
+                                </td>
+                                <td>13</td>
+                                <td>Event category statistics</td>
+                            </tr>
+                            <tr>
+                                <td><a href="linux_analysis/template_frequency.csv"
+                                        target="_blank">template_frequency.csv</a></td>
+                                <td>1,148</td>
+                                <td>Message template statistics</td>
+                            </tr>
+                            <tr>
+                                <td><a href="linux_analysis/hourly_frequency.csv"
+                                        target="_blank">hourly_frequency.csv</a></td>
+                                <td>1,124</td>
+                                <td>Hourly log counts</td>
+                            </tr>
+                            <tr>
+                                <td><a href="linux_analysis/daily_frequency.csv" target="_blank">daily_frequency.csv</a>
+                                </td>
+                                <td>263</td>
+                                <td>Daily log counts</td>
+                            </tr>
+                            <tr>
+                                <td><a href="linux_analysis/keyword_frequency.csv"
+                                        target="_blank">keyword_frequency.csv</a></td>
+                                <td>12</td>
+                                <td>Keyword occurrence statistics</td>
+                            </tr>
+                            <tr>
+                                <td><a href="linux_analysis/anomaly_windows.csv" target="_blank">anomaly_windows.csv</a>
+                                </td>
+                                <td>14</td>
+                                <td>Candidate high-density time windows</td>
+                            </tr>
+                            <tr>
+                                <td><a href="linux_analysis/unparsed_logs.csv" target="_blank">unparsed_logs.csv</a>
+                                </td>
+                                <td>18</td>
+                                <td>Unparsed original log records</td>
+                            </tr>
+                            <tr>
+                                <td><a href="linux_analysis/invalid_utf8_logs.csv"
+                                        target="_blank">invalid_utf8_logs.csv</a></td>
+                                <td>20</td>
+                                <td>Records containing invalid UTF-8 bytes</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
+                <!-- [EDIT] 主要結構化資料欄位說明 -->
+                <h3>Structured Log Fields</h3>
+
+                <p>
+                    The main structured dataset, <code>parsed_logs.csv</code>,
+                    contains eight fields that describe each successfully
+                    parsed log record.
+                </p>
+
+                <div class="table-wrap">
+                    <table class="dataset-table">
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>line_number</td>
+                                <td>Original line number in the log file</td>
+                            </tr>
+                            <tr>
+                                <td>timestamp</td>
+                                <td>Time recorded in the log</td>
+                            </tr>
+                            <tr>
+                                <td>host</td>
+                                <td>Hostname associated with the record</td>
+                            </tr>
+                            <tr>
+                                <td>process</td>
+                                <td>Process or service name</td>
+                            </tr>
+                            <tr>
+                                <td>pid</td>
+                                <td>Process ID, when available</td>
+                            </tr>
+                            <tr>
+                                <td>event</td>
+                                <td>Event category assigned by classification rules</td>
+                            </tr>
+                            <tr>
+                                <td>template</td>
+                                <td>Normalized message pattern</td>
+                            </tr>
+                            <tr>
+                                <td>message</td>
+                                <td>Extracted original message content</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- [EDIT] 資料處理注意事項 -->
+                <div class="method-note">
+                    <strong>Data Limitations</strong>
+                    <p>
+                        The timestamp fields do not contain year information.
+                        Event categories and message templates are generated
+                        by program-defined rules rather than provided as
+                        original ground-truth labels.
+
+                        The 14 records in anomaly_windows.csv represent
+                        candidate time windows that meet a predefined
+                        event-count threshold, not confirmed system failures.
+                        The 20 records in invalid_utf8_logs.csv are a separate
+                        collection and should not be added to the original
+                        record count.
+                    </p>
+                </div>
+
+                <!-- [FLEXIBLE] 可視實際需要增加原始日誌範例、資料流程圖或其他資料品質分析 -->
+
+            </section>
+
+
+
+            <!-- ========================================= -->
+            <!-- 03 METHODOLOGY                            -->
+            <!-- 三個研究問題各自介紹分析方法                  -->
+            <!-- ========================================= -->
+
+            <section class="report-section" id="methods">
+
+                <div class="section-kicker">03 / APPROACH</div>
+                <h2>Methodology</h2>
+
+                <p>
+                    This section describes the methods and procedures
+                    used to investigate each research question.
+                </p>
+
+
+                <!-- RQ1 -->
+                <div class="insight">
+                    <span>RQ 01</span>
+
+                    <div>
+                        <h3>Activity Distribution and Temporal Changes</h3>
+
+                        <!-- [EDIT] 填入 RQ1 實際使用的分析方法 -->
+                        <p>
+                            Describe how system activities and event patterns
+                            are analyzed, including the statistical methods,
+                            time-based grouping, and comparison approaches used.
+                        </p>
+
+                        <!-- [FLEXIBLE] 可自由增加分析步驟或相關內容 -->
+                    </div>
+                </div>
+
+
+                <!-- RQ2 -->
+                <div class="insight">
+                    <span>RQ 02</span>
+
+                    <div>
+                        <h3>Event Concentration and Repetition</h3>
+
+                        <!-- [EDIT] 填入 RQ2 實際使用的分析方法 -->
+                        <p>
+                            Describe how candidate events such as SSH authentication
+                            failures and OOM events are identified and analyzed.
+                            Explain the time windows, event counting methods,
+                            and criteria used to investigate event concentration.
+                        </p>
+
+                        <!-- [FLEXIBLE] 可自由增加分析步驟或相關內容 -->
+                    </div>
+                </div>
+
+
+
+                <!-- RQ3 -->
+                <div class="insight">
+                    <span>RQ 03</span>
+
+                    <div>
+                        <h3>Comparison of Detection Methods</h3>
+
+                        <p>
+                            Three detection approaches are used to identify potential
+                            abnormal events in Linux system logs. Their results are
+                            compared based on detection counts, overlapping records,
+                            unique findings, and possible false positives or missed events.
+                        </p>
+
+                        <!-- RQ3-1: Keyword-based Detection -->
+                        <h4>1. Keyword-based Detection</h4>
+
+                        <p>
+                            Search log messages using three error-related keywords:
+                            <code>error</code>, <code>failed</code>, and
+                            <code>failure</code>. Count the records matched by each
+                            keyword and examine the overlap and unique findings
+                            among them. Representative records are also inspected
+                            to identify matches that may not be directly related
+                            to abnormal system behavior.
+                        </p>
+
+                        <!-- [EDIT] 可補充各關鍵字的實際命中數量與案例 -->
+
+
+                        <!-- RQ3-2: OS-Semantic Rule-based Detection -->
+                        <h4>2. OS-Semantic Rule-based Detection</h4>
+
+                        <p>
+                            Apply rules based on operating system knowledge to
+                            identify specific event types, including OOM Killer
+                            events, SSH/PAM authentication failures, and
+                            rpc.statd special logs containing unusual strings
+                            or invalid UTF-8 bytes.
+                        </p>
+
+                        <p>
+                            Compare these results with keyword-based detection
+                            to identify additional records that keyword searches
+                            may overlook. Examine representative log messages
+                            to understand the operating system events and the
+                            advantages and limitations of semantic rules.
+                        </p>
+
+                        <!-- [EDIT] 可補充各類語意規則的判斷條件與分析結果 -->
+
+
+                        <!-- RQ3-3: Temporal Density-based Detection -->
+                        <h4>3. Temporal Density-based Detection</h4>
+
+                        <p>
+                            Group log events into one-minute time windows and
+                            count the number of selected events in each window.
+                            A preliminary threshold of at least 20 events per
+                            minute identified 14 candidate time windows.
+                            Different thresholds will also be tested to examine
+                            how they affect the detection results.
+                        </p>
+
+                        <p>
+                            Analyze the event types and original log records
+                            within high-density windows to identify repeated
+                            or concentrated activities. Compare these findings
+                            with the results of the other two detection methods.
+                        </p>
+
+                        <!-- [EDIT] 可補充不同門檻的比較與候選時間區段案例 -->
+
+
+                        <!-- Combined Comparison -->
+                        <h4>4. Combined Comparison</h4>
+
+                        <p>
+                            Integrate the results from all three approaches
+                            to compare overlapping records, unique findings,
+                            and their complementary contributions. Examine
+                            possible false positives and missed events to
+                            understand the strengths and limitations of each
+                            detection method.
+                        </p>
+
+                        <!-- [EDIT] 可補充三種方法的整合比較結果 -->
+
+                        <!-- [FLEXIBLE] 可增加資料欄位表、分析流程或比較結果 -->
+                    </div>
+                </div>
+
+
+                <!-- [EDIT] 可補充共通的分析流程、工具與參數 -->
+                <!-- [FLEXIBLE] 不限制分析方法的呈現形式 -->
+
+            </section>
+
+
+            <!-- ========================================= -->
+            <!-- 04 RESULTS AND ANALYSIS                   -->
+            <!-- 三個研究問題各自呈現實際分析結果               -->
+            <!-- ========================================= -->
+
+            <section class="report-section" id="results">
+
+                <div class="section-kicker">04 / RESULTS</div>
+                <h2>Results and Analysis</h2>
+
+                <p>
+                    This section presents the experimental results
+                    and observations for each research question.
+                    All results should be supported by actual data
+                    and analysis.
+                </p>
+
+
+                <!-- RQ1 RESULTS -->
+                <div class="figure-card">
+
+                    <div class="figure-top">
+                        <span class="figure-no">RQ 01</span>
+                        <span class="figure-tag">System Activity</span>
+                    </div>
+
+                    <h3>Activity Distribution and Temporal Changes</h3>
+
+                    <!-- [FLEXIBLE] 放入 RQ1 實際完成的成果 -->
+                    <!-- 可使用圖表、表格、數據卡片或文字說明 -->
+                    <!-- 不限制圖表類型、數量與呈現方式 -->
+
+                    <!-- [EDIT] 分析結果與觀察 -->
+                    <p class="caption">
+                        [Add your actual findings and explanations here.]
+                    </p>
+
+                </div>
+
+
+                <!-- RQ2 RESULTS -->
+                <div class="figure-card">
+
+                    <div class="figure-top">
+                        <span class="figure-no">RQ 02</span>
+                        <span class="figure-tag">Event Investigation</span>
+                    </div>
+
+                    <h3>Event Concentration and Repetition</h3>
+
+                    <!-- [FLEXIBLE] 放入 RQ2 實際完成的成果 -->
+                    <!-- 可使用圖表、表格、事件案例或文字說明 -->
+                    <!-- 不限制圖表類型、數量與呈現方式 -->
+
+                    <!-- [EDIT] 分析結果與觀察 -->
+                    <p class="caption">
+                        [Add your actual findings and explanations here.]
+                    </p>
+
+                </div>
+
+
+                <!-- RQ3 RESULTS -->
+                <div class="figure-card">
+
+                    <div class="figure-top">
+                        <span class="figure-no">RQ 03</span>
+                        <span class="figure-tag">Detection Comparison</span>
+                    </div>
+
+                    <h3>Comparison of Detection Methods</h3>
+
+                    <!-- [FLEXIBLE] 放入 RQ3 實際完成的成果 -->
+                    <!-- 可使用比較圖、表格、案例或文字說明 -->
+                    <!-- 不限制圖表類型、數量與呈現方式 -->
+
+                    <!-- [EDIT] 分析結果與觀察 -->
+                    <p class="caption">
+                        [Add your actual findings and explanations here.]
+                    </p>
+
+                </div>
+
+                <!-- [FLEXIBLE] 可複製 figure-card 增加更多分析成果 -->
+                <!-- [OPTIONAL] 若某個研究問題有多項成果，可自行增加內容 -->
+
+            </section>
+
+
+            <!-- ========================================= -->
+            <!-- 05 DISCUSSION                             -->
+            <!-- [EDIT] 綜合討論與研究限制                    -->
+            <!-- ========================================= -->
+
+            <section class="report-section" id="discussion">
+
+                <div class="section-kicker">05 / DISCUSSION</div>
+                <h2>Discussion</h2>
+
+                <!-- [EDIT] 根據實際研究發現進行綜合討論 -->
+                <!-- 可討論三個 RQ 之間的關聯 -->
+
+                <div class="insight">
+                    <span>FINDINGS</span>
+
+                    <div>
+                        <h3>Overall Findings</h3>
+                        <p>
+                            [Discuss the major findings and their relationships.]
+                        </p>
+                    </div>
+                </div>
+
+                <div class="insight">
+                    <span>OS INTERPRETATION</span>
+
+                    <div>
+                        <h3>Operating System Interpretation</h3>
+                        <p>
+                            [Explain how the findings relate to operating system
+                            concepts such as services, processes, logging,
+                            error handling, and system reliability.]
+                        </p>
+                    </div>
+                </div>
+
+                <div class="insight">
+                    <span>LIMITATIONS</span>
+
+                    <div>
+                        <h3>Limitations</h3>
+                        <p>
+                            [Describe the limitations, assumptions,
+                            and uncertainties of this analysis.]
+                        </p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ========================================= -->
+            <!-- 06 WHAT WE LEARNED                        -->
+            <!-- [EDIT] 專題學習心得，可依實際情況保留或刪除   -->
+            <!-- ========================================= -->
+
+            <section class="report-section" id="learning">
+
+                <div class="section-kicker">06 / LESSONS</div>
+                <h2>What We Learned</h2>
+
+                <p>
+                    This project provides an opportunity to understand
+                    real-world operating system logs and investigate
+                    system behavior through data analysis.
+                </p>
+
+                <!-- [EDIT] 可新增專題過程中的技術學習與收穫 -->
+
+                <div class="learning-grid">
+
+                    <div>
+                        <b>01</b>
+                        <h3>Data Processing</h3>
+                        <p>
+                            [Describe what was learned about log parsing
+                            and data preparation.]
+                        </p>
+                    </div>
+
+                    <div>
+                        <b>02</b>
+                        <h3>System Analysis</h3>
+                        <p>
+                            [Describe what was learned about Linux system activities.]
+                        </p>
+                    </div>
+
+                    <div>
+                        <b>03</b>
+                        <h3>Anomaly Investigation</h3>
+                        <p>
+                            [Describe what was learned about identifying
+                            unusual events.]
+                        </p>
+                    </div>
+
+                    <div>
+                        <b>04</b>
+                        <h3>Reproducibility</h3>
+                        <p>
+                            [Describe what was learned about reproducible analysis.]
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========================================= -->
+            <!-- 07 CONCLUSION                             -->
+            <!-- 三個研究問題各自整理研究結論                  -->
+            <!-- ========================================= -->
+
+            <section class="report-section" id="conclusion">
+
+                <div class="section-kicker">07 / CONCLUSION</div>
+                <h2>Conclusion</h2>
+
+                <p>
+                    This section summarizes the major findings
+                    of the project and answers the three research questions.
+                </p>
+
+
+                <!-- RQ1 CONCLUSION -->
+                <div class="insight">
+                    <span>RQ 01</span>
+
+                    <div>
+                        <h3>Activity Distribution and Temporal Changes</h3>
+
+                        <!-- [EDIT] 根據 RQ1 實際結果撰寫結論 -->
+                        <p>
+                            [Summarize the main findings of RQ1.]
+                        </p>
+                    </div>
+                </div>
+
+
+                <!-- RQ2 CONCLUSION -->
+                <div class="insight">
+                    <span>RQ 02</span>
+
+                    <div>
+                        <h3>Event Concentration and Repetition</h3>
+
+                        <!-- [EDIT] 根據 RQ2 實際結果撰寫結論 -->
+                        <p>
+                            [Summarize the main findings of RQ2.]
+                        </p>
+                    </div>
+                </div>
+
+
+                <!-- RQ3 CONCLUSION -->
+                <div class="insight">
+                    <span>RQ 03</span>
+
+                    <div>
+                        <h3>Comparison of Detection Methods</h3>
+
+                        <!-- [EDIT] 根據 RQ3 實際結果撰寫結論 -->
+                        <p>
+                            [Summarize the main findings of RQ3.]
+                        </p>
+                    </div>
+                </div>
+
+
+                <!-- [EDIT] 整體研究結論 -->
+                <p class="subtle-note">
+                    [Add the overall conclusion and the most important
+                    limitations of this project.]
+                </p>
+
+            </section>
+
+
+            <!-- ========================================= -->
+            <!-- 08 REPRODUCIBILITY                        -->
+            <!-- [EDIT] 程式碼、執行指令與重現方式             -->
+            <!-- ========================================= -->
+
+            <section class="report-section" id="reproduce">
+
+                <div class="section-kicker">08 / REPRODUCIBILITY</div>
+                <h2>Code and Reproducibility</h2>
+
+                <p>
+                    This section provides the source code, dependencies,
+                    and instructions required to reproduce the analysis.
+                </p>
+
+                <!-- [EDIT] 修改為你們實際使用的環境與指令 -->
+                <pre><code>
+# Example commands
+# Replace these commands with the actual project workflow.
+
+python -m venv .venv
+
+# Activate the virtual environment
 source .venv/bin/activate
+
+# Install dependencies
 pip install -r requirements.txt
-python scripts/make_sample.py
-python -m src.analyze --input data/sample/illustrative_logs.csv --output docs/figures
-python -m unittest discover -s tests -v</code></pre><p class="subtle-note">On Windows, activate the environment with <code>.venv\Scripts\activate</code>. The CSV reader expects the demonstration format; raw Loghub data require separate parsing.</p><p><a class="pill-link" href="figures/summary.json">View generated metrics ↗</a> <a class="pill-link" href="https://github.com/isackf/oseeb310-final-report-page">Repository and README ↗</a></p></section>
-<section class="report-section" id="references"><div class="section-kicker">09 / REFERENCES</div><h2>References and team contributions</h2><ol class="refs"><li><a href="https://github.com/logpai/loghub">Loghub</a> — public collection of system logs; suggested source for student investigations, <strong>not used to produce the charts on this website</strong>.</li><li><a href="https://pandas.pydata.org/docs/">Pandas documentation</a> — dataframe operations and temporal aggregation.</li><li><a href="https://matplotlib.org/stable/">Matplotlib documentation</a> — charts and exported figures.</li></ol><div class="aside-card"><h3>Team contributions</h3><p>In an actual group submission, state each member’s specific contribution, including data preparation, coding, experiments, interpretation, and documentation.</p><p>Include all group members and distinguish their responsibilities.</p></div></section>
-<footer><span>OS Final Project · Teaching demonstration</span><span>Operating Systems · Example final-project report</span></footer></div></main></body></html>
+
+# Run the analysis
+[Your analysis command]
+  </code></pre>
+
+                <!-- [EDIT] Windows 使用者可補充對應執行方式 -->
+                <p class="subtle-note">
+                    Replace the example commands with the actual
+                    execution instructions used in this project.
+                </p>
+
+                <p>
+                    <a class="pill-link" href="https://github.com/">
+                        Project Repository ↗
+                    </a>
+                </p>
+
+            </section>
+
+
+            <!-- ========================================= -->
+            <!-- 09 REFERENCES AND TEAM CONTRIBUTIONS      -->
+            <!-- [EDIT] 參考資料與七位組員分工                  -->
+            <!-- ========================================= -->
+
+            <section class="report-section" id="references">
+
+                <div class="section-kicker">09 / REFERENCES</div>
+                <h2>References and Team Contributions</h2>
+
+                <h3>References</h3>
+
+                <!-- [EDIT] 新增實際使用的資料來源、文件與研究 -->
+                <ol class="refs">
+
+                    <li>
+                        <a href="https://github.com/logpai/loghub">
+                            Loghub
+                        </a>
+                        — Public collection of system logs.
+                    </li>
+
+                    <li>
+                        <a href="https://pandas.pydata.org/docs/">
+                            Pandas Documentation
+                        </a>
+                        — Data processing and analysis.
+                    </li>
+
+                    <li>
+                        <a href="https://matplotlib.org/stable/">
+                            Matplotlib Documentation
+                        </a>
+                        — Data visualization.
+                    </li>
+
+                    <!-- [OPTIONAL] 新增其他實際引用的資料 -->
+
+                </ol>
+
+
+                <!-- [EDIT] 填入七位組員的實際姓名與工作內容 -->
+                <div class="aside-card">
+
+                    <h3>Team Contributions</h3>
+
+                    <p>
+                        Describe each member's contribution to the project,
+                        including data preparation, programming, analysis,
+                        interpretation, and documentation.
+                    </p>
+
+                    <!-- [EDIT] 可依照實際分工增加或刪除成員 -->
+                    <ul>
+                        <li>Member 1 — [Contribution]</li>
+                        <li>Member 2 — [Contribution]</li>
+                        <li>Member 3 — [Contribution]</li>
+                        <li>Member 4 — [Contribution]</li>
+                        <li>Member 5 — [Contribution]</li>
+                        <li>Member 6 — [Contribution]</li>
+                        <li>Member 7 — [Contribution]</li>
+                    </ul>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========================================= -->
+            <!-- FOOTER                                    -->
+            <!-- [EDIT] 可修改專題名稱與學期資訊               -->
+            <!-- ========================================= -->
+
+            <footer>
+                <span>OS Final Project · Linux System Log Analysis</span>
+                <span>Operating Systems</span>
+            </footer>
+
+
+        </div>
+    </main>
+
+</body>
+
+</html>
