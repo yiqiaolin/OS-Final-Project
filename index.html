@@ -633,6 +633,7 @@
                 <!-- [EDIT] RQ2組改到這裡 -->
 
 
+
                 <!-- RQ3 RESULTS -->
                 <div class="figure-card">
 
@@ -643,16 +644,257 @@
 
                     <h3>Comparison of Detection Methods</h3>
 
-                    <!-- [FLEXIBLE] 放入 RQ3 實際完成的成果 -->
-                    <!-- 可使用比較圖、表格、案例或文字說明 -->
-                    <!-- 不限制圖表類型、數量與呈現方式 -->
+                    <p>
+                        This analysis compares three detection approaches
+                        to investigate their differences in identifying
+                        potential abnormal events in Linux system logs.
+                    </p>
 
-                    <!-- [EDIT] 分析結果與觀察 -->
+
+                    <!-- ========================================= -->
+                    <!-- RQ3-1 KEYWORD-BASED DETECTION             -->
+                    <!-- ========================================= -->
+
+                    <h4>3-1. Keyword-based Detection</h4>
+
+                    <p>
+                        Three error-related keywords, <code>error</code>,
+                        <code>failed</code>, and <code>failure</code>,
+                        were used to search 25,549 parsed log records.
+                        Their detection counts, overlapping records,
+                        and unique findings were compared.
+                    </p>
+
+                    <div class="table-wrap">
+                        <table class="dataset-table">
+                            <thead>
+                                <tr>
+                                    <th>Keyword</th>
+                                    <th>Records</th>
+                                    <th>Percentage</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>error</code></td>
+                                    <td>21</td>
+                                    <td>0.0822%</td>
+                                </tr>
+                                <tr>
+                                    <td><code>failed</code></td>
+                                    <td>116</td>
+                                    <td>0.4540%</td>
+                                </tr>
+                                <tr>
+                                    <td><code>failure</code></td>
+                                    <td>4,032</td>
+                                    <td>15.7814%</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>At least one keyword</strong></td>
+                                    <td><strong>4,161</strong></td>
+                                    <td><strong>16.29%</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
                     <p class="caption">
-                        [Add your actual findings and explanations here.]
+                        Table 1. Detection counts of the three error-related keywords.
+                    </p>
+
+                    <div class="table-wrap">
+                        <table class="dataset-table">
+                            <thead>
+                                <tr>
+                                    <th>Matching Combination</th>
+                                    <th>Records</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Only <code>error</code></td>
+                                    <td>21</td>
+                                </tr>
+                                <tr>
+                                    <td>Only <code>failed</code></td>
+                                    <td>108</td>
+                                </tr>
+                                <tr>
+                                    <td>Only <code>failure</code></td>
+                                    <td>4,024</td>
+                                </tr>
+                                <tr>
+                                    <td><code>failed</code> + <code>failure</code></td>
+                                    <td>8</td>
+                                </tr>
+                                <tr>
+                                    <td>Other combinations</td>
+                                    <td>0</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Total</strong></td>
+                                    <td><strong>4,161</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="caption">
+                        Table 2. Overlapping and unique detection results among keywords.
+                    </p>
+
+                    <p>
+                        <code>failure</code> identifies the most records,
+                        mainly from SSH/PAM authentication failures.
+                        <code>failed</code> covers different authentication,
+                        service, and kernel-related issues. Although
+                        <code>error</code> has the fewest matches, it identifies
+                        unusual <code>rpc.statd</code> messages worth further
+                        investigation.
+                    </p>
+
+                    <p>
+                        These results show that different keywords provide
+                        different detection ranges. Keyword matches are useful
+                        for preliminary screening, but do not necessarily
+                        indicate confirmed system abnormalities.
+                    </p>
+
+
+
+                    <!-- ========================================= -->
+                    <!-- RQ3-2 OS-SEMANTIC RULE-BASED DETECTION    -->
+                    <!-- ========================================= -->
+
+                    <h4>3-2. OS-Semantic Rule-based Detection</h4>
+
+                    <p>
+                        This analysis applies operating system knowledge
+                        to identify specific events that may not be fully
+                        detected by keyword-based searches. Three event
+                        types are examined: OOM Killer, SSH/PAM authentication
+                        failures, and rpc.statd special logs.
+                    </p>
+
+                    <!-- Semantic rule detection counts -->
+                    <div class="table-wrap">
+                        <table class="dataset-table">
+                            <thead>
+                                <tr>
+                                    <th>Event Type</th>
+                                    <th>Detected Records</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>OOM Killer</td>
+                                    <td>10,404</td>
+                                </tr>
+                                <tr>
+                                    <td>SSH/PAM Authentication Failure</td>
+                                    <td>3,934</td>
+                                </tr>
+                                <tr>
+                                    <td>rpc.statd Special Logs</td>
+                                    <td>20</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="caption">
+                        Table 3. Number of records detected by each OS-semantic rule.
+                    </p>
+
+                    <!-- Keyword and semantic detection comparison -->
+                    <img src="docs/result/RQ3/output/figure2_keyword_comparison.png"
+                        alt="Comparison between keyword detection and OS-semantic rules" class="result-figure" />
+
+                    <p class="caption">
+                        Figure 1. Comparison of keyword detection results
+                        and OS-semantic rule-based detection.
+                    </p>
+
+                    <p>
+                        The comparison shows that all 10,404 OOM Killer records
+                        were missed by the three keywords. For SSH/PAM
+                        authentication failures, 3,923 records were detected
+                        by keyword searches, while 11 were missed.
+                        All 20 rpc.statd special logs also matched the keyword
+                        <code>error</code>.
+                    </p>
+
+                    <!-- Representative findings -->
+                    <h4>Representative Findings</h4>
+
+                    <p>
+                        <strong>OOM Killer:</strong>
+                        A total of 10,404 records contain
+                        <code>Out of Memory: Killed process</code>.
+                        None of these records matched <code>error</code>,
+                        <code>failed</code>, or <code>failure</code>.
+                        This demonstrates that important memory-related
+                        system events may not contain conventional error keywords.
+                    </p>
+
+                    <p>
+                        <strong>SSH/PAM Authentication Failure:</strong>
+                        Among 3,934 detected records, 11 were missed by
+                        keyword-based detection because their messages used
+                        the plural form <code>failures</code> instead of
+                        <code>failure</code>. The semantic rules could still
+                        identify these records based on their process and
+                        authentication-related message content.
+                    </p>
+
+                    <p>
+                        <strong>rpc.statd Special Logs:</strong>
+                        The 20 records contain unusual format strings,
+                        including <code>%8x</code>, <code>%62716x</code>,
+                        <code>%hn</code>, and <code>%51859x</code>,
+                        together with unusual byte sequences.
+                        Although all 20 records matched <code>error</code>,
+                        further semantic analysis revealed characteristics
+                        worth investigating, including possible format string
+                        attack-related patterns. However, the logs alone
+                        cannot confirm a successful attack or system compromise.
+                    </p>
+
+                    <p>
+                        Overall, OS-semantic rule-based detection can identify
+                        important system events that keyword searches may miss,
+                        while also providing more specific interpretations
+                        of unusual log messages.
+                    </p>
+
+                    <!-- [EDIT] RQ3-2 的補充觀察或研究限制可放在這裡 -->
+
+
+
+                    <!-- ========================================= -->
+                    <!-- RQ3-3 TEMPORAL DENSITY-BASED DETECTION   -->
+                    <!-- ========================================= -->
+
+                    <h4>3-3. Temporal Density-based Detection</h4>
+
+                    <!-- [EDIT] 放入每分鐘事件分布、不同門檻比較及候選時間區段分析 -->
+
+
+                    <!-- ========================================= -->
+                    <!-- OVERALL COMPARISON                        -->
+                    <!-- ========================================= -->
+
+                    <h4>Overall Comparison</h4>
+
+                    <!-- [EDIT] 整合三種偵測方法的重疊、獨有結果、互補性與限制 -->
+
+                    <p class="caption">
+                        [Summarize the findings and limitations of the three
+                        detection approaches.]
                     </p>
 
                 </div>
+
 
                 <!-- [FLEXIBLE] 可複製 figure-card 增加更多分析成果 -->
                 <!-- [OPTIONAL] 若某個研究問題有多項成果，可自行增加內容 -->
@@ -776,7 +1018,7 @@
             <!-- ========================================= -->
             <!-- 07 CONCLUSION                             -->
             <!-- 三個研究問題各自整理研究結論                  -->
-             <!-- 各組各別編輯               -->
+            <!-- 各組各別編輯               -->
             <!-- ========================================= -->
 
             <section class="report-section" id="conclusion">
@@ -937,7 +1179,7 @@
             <!-- ========================================= -->
             <!-- 09 REFERENCES AND TEAM CONTRIBUTIONS      -->
             <!-- [EDIT] 參考資料與七位組員分工                  -->
-             <!-- 共同編輯               -->
+            <!-- 共同編輯               -->
             <!-- ========================================= -->
 
             <section class="report-section" id="references">
