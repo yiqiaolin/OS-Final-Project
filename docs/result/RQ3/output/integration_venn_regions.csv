@@ -1,0 +1,8 @@
+Region,Records
+Only RQ3-1,30
+Only RQ3-2,10332
+Only RQ3-3,7778
+RQ3-1 + RQ3-2 only,2875
+RQ3-1 + RQ3-3 only,188
+RQ3-2 + RQ3-3 only,83
+All Three,1068

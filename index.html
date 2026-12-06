@@ -886,11 +886,41 @@
 
                     <h4>Overall Comparison</h4>
 
-                    <!-- [EDIT] 整合三種偵測方法的重疊、獨有結果、互補性與限制 -->
+                    <!-- [EDIT] 三種偵測方法的整合比較圖 -->
+                    <img src="docs/result/RQ3/output/integration_figure2_overlap_regions.png"
+                        alt="Exclusive Detection Regions of Three Detection Methods" class="result-figure" />
 
                     <p class="caption">
-                        [Summarize the findings and limitations of the three
-                        detection approaches.]
+                        Figure 1. Exclusive detection regions and overlaps
+                        among the three detection methods.
+                    </p>
+
+                    <!-- [EDIT] 整合三種偵測方法的結果、互補性與限制 -->
+                    <p>
+                        The three detection methods identified 4,161,
+                        14,358, and 9,117 log records, respectively.
+                        Based on record-level matching, they collectively
+                        covered 22,354 unique records, representing 87.50%
+                        of the 25,549 parsed log records. A total of 1,068
+                        records were detected by all three methods.
+
+                        In terms of exclusive detection results,
+                        OS-semantic rule-based detection identified
+                        10,332 unique records, while temporal density-based
+                        detection identified 7,778 and keyword-based
+                        detection identified 30. These results demonstrate
+                        that the three approaches provide complementary
+                        perspectives by examining log content, OS event
+                        characteristics, and temporal patterns.
+
+                        However, each method has its limitations.
+                        Keyword-based detection depends on selected terms,
+                        OS-semantic detection is limited by predefined rules,
+                        and temporal density detection is affected by the
+                        time window and density threshold. High log density
+                        does not necessarily indicate abnormal activity,
+                        and detected records should not be treated as
+                        confirmed system failures or attacks.
                     </p>
 
                 </div>
@@ -1108,9 +1138,51 @@
                     conducted for the three research questions.
                 </p>
 
+                <!-- ========================================= -->
+                <!-- DATA PREPROCESSING                        -->
+                <!-- ========================================= -->
+
+                <h4>Data Preprocessing</h4>
+
+                <p>
+                    Process the original Linux system logs and convert
+                    raw log entries into structured data.
+
+                    The preprocessing program extracts log fields,
+                    normalizes message templates, classifies events,
+                    and generates statistical summaries for subsequent
+                    research questions.
+                </p>
+
+                <!-- 執行資料前處理 -->
+                <pre><code>
+# Run Linux log preprocessing
+./.venv/bin/python src/analyze_linux.py dataset/Linux.log
+</code></pre>
+
+                <p>
+                    The preprocessing program generates structured
+                    log records, frequency statistics, anomaly windows,
+                    and a summary report.
+                </p>
+
+                <!-- 資料前處理輸出檔案 -->
+                <ul>
+                    <li><code>linux_analysis/summary.txt</code></li>
+                    <li><code>linux_analysis/parsed_logs.csv</code></li>
+                    <li><code>linux_analysis/process_frequency.csv</code></li>
+                    <li><code>linux_analysis/event_frequency.csv</code></li>
+                    <li><code>linux_analysis/template_frequency.csv</code></li>
+                    <li><code>linux_analysis/hourly_frequency.csv</code></li>
+                    <li><code>linux_analysis/daily_frequency.csv</code></li>
+                    <li><code>linux_analysis/keyword_frequency.csv</code></li>
+                    <li><code>linux_analysis/anomaly_windows.csv</code></li>
+                    <li><code>linux_analysis/unparsed_logs.csv</code></li>
+                </ul>
+
                 <!-- [EDIT] RQ1 執行方式 -->
                 <!-- [EDIT] RQ1組的這裡要改 -->
-                <h3>2. RQ1 – Activity Distribution and Temporal Changes</h3>
+                <h3>RQ1 – Activity Distribution and Temporal Changes</h3>
 
                 <p>
                     Analyze the distribution of Linux system activities,
@@ -1126,7 +1198,7 @@
 
                 <!-- [EDIT] RQ2 執行方式 -->
                 <!-- [EDIT] RQ2組的這裡要改 -->
-                <h3>3. RQ2 – Event Concentration and Repetition</h3>
+                <h3>RQ2 – Event Concentration and Repetition</h3>
 
                 <p>
                     Investigate potential abnormal events, including
@@ -1142,22 +1214,230 @@
                 <!-- [EDIT] RQ2組改到這裡 -->
 
                 <!-- [EDIT] RQ3 執行方式 -->
-                <h3>4. RQ3 – Comparison of Detection Methods</h3>
+
+                <!-- ========================================= -->
+                <!-- RQ3 CODE AND REPRODUCIBILITY              -->
+                <!-- ========================================= -->
+
+                <h3>RQ3 – Comparison of Detection Methods</h3>
 
                 <p>
-                    Compare keyword-based detection, OS-semantic
-                    rule-based detection, and temporal burst detection.
-                    Examine overlapping results, unique findings,
-                    and the limitations of each approach.
+                    This section provides the source code and execution
+                    instructions for the three detection methods and
+                    their integrated comparison.
+
+                    The analysis includes keyword-based detection,
+                    OS-semantic rule-based detection, and temporal
+                    density-based detection.
                 </p>
 
+
+                <!-- ========================================= -->
+                <!-- RQ3-1 KEYWORD-BASED DETECTION              -->
+                <!-- ========================================= -->
+
+                <h4>RQ3-1 – Keyword-based Detection</h4>
+
+                <p>
+                    Perform keyword-based detection on parsed Linux
+                    system logs. Search for the keywords
+                    <code>error</code>, <code>failed</code>, and
+                    <code>failure</code> using case-insensitive
+                    whole-word matching.
+
+                    The analysis compares keyword frequencies,
+                    overlapping records, and unique detection results.
+                </p>
+
+                <!-- 執行關鍵字偵測 -->
                 <pre><code>
-# Run RQ3 analysis
-[ RQ3 analysis command ]
-    </code></pre>
+# Run RQ3-1 keyword detection
+./.venv/bin/python docs/result/RQ3/RQ3_1_keyword_detection.py
+</code></pre>
+
+                <!-- 產生 RQ3-1 視覺化圖表 -->
+                <pre><code>
+# Generate RQ3-1 visualization charts
+./.venv/bin/python docs/result/RQ3/RQ3_1_visualization.py
+</code></pre>
+
+                <p>
+                    The analysis generates keyword detection records
+                    and visualization results, including keyword
+                    frequency and overlap comparisons.
+                </p>
+
+                <!-- RQ3-1 輸出檔案 -->
+                <ul>
+                    <li><code>docs/result/RQ3/output/keyword_matches.csv</code></li>
+                    <li><code>docs/result/RQ3/output/figure1_keyword_frequency.png</code></li>
+                    <li><code>docs/result/RQ3/output/figure2_keyword_overlap.png</code></li>
+                </ul>
+
+
+                <!-- ========================================= -->
+                <!-- RQ3-2 OS-SEMANTIC RULE-BASED DETECTION     -->
+                <!-- ========================================= -->
+
+                <h4>RQ3-2 – OS-Semantic Rule-based Detection</h4>
+
+                <p>
+                    Apply operating-system semantic rules to identify
+                    potential abnormal events, including OOM Killer,
+                    SSH/PAM authentication failures, and rpc.statd
+                    special logs.
+
+                    The detected records are compared with RQ3-1
+                    keyword-based results to identify events that
+                    keyword searching may have missed.
+                </p>
+
+                <!-- 執行 OS 語意規則偵測 -->
+                <pre><code>
+# Run RQ3-2 semantic detection
+./.venv/bin/python docs/result/RQ3/RQ3_2_semantic_detection.py
+</code></pre>
+
+                <!-- 產生 RQ3-2 視覺化圖表 -->
+                <pre><code>
+# Generate RQ3-2 visualization charts
+./.venv/bin/python docs/result/RQ3/RQ3_2_visualization.py
+</code></pre>
+
+                <p>
+                    The analysis generates semantic detection statistics
+                    and visualizations comparing OS-semantic rules
+                    with keyword-based detection.
+                </p>
+
+                <!-- RQ3-2 輸出檔案 -->
+                <ul>
+                    <li><code>docs/result/RQ3/output/semantic_detection_summary.csv</code></li>
+                    <li><code>docs/result/RQ3/output/figure1_semantic_detection.png</code></li>
+                    <li><code>docs/result/RQ3/output/figure2_keyword_comparison.png</code></li>
+                </ul>
+
+
+                <!-- ========================================= -->
+                <!-- RQ3-3 TEMPORAL DENSITY-BASED DETECTION     -->
+                <!-- ========================================= -->
+
+                <h4>RQ3-3 – Temporal Density-based Detection</h4>
+
+                <p>
+                    Analyze the temporal distribution of Linux system
+                    logs by grouping records into time windows and
+                    identifying high-density periods.
+
+                    The analysis uses a one-minute time window and
+                    an initial threshold of 20 log records per minute.
+                    It also examines the top three burst periods,
+                    their event composition, and the sensitivity of
+                    detection results to different time windows
+                    and density thresholds.
+                </p>
+
+                <!-- 執行時間密度偵測 -->
+                <pre><code>
+# Run RQ3-3 temporal density detection
+./.venv/bin/python docs/result/RQ3/rq3_3_temporal_density.py
+</code></pre>
+
+                <!-- 分析前三大突發時間區段 -->
+                <pre><code>
+# Analyze the top three burst windows
+./.venv/bin/python "docs/result/RQ3/rq3-3_top3_analysis(all).py"
+</code></pre>
+
+                <!-- 分析前三大突發區段的事件 -->
+                <pre><code>
+# Analyze top events in burst windows
+./.venv/bin/python "docs/result/RQ3/rq3-3_run_top3_events(top10).py"
+</code></pre>
+
+                <p>
+                    The analysis generates candidate burst windows,
+                    temporal density results, event composition
+                    statistics, and sensitivity analysis charts.
+                </p>
+
+
+                <!-- RQ3-3 輸出檔案 -->
+
+                <h5>Temporal Density Detection</h5>
+                <ul>
+                    <li><code>docs/result/RQ3/output/rq3_3_temporal_burst_results.csv</code></li>
+                    <li><code>docs/result/RQ3/output/rq3_3_candidate_windows.csv</code></li>
+                    <li><code>docs/result/RQ3/output/rq3_3_sensitivity_analysis.csv</code></li>
+                    <li><code>docs/result/RQ3/output/rq3_3_events_per_minute.png</code></li>
+                </ul>
+
+                <h5>Top 3 Burst Window Analysis</h5>
+                <ul>
+                    <li><code>docs/result/RQ3/output/top3_windows.csv</code></li>
+                    <li><code>docs/result/RQ3/output/top3_overall_events.csv</code></li>
+                    <li><code>docs/result/RQ3/output/top3_repeated_messages.csv</code></li>
+                    <li><code>docs/result/RQ3/output/top3_windows_detail.csv</code></li>
+                </ul>
+
+                <h5>Visualization Charts</h5>
+                <ul>
+                    <li><code>docs/result/RQ3/rq3-3_chart1_top3_burst_windows.png</code></li>
+                    <li><code>docs/result/RQ3/rq3-3_chart2_top3_event_types.png</code></li>
+                    <li><code>docs/result/RQ3/rq3-3_chart3_sensitivity_analysis.png</code></li>
+                </ul>
+
+
+
+                <!-- ========================================= -->
+                <!-- RQ3-4 INTEGRATION AND COMPARISON           -->
+                <!-- ========================================= -->
+
+                <h4>RQ3-4 – Integration and Comparison of Detection Methods</h4>
+
+                <p>
+                    Integrate the detection results from RQ3-1,
+                    RQ3-2, and RQ3-3 to compare their detection
+                    coverage, overlapping records, and unique findings.
+
+                    The integration uses <code>line_number</code>
+                    to match individual log records across different
+                    detection methods.
+                </p>
+
+                <!-- 執行三種偵測方法的整合比較 -->
+                <pre><code>
+# Run RQ3 integration and comparison
+./.venv/bin/python docs/result/RQ3/RQ3_Integration.py
+</code></pre>
+
+                <p>
+                    The integration program generates summary statistics,
+                    overlap comparisons, exclusive detection regions,
+                    and detailed detection records.
+                </p>
+
+                <!-- RQ3-4 輸出檔案 -->
+                <ul>
+                    <li><code>docs/result/RQ3/output/integration_method_summary.csv</code></li>
+                    <li><code>docs/result/RQ3/output/integration_overlap_summary.csv</code></li>
+                    <li><code>docs/result/RQ3/output/integration_venn_regions.csv</code></li>
+                    <li><code>docs/result/RQ3/output/integration_detection_details.csv</code></li>
+                    <li><code>docs/result/RQ3/output/integration_figure1_method_comparison.png</code></li>
+                    <li><code>docs/result/RQ3/output/integration_figure2_overlap_regions.png</code></li>
+                </ul>
+
+                <p>
+                    The integration analysis requires the output
+                    files from all three detection methods to be
+                    available before execution.
+                </p>
+
+
+
 
                 <!-- GitHub Repository -->
-                <h3>6. Source Code</h3>
+                <h3>Source Code</h3>
 
                 <p>
                     The source code, dataset files, and analysis scripts

@@ -1,0 +1,7 @@
+﻿time_window,threshold,candidate_windows,total_detected_logs
+1min,10,472,12486
+1min,20,224,9117
+1min,30,49,4996
+1min,50,23,3695
+5min,50,27,4872
+5min,100,13,3644
