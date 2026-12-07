@@ -59,6 +59,27 @@ The three selected templates are:
 
 ## 4. Message Template Frequency Results
 
+### Top 15 Most Frequent Linux Log Message Templates
+
+| Rank | Process | Message Template | Count | Percentage |
+|---:|---|---|---:|---:|
+| 1 | kernel | Out of Memory: Killed process <NUM> (httpd). | 8,903 | 34.85% |
+| 2 | sshd(pam_unix) | authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> user=root | 1,597 | 6.25% |
+| 3 | kernel | Out of Memory: Killed process <NUM> (python). | 1,153 | 4.51% |
+| 4 | sshd(pam_unix) | check pass; user unknown | 888 | 3.48% |
+| 5 | sshd(pam_unix) | authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> | 452 | 1.77% |
+| 6 | sshd(pam_unix) | authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP> user=test | 242 | 0.95% |
+| 7 | su(pam_unix) | session opened for user news by (uid=<NUM>) | 231 | 0.90% |
+| 8 | su(pam_unix) | session opened for user cyrus by (uid=<NUM>) | 231 | 0.90% |
+| 9 | su(pam_unix) | session closed for user news | 231 | 0.90% |
+| 10 | su(pam_unix) | session closed for user cyrus | 231 | 0.90% |
+| 11 | logrotate | ALERT exited abnormally with [<NUM>] | 231 | 0.90% |
+| 12 | kernel | Out of Memory: Killed process <NUM> (sendmail). | 230 | 0.90% |
+| 13 | ftpd | connection from <IP> (dslb-<NUM>-<NUM>-<NUM>-<NUM>.pools.arcor-ip.net) at Sat Nov <NUM> <NUM>:<NUM>:<NUM> <NUM> | 189 | 0.74% |
+| 14 | named | listening on IPv4 interface eth0:<NUM>, <IP>#<NUM> | 176 | 0.69% |
+| 15 | kernel | [<<NUM>>] do_page_fault+<HEX>/<HEX> | 175 | 0.68% |
+
+*Note: Percentages are calculated using 25,549 successfully parsed log records as the denominator.*
 The most frequent template is:
 
 `Out of Memory: Killed process <NUM> (httpd).`
