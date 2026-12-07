@@ -111,8 +111,9 @@ This demonstrates that log parsing rules should account for special message form
 
 **Figure 2. Daily Frequency of Top 3 Linux Log Templates**
 
-File: `Member2_fig2_template_daily_trend.png`
+![Figure 2. Daily Frequency of Top 3 Linux Log Templates](Member2_fig2_template_daily_trend.png)
 
+*The figure shows the daily occurrence counts of the three most frequent message templates. The year is not provided in the original timestamps.*
 The daily time-series analysis reveals different temporal patterns among the three selected templates.
 
 - **OOM - httpd:** Several pronounced peaks appear between November and early December. The largest daily count exceeds 1,600 records.
