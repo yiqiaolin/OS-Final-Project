@@ -1,4 +1,4 @@
-# Member 2 --- Week 3 Findings
+# Member 2 — Week 3 Findings
 
 ## 1. Purpose
 
@@ -9,19 +9,28 @@ records, and interpreting the findings using operating-system concepts.
 
 ## 2. Dataset and analysis scope
 
-  Item                              Result
-  ------------------------------- --------
-  Total log lines                   25,567
-  Parsed log lines                  25,567
-  Unparsed log lines                     0
-  Unique processes                      73
-  Unique exact messages             11,257
-  Unique process-template pairs      1,150
-  Detected anomaly windows              14
+The latest project input files used for this analysis contain the
+following dataset statistics:
+
+| Item | Result |
+|---|---:|
+| Total log lines | 25,567 |
+| Parsed log lines | 25,549 |
+| Unparsed log lines | 18 |
+| Unique processes | 72 |
+| Unique exact messages | 11,253 |
+| Unique process-template pairs | 1,148 |
+| Detected anomaly windows | 14 |
+
+The parsing success rate is approximately 99.93%.
 
 The source timestamps do not contain a year. The analysis therefore uses
 month-day and time values and cannot establish the actual calendar year
 or cross-year chronology.
+
+The 18 unparsed records are retained separately. They consist of 13
+repeated-message summaries and 5 process-exit records, based on the
+rule-based classification in the Member 2 notebook.
 
 ## 3. Anomaly detection method
 
@@ -36,17 +45,17 @@ inspection; it does not determine the cause, intent, or security impact.
 The analysis identified 14 anomaly windows containing 419 selected
 failure events in total.
 
-  Metric                                                      Result
-  --------------------------------------------------------- --------
-  Number of anomaly windows                                       14
-  Total selected failure events                                  419
-  Windows whose main event was SSH Authentication Failure         13
-  Events in those SSH-main windows                               373
-  Windows whose main event was Other Error/Failure                 1
-  Events in that Other Error/Failure window                       46
-  Mean events per window                                       29.93
-  Minimum events in a window                                      20
-  Maximum events in a window                                      50
+| Metric | Result |
+|---|---:|
+| Number of anomaly windows | 14 |
+| Total selected failure events | 419 |
+| Windows whose main event was SSH Authentication Failure | 13 |
+| Events in those SSH-main windows | 373 |
+| Windows whose main event was Other Error/Failure | 1 |
+| Events in that Other Error/Failure window | 46 |
+| Mean events per window | 29.93 |
+| Minimum events in a window | 20 |
+| Maximum events in a window | 50 |
 
 SSH Authentication Failure was the main event type in 13 of 14 windows
 (92.86% of windows). The 373 events in the SSH-main windows account for
@@ -63,11 +72,11 @@ at 07-10 16:02. The smallest windows contained 20 events.
 
 ### 5.1 08-29 07:23 --- SSH authentication failures
 
--   Events: 50
--   Process: `sshd(pam_unix)`
--   Event classification: `SSH Authentication Failure`
--   Raw log line range: 4339--4388
--   Distinct full message strings in the inspected result: 1
+- Events: 50
+- Process: `sshd(pam_unix)`
+- Event classification: `SSH Authentication Failure`
+- Raw log line range: 4339--4388
+- Distinct full message strings in the inspected result: 1
 
 The records show repeated SSH authentication failure messages associated
 with the `root` account, concentrated within one minute. This is
@@ -77,19 +86,19 @@ intrusion succeeded.
 
 ### 5.2 06-30 20:53 --- Other Error/Failure
 
--   Events: 46
--   Process: `klogind`
--   Event classification: `Other Error/Failure`
--   Raw log line range: 1540--1585
+- Events: 46
+- Process: `klogind`
+- Event classification: `Other Error/Failure`
+- Raw log line range: 1540--1585
 
 Message-level inspection separated the 46 records into:
 
-  Message type                                Count
-  ---------------------------------------- --------
-  Kerberos authentication failed                 23
-  Software caused connection abort               15
-  Permission denied in replay cache code          8
-  **Total**                                  **46**
+| Message type | Count |
+|---|---:|
+| Kerberos authentication failed | 23 |
+| Software caused connection abort | 15 |
+| Permission denied in replay cache code | 8 |
+| **Total** | **46** |
 
 This example shows that one broad event label can contain several
 underlying message types. The replay-cache permission message indicates
@@ -98,11 +107,11 @@ replay attack occurred.
 
 ### 5.3 07-10 16:02 --- SSH authentication failures
 
--   Events: 46
--   Process: `sshd(pam_unix)`
--   Event classification: `SSH Authentication Failure`
--   Raw log line range: 2153--2198
--   Distinct full message strings in the inspected result: 1
+- Events: 46
+- Process: `sshd(pam_unix)`
+- Event classification: `SSH Authentication Failure`
+- Raw log line range: 2153--2198
+- Distinct full message strings in the inspected result: 1
 
 As in the 08-29 example, the records show repeated SSH authentication
 failure messages associated with the `root` account within one minute.
@@ -152,36 +161,36 @@ troubleshooting system services.
 
 ## 7. Limitations
 
-1.  **Missing year:** Source timestamps do not contain a year, so the
-    analysis cannot establish the calendar year or cross-year ordering.
-2.  **Heuristic threshold:** Anomaly windows use a rule-based threshold
-    of at least 20 selected failure events in one minute. This is an
-    analysis choice, not proof of malicious activity.
-3.  **No ground-truth labels:** The dataset does not provide verified
-    labels for attacks or confirmed incidents. Precision, recall, and
-    detection accuracy cannot be reliably calculated from the current
-    data.
-4.  **Rule-based event classification:** Different raw messages can be
-    grouped into one broad event category, as shown by the 46
-    `Other Error/Failure` records in the Kerberos-related example.
-5.  **Limited representative inspection:** Three windows were inspected
-    in detail. Their characteristics should not be assumed to describe
-    every one of the 14 windows.
-6.  **No confirmed cause:** The log records show observed messages and
-    timestamps, but do not establish user intent, successful compromise,
-    or the exact root cause of the errors.
+1. **Missing year:** Source timestamps do not contain a year, so the
+   analysis cannot establish the calendar year or cross-year ordering.
+2. **Heuristic threshold:** Anomaly windows use a rule-based threshold
+   of at least 20 selected failure events in one minute. This is an
+   analysis choice, not proof of malicious activity.
+3. **No ground-truth labels:** The dataset does not provide verified
+   labels for attacks or confirmed incidents. Precision, recall, and
+   detection accuracy cannot be reliably calculated from the current
+   data.
+4. **Rule-based event classification:** Different raw messages can be
+   grouped into one broad event category, as shown by the 46
+   `Other Error/Failure` records in the Kerberos-related example.
+5. **Limited representative inspection:** Three windows were inspected
+   in detail. Their characteristics should not be assumed to describe
+   every one of the 14 windows.
+6. **No confirmed cause:** The log records show observed messages and
+   timestamps, but do not establish user intent, successful compromise,
+   or the exact root cause of the errors.
 
 ## 8. Generated analysis outputs
 
 The Week 3 notebook analysis generates or updates:
 
--   `Member2_anomaly_message_comparison.csv` --- message-level
-    comparison for the three representative windows.
--   `Member2_anomaly_analysis.csv` --- summary of all 14 anomaly
-    windows, including event counts, main event labels, message
-    breakdowns, and raw line ranges.
--   `Member2_anomaly_category_summary.csv` --- grouped summary by main
-    event label.
+- `Member2_anomaly_message_comparison.csv` --- message-level
+  comparison for the three representative windows.
+- `Member2_anomaly_analysis.csv` --- summary of all 14 anomaly
+  windows, including event counts, main event labels, message
+  breakdowns, and raw line ranges.
+- `Member2_anomaly_category_summary.csv` --- grouped summary by main
+  event label.
 
 The notebook also displays a message-composition comparison for the
 three representative windows, an event-count chart for all 14 windows,
