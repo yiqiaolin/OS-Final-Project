@@ -182,19 +182,30 @@ troubleshooting system services.
 
 ## 8. Generated analysis outputs
 
-The Week 3 notebook analysis generates or updates:
+The Member 2 notebook generates or updates the following analysis outputs:
 
-- `Member2_anomaly_message_comparison.csv` --- message-level
-  comparison for the three representative windows.
-- `Member2_anomaly_analysis.csv` --- summary of all 14 anomaly
-  windows, including event counts, main event labels, message
-  breakdowns, and raw line ranges.
-- `Member2_anomaly_category_summary.csv` --- grouped summary by main
-  event label.
+### 8.1 Anomaly Analysis
 
-The notebook also displays a message-composition comparison for the
-three representative windows, an event-count chart for all 14 windows,
-and a chart showing the distribution of main event types.
+- `Member2_anomaly_message_comparison.csv` — message-level comparison for three representative anomaly windows.
+- `Member2_anomaly_analysis.csv` — summary of all 14 detected anomaly windows, including event counts, main event labels, message breakdowns, and raw line ranges.
+- `Member2_anomaly_category_summary.csv` — grouped summary by main event label.
+
+### 8.2 Message Template and Frequency Analysis
+
+- `top15_templates.csv` — the 15 most frequent process-template pairs.
+- `Member2_template_daily_trend.csv` — daily frequency data for the three selected message templates.
+- `Member2_fig2_template_daily_trend.png` — line chart showing the daily frequency trends of the three selected templates.
+
+### 8.3 Other Frequency Analysis
+
+- `Member2_category_summary.csv` — summary of classified event categories.
+- `Member2_daily_frequency.csv` — daily event frequency.
+- `Member2_hourly_frequency.csv` — hourly event frequency.
+- `Member2_event_frequency.csv` — event frequency summary.
+- `Member2_process_frequency.csv` — process frequency summary.
+- `Member2_unparsed_classification.csv` — classification results for the 18 unparsed records.
+
+The notebook also displays a message-composition comparison for three representative anomaly windows, an event-count chart for all 14 anomaly windows, and a chart showing the distribution of main event types.
 
 ## 9. Conclusion
 
