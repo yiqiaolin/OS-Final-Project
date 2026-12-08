@@ -1,44 +1,268 @@
-# Week 3 進階分析：程序 × 時間分組比較、作業系統詮釋與資料限制（成員 1）
 
-* **負責人**：成員 1（姜羽芯 / 1140352）
-* **資料來源**：[Loghub Linux 系統日誌](https://github.com/logpai/loghub/tree/master/Linux)（取自專題儲存庫 [OS-Final-Project](https://github.com/yiqiaolin/OS-Final-Project) 之 `linux_analysis/parsed_logs.csv`，共 **25,549** 筆、單一主機 `combo`）
-* **分析程式**：[`linux_analysis/rq1-1_week3.ipynb`](../linux_analysis/rq1-1_week3.ipynb)
+# Week 3 Advanced Analysis: Process and Temporal Comparisons, OS Interpretation, and Limitations
 
-## 1. 條件／分組比較（Compare Conditions / Groups）
+* **Author:** YU-HSIN CHIANG (1140352)
+* **Role:** Member 1
+* **Research Question:** RQ1 — Activity Distribution and Temporal Changes
+* **Data Source:** [Loghub Linux Dataset](https://github.com/logpai/loghub/tree/master/Linux)
+* **Input Data:** [parsed_logs.csv](../../../linux_analysis/parsed_logs.csv)
+* **Analysis Notebook:** [rq1-1_week3.ipynb](./rq1-1_week3.ipynb)
+* **Dataset:** 25,549 successfully parsed log records from a single host, `combo`.
 
-### 比較一：三種日期狀態之程序組成差異
+## 1. Research Objective
 
-<img src="../linux_analysis/m1_fig4_period_process_comparison.png" width="100%">
+Building upon the preliminary analysis conducted in Week 2, this study investigates how the composition of Linux log activity changes across different periods and hours.
 
-| 日期分組 | 天數 | 總筆數 | 日均筆數 | `kernel` | `sshd(pam_unix)` | `ftpd` | `su(pam_unix)` | `udev` | `Others` |
+The objectives are to:
+
+1. Compare process distributions between baseline dates, concentrated high-activity periods, and isolated daily peaks.
+2. Identify the major process categories contributing to hourly activity peaks.
+3. Interpret the observed patterns using operating system concepts.
+4. Distinguish evidence-supported observations from potential explanations and confirmed system failures.
+
+## 2. Methodology
+
+The structured Linux log records are grouped according to their recorded dates, hours, and process labels.
+
+Three date groups are defined based on the preliminary Week 2 results:
+
+| Date Group | Definition |
+| :--- | :--- |
+| Baseline Period | All remaining 245 dates outside the two selected high-activity groups |
+| Concentrated High-Activity Period | November 20 to December 6 |
+| Isolated Daily Peak | January 26 |
+
+For each group, the following metrics are calculated:
+
+- Total number of log records
+- Number of dates
+- Average daily log count
+- Percentage distribution of major process categories
+
+The hourly analysis aggregates log records into 24 hourly categories and compares the contribution of major process labels.
+
+These groups are selected retrospectively based on observed log activity and are not ground-truth classifications of normal and abnormal system behavior.
+
+## 3. Comparison of Process Distributions Across Date Groups
+
+![Figure 4: Process Distribution Across Date Groups](./m1_fig4_period_process_comparison.png)
+
+**Figure 4.** Comparison of process composition across the baseline period, concentrated high-activity period, and isolated daily peak.
+
+### 3.1 Quantitative Comparison
+
+| Date Group | Days | Total Logs | Daily Average | kernel | sshd(pam_unix) | ftpd | su(pam_unix) | udev | Others |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 平常日基準（其餘 245 天） | 245 | 12,947 | 52.8 | 15.38% | **36.51%** | **25.84%** | 6.70% | 2.77% | 12.81% |
-| 高峰群聚期（`11-20` ～ `12-06`） | 17 | 11,824 | 695.5 | **94.40%** | 2.21% | 0.72% | 0.59% | 0.52% | 1.56% |
-| 單日尖峰（`01-26`） | 1 | 778 | 778.0 | **66.45%** | 1.03% | 2.96% | 0.77% | **8.35%** | **20.44%** |
+| Baseline Period | 245 | 12,947 | 52.8 | 15.38% | 36.51% | 25.84% | 6.70% | 2.77% | 12.81% |
+| Concentrated High-Activity Period (11-20 to 12-06) | 17 | 11,824 | 695.5 | 94.40% | 2.21% | 0.72% | 0.59% | 0.52% | 1.56% |
+| Isolated Daily Peak (01-26) | 1 | 778 | 778.0 | 66.45% | 1.03% | 2.96% | 0.77% | 8.35% | 20.44% |
 
-* **平常日（日均 52.8 筆）**：以網路認證與檔案服務（`sshd` 36.51% ＋ `ftpd` 25.84%）為主，`kernel` 僅占 15.38%。
-* **高峰群聚期（日均 695.5 筆，為平常日 13.2 倍）**：結構徹底反轉，`kernel` 暴增至 **94.40%**（11,162 筆），其中 **9,510 筆**（占該區間總量 **80.43%**）為 `Out of Memory: Killed process ... (httpd)`。這解釋了為何整體統計中 `kernel` 排名第一（53.51%），實質上主要由這 17 天的連續記憶體壓力所主導。
-* **01-26 單日尖峰（778 筆，91.6% 集中於 `12:00`）**：雖然總量同樣暴衝，但 `udev`（8.35%）與 `Others`（20.44%，含 `shutdown`、`init`、`syslog`、`smartd`、`ntpd`）顯著升高，與 11～12 月的純 `kernel` OOM 行為完全不同。
+Percentages are calculated relative to the total log count within each date group. Small differences in percentage totals may result from rounding.
 
-### 比較二：24 小時各主要程序分布差異
+### 3.2 Baseline Period
 
-<img src="../linux_analysis/m1_fig5_hourly_process_stacked.png" width="100%">
+The baseline period contains 12,947 log records across 245 dates, with an average of approximately 52.8 records per day.
 
-* **凌晨 `04:00`（2,401 筆，全天最高）**：全資料 **100.00% 的 `logrotate`（231/231）** 與 **93.22% 的 `su(pam_unix)`（880/944）** 皆集中發生在此單一小時內，呈現極度規律的週期性特徵。
-* **中午 `12:00`（2,059 筆，次高）**：由 `kernel`（1,063 筆，51.63%）與開關機相關系統服務拉高，主要來自 `01-26 12:00`（713 筆）與 `12-06 12:00`（388 筆）等單小時突發事件。
+SSH authentication and FTP services are the dominant log sources, accounting for 36.51% and 25.84% of baseline records, respectively.
 
-## 2. 作業系統理論詮釋（OS Interpretation）
+In comparison, kernel-related records account for only 15.38%.
 
-1. **核心記憶體管理與 OOM Killer 保護機制（`11-20` ～ `12-06`）**
-   當系統實體記憶體與交換空間（swap）耗盡且無法回收足夠頁面時，Linux 核心會觸發 **Out-of-Memory (OOM) Killer**，依記憶體占用與優先權分數選擇並強制終止特定使用者空間程序（本資料集中反覆終止 `httpd`），以釋放記憶體、避免整個作業系統核心崩潰（kernel panic）。這說明為何該期間會出現大量且連續的 `kernel` 日誌。
-2. **系統執行層級切換、重開機生命週期與裝置管理（`01-26 12:00`）**
-   檢視 `01-26 12:19:56` 至 `12:22:06` 的原始事件序列，可見 `shutdown: shutting down for system reboot` → `init: Switching to runlevel: 6`（Linux 定義 runlevel 6 為重新開機）→ `udev` 依序移除與重新建立裝置節點 → `syslogd` 與 `klogd` 停止並重啟。這驗證了「**高日誌頻率尖峰不等於系統當機或遭受攻擊**」——正常的系統重啟與服務初始化同樣會在短時間內產生大量核心與守護程序日誌。
-3. **系統例行排程與 PAM 權限切換機制（`04:00` 高峰）**
-   Linux 透過每日排程（如 `cron.daily`）於離峰凌晨 4 點自動執行維護作業：包含以 `uid=0` 透過 `su(pam_unix)` 切換至 `cyrus`、`news` 等服務帳號開啟與關閉工作階段，並呼叫 `logrotate` 進行日誌輪替。此處的日誌量集中反映的是作業系統正常的背景排程行為，而非異常突發。
+This distribution indicates that the baseline period is primarily characterized by recorded authentication and network-service activities.
 
-## 3. 資料能證明什麼與研究限制（Limitations & Uncertainties）
+However, the baseline group is a comparison reference and does not establish that every included date represents normal system operation.
 
-* **無法單憑日誌量直接等同於已確認故障**：本資料集缺乏官方故障標記（ground-truth failure labels）。若只看每日總量，容易將 `01-26` 的重開機誤判為與 `11-21` 相同的異常事件；必須搭配程序組成與原始訊息語意交叉驗證。
-* **缺少硬體與資源遙測數據**：系統日誌僅記錄事件發生結果，並未提供 CPU 使用率、記憶體／Swap 剩餘量或網路流量等底層指標，因此無法量化 OOM 觸發前的實際記憶體洩漏速率或外部連線頻寬。
-* **時間欄位缺少「年份」與時區基準**：原始時間戳僅記載月、日、時（如 `Jun 09 06:06:20`），跨年時序（6 月至隔年 2 月）是依日誌排列順序推斷，無法對照特定年度的外部事件或精確工作日曆。
-* **單一主機與未解析行限制**：分析對象均來自單一主機 `combo`（25,549 筆已解析紀錄），未納入少量編碼錯誤或未匹配格式的紀錄（`invalid_utf8_logs.csv`、`unparsed_logs.csv`），結論反映該台 Red Hat Linux 伺服器的運作特徵，推論至其他系統時仍須考量環境差異。
+### 3.3 Concentrated High-Activity Period
+
+The period from November 20 to December 6 contains 11,824 log records across 17 dates.
+
+The average daily log count reaches approximately 695.5 records, which is about 13.2 times the baseline daily average.
+
+During this period, the kernel contributes 11,162 log records, accounting for approximately 94.40% of the group's total activity.
+
+Among these records, 9,510 are identified as OOM-related process termination messages involving `httpd`, accounting for approximately 80.43% of all records in this period.
+
+This result indicates that repeated memory-related events are a major contributor to the concentrated increase in kernel log activity.
+
+The findings also help explain why the kernel accounts for more than half of all records in the overall dataset, despite having a much smaller proportion during the baseline period.
+
+### 3.4 Isolated Daily Peak
+
+January 26 contains 778 log records, of which 713 occur between 12:00 and 12:59.
+
+Approximately 91.6% of the day's activity is therefore concentrated within a single hour.
+
+Although the kernel remains the largest log source at 66.45%, the proportions of `udev` and other components increase to 8.35% and 20.44%, respectively.
+
+The other components include system services associated with shutdown, initialization, logging, storage monitoring, and time synchronization.
+
+The observed process composition differs substantially from the kernel-dominated high-activity period in November and December.
+
+This comparison demonstrates that high log density can result from different types of operating system activity.
+
+## 4. Comparison of Major Process Distributions Across 24 Hours
+
+![Figure 5: Hourly Process Distribution](./m1_fig5_hourly_process_stacked.png)
+
+**Figure 5.** Hourly distribution of major Linux process categories, measured in cumulative log records.
+
+### 4.1 Early-Morning Activity Peak
+
+The highest cumulative hourly log count occurs at 04:00, with 2,401 records.
+
+The process-level results show that:
+
+- All 231 `logrotate` records occur at 04:00.
+- 880 of the 944 `su(pam_unix)` records occur at 04:00, accounting for approximately 93.22% of all records from this process label.
+
+This concentration is consistent with recurring scheduled maintenance and authentication-related background activities.
+
+The timing and process composition suggest a different activity pattern from the isolated daytime peaks.
+
+However, the specific scheduling configuration cannot be established from hourly counts alone.
+
+### 4.2 Midday Activity Peak
+
+The second-highest cumulative hourly activity occurs at 12:00, with 2,059 log records.
+
+The kernel contributes 1,063 records, accounting for approximately 51.63% of the total activity at this hour.
+
+Two major date-hour intervals contribute substantially to the midday peak:
+
+| Date and Hour | Log Count |
+| :--- | ---: |
+| January 26, 12:00 | 713 |
+| December 6, 12:00 | 388 |
+
+Together, these two intervals account for approximately 53.47% of all records aggregated at 12:00.
+
+Unlike the early-morning concentration of maintenance-related process labels, the midday peak is strongly influenced by individual high-activity intervals.
+
+## 5. Operating System Interpretation
+
+### 5.1 Memory Management and the OOM Killer
+
+Linux manages physical memory and available swap space to support running processes.
+
+When memory allocation cannot be satisfied and memory-reclamation mechanisms are insufficient, the kernel may invoke the Out-of-Memory (OOM) Killer.
+
+The OOM Killer selects a process for termination using memory-related criteria and process-specific adjustments in order to reclaim memory.
+
+During the concentrated high-activity period from November 20 to December 6, repeated OOM-related termination messages involving `httpd` are observed.
+
+These records provide evidence of repeated memory-related process termination and help explain the substantial increase in kernel-generated log activity.
+
+However, the dataset does not provide direct memory utilization measurements, so the exact memory conditions preceding these events cannot be quantified.
+
+### 5.2 System Reboot, Runlevels, and Device Management
+
+The isolated activity peak on January 26 is associated with a different sequence of system events.
+
+The original log sequence between approximately 12:19:56 and 12:22:06 contains messages related to:
+
+1. System shutdown for reboot.
+2. A transition to runlevel 6 through `init`.
+3. Device management activities involving `udev`.
+4. Stopping and restarting system logging services.
+
+In traditional SysV-style Linux systems, runlevel 6 represents a reboot.
+
+System shutdown and initialization can generate numerous records within a short period because multiple services and system components change their operational states.
+
+This sequence provides evidence of a reboot-related activity peak rather than demonstrating that every high-density interval is caused by memory exhaustion or a security attack.
+
+The available records do not establish whether the reboot was planned or triggered by an underlying problem.
+
+### 5.3 Scheduled Maintenance and PAM Authentication
+
+Linux systems can use scheduled tasks, such as cron jobs, to perform recurring maintenance activities.
+
+Examples include:
+
+- System log rotation
+- Storage and system maintenance
+- Service-related background tasks
+- Execution of tasks under different user identities
+
+The concentration of `logrotate` and `su(pam_unix)` records at 04:00 is consistent with scheduled system maintenance.
+
+PAM provides authentication and session-management mechanisms, while `su` allows execution under another user identity.
+
+The observed pattern illustrates how recurring background activities can produce concentrated log activity without necessarily indicating a system failure.
+
+## 6. Research Limitations and Uncertainties
+
+### 6.1 Absence of Ground-Truth Failure Labels
+
+The dataset does not provide official ground-truth failure labels.
+
+High log counts alone cannot establish whether a system failure or security incident occurred.
+
+Process composition and original event messages are therefore required to interpret activity peaks.
+
+### 6.2 Absence of Direct Resource Measurements
+
+The dataset records system events but does not provide continuous measurements of:
+
+- CPU utilization
+- Physical memory utilization
+- Available swap space
+- Network traffic
+- Process execution time
+
+Consequently, the analysis cannot quantify the exact resource utilization associated with the observed events.
+
+### 6.3 Timestamp Limitations
+
+The original log timestamps contain month, day, and time information but do not provide explicit years.
+
+The cross-year chronological order is inferred from the sequence of records.
+
+The dataset therefore cannot be reliably associated with specific calendar years or external historical events.
+
+### 6.4 Dataset Scope and Parsing Limitations
+
+The analysis is based on 25,549 successfully parsed records from a single host, `combo`.
+
+Records that could not be parsed or contained encoding problems are excluded from this analysis.
+
+The results describe the observed characteristics of this particular Linux environment and should not be generalized to all Linux systems without additional evidence.
+
+### 6.5 Retrospective Group Selection
+
+The date groups are selected based on activity patterns observed during the preliminary analysis.
+
+They are useful for descriptive comparisons but should not be interpreted as independently validated classifications of normal and abnormal behavior.
+
+## 7. Conclusion
+
+The Week 3 analysis demonstrates that similar increases in log activity can result from different operating system behaviors.
+
+The concentrated high-activity period is dominated by kernel records and repeated OOM-related process termination messages.
+
+In contrast, the isolated January 26 peak is associated with a reboot-related event sequence and increased device-management and system-service activity.
+
+The early-morning activity peak exhibits a concentrated distribution of maintenance-related process labels, consistent with recurring scheduled activities.
+
+These findings demonstrate the importance of combining temporal frequency analysis, process composition, and original event messages when investigating Linux system behavior.
+
+The results provide a foundation for the subsequent RQ2 abnormal-event investigation and RQ3 anomaly detection method comparison.
+
+## 8. Reproducibility
+
+The analysis is implemented using Python, Pandas, and Matplotlib.
+
+The associated notebook processes the structured Linux log dataset, calculates group-level statistics, and generates Figures 4 and 5.
+
+For the analysis code and execution results, refer to:
+
+- [Week 3 Advanced Analysis Notebook](./rq1-1_week3.ipynb)
+- [Structured Linux Log Dataset](../../../linux_analysis/parsed_logs.csv)
+- [Week 2 Preliminary Analysis](./rq1-1.md)
+- [Week 2 Analysis Notebook](./rq1-1.ipynb)
+
+## 9. References
+
+- [Loghub Linux Dataset](https://github.com/logpai/loghub/tree/master/Linux)
+- [Linux Kernel Documentation: Out of Memory Handling](https://docs.kernel.org/mm/oom.html)
+- [Linux-PAM Documentation](https://www.linux-pam.org/)
+- [Linux logrotate Manual](https://man7.org/linux/man-pages/man8/logrotate.8.html)
