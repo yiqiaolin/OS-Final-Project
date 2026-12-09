@@ -503,42 +503,43 @@
                             Because timestamps contain no year, dates are
                             expressed as MM-DD.
                         </p>
-                        <ol>
-                            <li>
-                                <strong>Multi-scale time grouping:</strong>
-                                events were counted per date, per hour of day
-                                (00–23), and per minute.
-                            </li>
-                            <li>
-                                <strong>Inter-event interval (Δt):</strong>
-                                the time difference between consecutive events
-                                of the same type was measured. For SSH, the
-                                share of intervals ≤ 10 s and of same-second
-                                events (Δt = 0) was computed; for OOM, the
-                                share of intervals ≤ 60 s and ≤ 10 s.
-                            </li>
-                            <li>
-                                <strong>Burst-window alignment:</strong>
-                                single-minute peaks were compared with the 14
-                                candidate windows in <code>anomaly_windows.csv</code>
-                                (threshold: at least 20 events per minute).
-                            </li>
-                            <li>
-                                <strong>Concentration metrics:</strong>
-                                active days, active minutes, mean events per
-                                active minute, peak-minute count, cumulative
-                                share of the top 5 / top 10 minutes, and the
-                                share of events falling inside the candidate
-                                windows were computed for both event types.
-                            </li>
-                            <li>
-                                <strong>Process breakdown and raw-log evidence:</strong>
-                                for OOM events, the terminated processes were
-                                tabulated; representative raw log sequences were
-                                inspected, with remote IP addresses partially
-                                masked.
-                            </li>
-                        </ol>
+                                               <h4>1. Multi-scale Time Grouping</h4>
+                        <p>
+                            Events were counted per date, per hour of day
+                            (00–23), and per minute.
+                        </p>
+
+                        <h4>2. Inter-event Interval (Δt)</h4>
+                        <p>
+                            The time difference between consecutive events of
+                            the same type was measured. For SSH, the share of
+                            intervals ≤ 10 s and of same-second events
+                            (Δt = 0) was computed; for OOM, the share of
+                            intervals ≤ 60 s and ≤ 10 s.
+                        </p>
+
+                        <h4>3. Burst-window Alignment</h4>
+                        <p>
+                            Single-minute peaks were compared with the 14
+                            candidate windows in <code>anomaly_windows.csv</code>
+                            (threshold: at least 20 events per minute).
+                        </p>
+
+                        <h4>4. Concentration Metrics</h4>
+                        <p>
+                            Active days, active minutes, mean events per active
+                            minute, peak-minute count, cumulative share of the
+                            top 5 / top 10 minutes, and the share of events
+                            falling inside the candidate windows were computed
+                            for both event types.
+                        </p>
+
+                        <h4>5. Process Breakdown and Raw-log Evidence</h4>
+                        <p>
+                            For OOM events, the terminated processes were
+                            tabulated; representative raw log sequences were
+                            inspected, with remote IP addresses partially
+                            masked.
                         </p>
 
                         <!-- [FLEXIBLE] 可自由增加分析步驟或相關內容 -->
