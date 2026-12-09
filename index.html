@@ -471,14 +471,79 @@
                     <div>
                         <h3>Activity Distribution and Temporal Changes</h3>
 
-                        <!-- 填入 RQ1 使用的分析方法 -->
-                        <p>
-                            Describe how system activities and event patterns
-                            are analyzed, including the statistical methods,
-                            time-based grouping, and comparison approaches used.
-                        </p>
+                        <h4>Member 1 – Process Distribution and Temporal Activity Analysis</h4>
 
-                        <!-- [FLEXIBLE] 可自由增加分析步驟或相關內容 -->
+<p>
+    Python, Pandas, and Matplotlib are used to analyze
+    25,549 successfully parsed Linux log records.
+    The analysis consists of preliminary statistical
+    analysis and advanced comparative analysis.
+</p>
+
+<h4>Week 2 – Preliminary Analysis</h4>
+
+<ol>
+    <li>
+        Calculate the frequency and percentage of each
+        process and service label, and identify the
+        ten most frequently recorded log sources.
+    </li>
+    <li>
+        Arrange daily log counts in chronological order
+        from June 9 to February 28 of the following year
+        to identify high-activity periods.
+    </li>
+    <li>
+        Aggregate log records into 24 hourly categories
+        to examine daily activity patterns and identify
+        major hourly peaks.
+    </li>
+</ol>
+
+<h4>Week 3 – Advanced Analysis</h4>
+
+<ol>
+    <li>
+        Divide the observation period into three date
+        groups: a 245-day baseline period, a 17-day
+        high-activity period from November 20 to
+        December 6, and an isolated daily peak on
+        January 26.
+    </li>
+    <li>
+        Compare total log counts, average daily log
+        counts, and process percentage distributions
+        across the three date groups.
+    </li>
+    <li>
+        Compare the hourly composition of major
+        process categories to investigate the activity
+        peaks at 04:00 and 12:00.
+    </li>
+    <li>
+        Examine original log messages for evidence
+        of OOM-related process termination, system
+        reboot, and maintenance-related activities.
+    </li>
+</ol>
+
+<p>
+    Process percentages are calculated by dividing
+    the number of records from each process category
+    by the total number of records in the corresponding
+    group and multiplying by 100.
+</p>
+
+<p>
+    The selected date groups are based on observed
+    activity patterns rather than verified normal
+    or abnormal labels. Log frequency is used as
+    an indicator of recorded system activity, not
+    as a direct measurement of resource utilization
+    or system failure.
+</p>
+
+<!-- RQ1 Member 2 methodology can be added below -->
                     </div>
                 </div>
                 <!-- [EDIT] RQ1組改到這裡 -->
