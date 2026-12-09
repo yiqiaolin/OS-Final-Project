@@ -1354,6 +1354,174 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
 
                     <h4>3-3. Temporal Density-based Detection</h4>
 
+                    <p>
+                        This analysis examines the temporal distribution of
+                        Linux system logs across 25,549 parsed records to
+                        identify high-density burst windows. Using a baseline
+                        setting of a <code>1min</code> time window and a
+                        threshold of <code>20</code> logs per minute,
+                        consecutive buckets exceeding the threshold are merged
+                        into candidate burst intervals. Rather than treating
+                        high-density windows as confirmed failures or attacks,
+                        this method highlights periods of concentrated system
+                        activity for further inspection.
+                    </p>
+
+                    <!-- Top 3 burst windows table -->
+                    <div class="table-wrap">
+                        <table class="dataset-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Time Window</th>
+                                    <th>Total Logs</th>
+                                    <th>Peak / Min</th>
+                                    <th>Pattern</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Top 1</td>
+                                    <td><code>2006-01-26 12:22:00 ~ 2006-01-26 12:24:00</code></td>
+                                    <td>612</td>
+                                    <td>513</td>
+                                    <td>Mixed Events</td>
+                                </tr>
+                                <tr>
+                                    <td>Top 2</td>
+                                    <td><code>2005-12-06 12:20:00 ~ 2005-12-06 12:25:00</code></td>
+                                    <td>369</td>
+                                    <td>150</td>
+                                    <td>Mixed Events</td>
+                                </tr>
+                                <tr>
+                                    <td>Top 3</td>
+                                    <td><code>2005-10-25 10:06:00 ~ 2005-10-25 10:11:00</code></td>
+                                    <td>365</td>
+                                    <td>184</td>
+                                    <td>Mixed Events</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="caption">
+                        Table 4. Top 3 high-density burst windows detected under the baseline setting (1min window, threshold &ge; 20 logs/min).
+                    </p>
+
+                    <img src="docs/result/RQ3/rq3-3_chart1_top3_burst_windows.png"
+                        alt="Comparison of Top 3 high-density burst windows" class="result-figure" />
+
+                    <p class="caption">
+                        Figure 2. Comparison of Top 3 high-density burst windows by total logs and peak rate.
+                    </p>
+
+                    <p>
+                        Under the baseline setting, 224 candidate windows were
+                        identified, covering 9,117 log records. All Top 3 burst
+                        windows exhibit a mixed-event pattern rather than being
+                        dominated by a single exact event template, with records
+                        heavily concentrated in <code>kernel</code> and
+                        <code>udev</code> alongside <code>gpm</code> and
+                        <code>squid</code> activity.
+                    </p>
+
+                    <img src="docs/result/RQ3/rq3-3_chart2_top3_event_types.png"
+                        alt="Top event types across the Top 3 burst windows" class="result-figure" />
+
+                    <p class="caption">
+                        Figure 3. Combined top event types within the Top 3 high-density burst windows.
+                    </p>
+
+                    <!-- Sensitivity analysis table -->
+                    <div class="table-wrap">
+                        <table class="dataset-table">
+                            <thead>
+                                <tr>
+                                    <th>Time Window</th>
+                                    <th>Density Threshold</th>
+                                    <th>Candidate Windows</th>
+                                    <th>Detected Logs</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>1min</code></td>
+                                    <td>10</td>
+                                    <td>472</td>
+                                    <td>12,486</td>
+                                </tr>
+                                <tr>
+                                    <td><code>1min</code></td>
+                                    <td>20</td>
+                                    <td>224</td>
+                                    <td>9,117</td>
+                                </tr>
+                                <tr>
+                                    <td><code>1min</code></td>
+                                    <td>30</td>
+                                    <td>49</td>
+                                    <td>4,996</td>
+                                </tr>
+                                <tr>
+                                    <td><code>1min</code></td>
+                                    <td>50</td>
+                                    <td>23</td>
+                                    <td>3,695</td>
+                                </tr>
+                                <tr>
+                                    <td><code>5min</code></td>
+                                    <td>50</td>
+                                    <td>27</td>
+                                    <td>4,872</td>
+                                </tr>
+                                <tr>
+                                    <td><code>5min</code></td>
+                                    <td>100</td>
+                                    <td>13</td>
+                                    <td>3,644</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="caption">
+                        Table 5. Sensitivity comparison across different time windows and density thresholds.
+                    </p>
+
+                    <img src="docs/result/RQ3/rq3-3_chart3_sensitivity_analysis.png"
+                        alt="Sensitivity analysis of window size and density threshold" class="result-figure" />
+
+                    <p class="caption">
+                        Figure 4. Sensitivity analysis comparing candidate windows and detected log counts across window sizes and thresholds.
+                    </p>
+
+                    <p>
+                        Increasing the <code>1min</code> threshold from 20 to 30
+                        sharply reduces candidate windows from 224 to 49,
+                        indicating substantial moderate clustering between 20
+                        and 29 logs/min. Expanding the window to <code>5min</code>
+                        smooths short single-minute spikes and retains intervals
+                        with more sustained activity.
+                    </p>
+
+                    <!-- Representative findings -->
+                    <h4>Representative Findings</h4>
+
+                    <p>
+                        <strong>High-Frequency Routine Device and Kernel Logs (Potential False Positives / Missed by Keywords):</strong>
+                        Within the Top 3 burst windows, several repeated messages
+                        appear benign on their own without explicit error
+                        keywords, such as
+                        <code>udev</code> creating or removing device nodes
+                        (<code>creating device node '/udev/vcs1'</code>,
+                        <code>creating device node '/udev/vcsa1'</code>,
+                        <code>removing device node '/udev/vcsa3'</code>) and
+                        <code>kernel</code> status messages
+                        (<code>EXT3-fs: mounted filesystem with ordered data mode.</code>,
+                        <code>PCI: Found IRQ 5 for device 0000:01:0c.0</code>).
+                        While individual entries look routine, their rapid
+                        co-occurrence drives up local event density.
+                    </p>
+
                     <!-- [EDIT] 放入每分鐘事件分布、不同門檻比較及候選時間區段分析 -->
 
 
@@ -1625,11 +1793,37 @@ system failure or security incident occurred.
 
                         <!-- [EDIT] 根據 RQ3 實際結果撰寫結論 -->
                         <p>
-                            [Summarize the main findings of RQ3.]
+                            Across 25,549 parsed Linux log records, keyword
+                            matching (4,161; <code>failure</code>: 4,032,
+                            <code>failed</code>: 116, <code>error</code>: 21),
+                            OS-semantic rules (14,358; including 10,404 OOM
+                            Killer logs missed by the three keywords, 3,934
+                            SSH/PAM authentication failure logs with 11 missed
+                            plural <code>failures</code> cases, and 20
+                            <code>rpc.statd</code> format-string/byte-sequence
+                            logs), and temporal density detection (9,117 across
+                            224 <code>1min</code> windows at &ge; 20 logs/min,
+                            with Top 3 mixed-event bursts containing
+                            routine-looking <code>udev</code> and
+                            <code>kernel</code> entries) jointly cover 22,354
+                            unique records (87.50%, with 1,068 shared and 30,
+                            10,332, and 7,778 exclusive records), demonstrating
+                            complementary coverage across the three approaches.
+                        </p>
+
+                        <!-- [EDIT] 研究限制 -->
+                        <p>
+                            <strong>Key Limitation:</strong> Because the dataset
+                            lacks complete ground-truth anomaly labels, log
+                            counts do not represent distinct events or actual
+                            attacks, and detections remain sensitive to keyword
+                            selection, predefined rules, and time-window or
+                            density-threshold settings, results serve as
+                            candidates for further inspection rather than
+                            confirmed failures or attacks.
                         </p>
                     </div>
                 </div>
-
 
                 <!-- [EDIT] 整體研究結論 -->
                 <p class="subtle-note">
