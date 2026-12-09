@@ -1,4 +1,3 @@
-
 import re
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -30,13 +29,22 @@ if not LOG_PATH.exists():
 
 
 # ==========================================
-# 2. 讀取並解析原始 Linux.log
+# 2. 讀取並解析原始 Linux.log（目標：25,549 筆）
 # ==========================================
 
-# 解析格式: Month Day HH:MM:SS Host Process[PID]: Message
-LOG_PATTERN = re.compile(
+LOG_HEADER_PATTERN = re.compile(
     r"^(?P<month>[A-Z][a-z]{2})\s+(?P<day>\d{1,2})\s+(?P<time>\d{2}:\d{2}:\d{2})\s+"
-    r"(?P<host>\S+)\s+(?P<proc>[^:\[\s]+)(?:\[\d+\])?:\s*(?P<message>.*)$"
+    r"(?P<host>\S+)\s+(?P<body>.*)$"
+)
+
+# 支援標準 proc: msg、proc[pid]: msg，以及 syslogd 1.4.1: restart.
+STD_PROC_PATTERN = re.compile(
+    r"^(?P<proc>[^:\[\s]+)(?:\s+[\d.]+)?(?:\[\d+\])?:\s*(?P<message>.*)$"
+)
+
+# 支援 -- root[2421]: ROOT LOGIN ON tty2
+DASH_ROOT_PATTERN = re.compile(
+    r"^--\s+(?P<proc>[^:\[\s]+)(?:\[\d+\])?:\s*(?P<message>.*)$"
 )
 
 MONTH_MAP = {
@@ -44,19 +52,58 @@ MONTH_MAP = {
     "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12
 }
 
+# 若跑出來的解析數與 25549 差幾筆，可調整這兩個開關做微調
+INCLUDE_DASH_ROOT = True
+INCLUDE_REPEATED = False
+
+
+def parse_log_line(raw_line: str):
+    m = LOG_HEADER_PATTERN.match(raw_line.rstrip("\r\n"))
+    if not m:
+        return None
+
+    body = m.group("body").strip()
+
+    pm = STD_PROC_PATTERN.match(body)
+    if pm:
+        proc = pm.group("proc")
+        msg = pm.group("message")
+    elif INCLUDE_DASH_ROOT and DASH_ROOT_PATTERN.match(body):
+        dm = DASH_ROOT_PATTERN.match(body)
+        proc = dm.group("proc")
+        msg = dm.group("message")
+    elif INCLUDE_REPEATED and body.startswith("last message repeated "):
+        proc = "syslogd"
+        msg = body
+    else:
+        return None
+
+    return {
+        "month": m.group("month"),
+        "day": int(m.group("day")),
+        "time": m.group("time"),
+        "host": m.group("host"),
+        "proc": proc,
+        "message": msg,
+    }
+
+
 rows = []
+unmatched = []
+total_lines = 0
 current_year = 2005
 prev_month = None
 
 with open(LOG_PATH, "r", encoding="utf-8", errors="replace") as f:
     for line_num, raw_line in enumerate(f, start=1):
-        line = raw_line.rstrip("\r\n")
-        m = LOG_PATTERN.match(line)
+        total_lines += 1
+        parsed = parse_log_line(raw_line)
 
-        if not m:
+        if not parsed:
+            unmatched.append((line_num, raw_line.rstrip("\r\n")))
             continue
 
-        mon_num = MONTH_MAP[m.group("month")]
+        mon_num = MONTH_MAP[parsed["month"]]
 
         # 處理跨年（例如從 Dec 跳到 Jan）
         if prev_month is not None and mon_num < prev_month and (prev_month - mon_num) >= 6:
@@ -66,14 +113,14 @@ with open(LOG_PATH, "r", encoding="utf-8", errors="replace") as f:
 
         ts_str = (
             f"{current_year}-{mon_num:02d}-"
-            f"{int(m.group('day')):02d} {m.group('time')}"
+            f"{parsed['day']:02d} {parsed['time']}"
         )
 
         rows.append({
             "line_number": line_num,
             "timestamp": pd.to_datetime(ts_str),
-            "process": m.group("proc"),
-            "message": m.group("message"),
+            "process": parsed["proc"],
+            "message": parsed["message"],
         })
 
 df = pd.DataFrame(rows)
@@ -94,7 +141,13 @@ df["event_type"] = (
     df["process"] + ": " + df["message"].apply(make_template)
 )
 
-print(f"成功解析日誌筆數: {len(df)}")
+parse_rate = (len(df) / total_lines * 100) if total_lines else 0.0
+print(
+    f"原始總行數: {total_lines} | "
+    f"成功解析日誌筆數: {len(df)} | "
+    f"未匹配行數: {len(unmatched)} | "
+    f"解析率: {parse_rate:.2f}%"
+)
 
 
 # ==========================================

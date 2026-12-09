@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import re
 import pandas as pd
@@ -28,9 +27,18 @@ WINDOWS_PATH = OUTPUT_DIR / "rq3_3_candidate_windows.csv"
 # 2. 日誌解析設定
 # ==========================================
 
-LOG_PATTERN = re.compile(
+LOG_HEADER_PATTERN = re.compile(
     r"^(?P<month>[A-Z][a-z]{2})\s+(?P<day>\d{1,2})\s+(?P<time>\d{2}:\d{2}:\d{2})\s+"
-    r"(?P<host>\S+)\s+(?P<proc>[^:\[\s]+)(?:\[\d+\])?:\s*(?P<message>.*)$"
+    r"(?P<host>\S+)\s+(?P<body>.*)$"
+)
+
+
+STD_PROC_PATTERN = re.compile(
+    r"^(?P<proc>[^:\[\s]+)(?:\s+[\d.]+)?(?:\[\d+\])?:\s*(?P<message>.*)$"
+)
+
+DASH_ROOT_PATTERN = re.compile(
+    r"^--\s+(?P<proc>[^:\[\s]+)(?:\[\d+\])?:\s*(?P<message>.*)$"
 )
 
 MONTH_MAP = {
@@ -48,24 +56,62 @@ MONTH_MAP = {
     "Dec": 12,
 }
 
+INCLUDE_DASH_ROOT = True
+INCLUDE_REPEATED = False
+
+
+def parse_log_line(raw: str):
+    m = LOG_HEADER_PATTERN.match(raw.rstrip("\r\n"))
+    if not m:
+        return None
+
+    body = m.group("body").strip()
+
+    pm = STD_PROC_PATTERN.match(body)
+    if pm:
+        proc = pm.group("proc")
+        msg = pm.group("message")
+    elif INCLUDE_DASH_ROOT and DASH_ROOT_PATTERN.match(body):
+        dm = DASH_ROOT_PATTERN.match(body)
+        proc = dm.group("proc")
+        msg = dm.group("message")
+    elif INCLUDE_REPEATED and body.startswith("last message repeated "):
+        proc = "syslogd"
+        msg = body
+    else:
+        return None
+
+    return {
+        "month": m.group("month"),
+        "day": int(m.group("day")),
+        "time": m.group("time"),
+        "host": m.group("host"),
+        "proc": proc,
+        "message": msg,
+    }
+
 
 # ==========================================
 # 3. 讀取並解析 Linux 日誌
 # ==========================================
 
-def load_logs_df(log_path: Path) -> pd.DataFrame:
+def load_logs_df(log_path: Path):
     rows = []
+    unmatched = []
+    total_lines = 0
     year = 2005
     prev_mon = None
 
     with open(log_path, "r", encoding="utf-8", errors="replace") as f:
         for line_num, raw in enumerate(f, start=1):
-            m = LOG_PATTERN.match(raw.rstrip("\r\n"))
+            total_lines += 1
+            parsed = parse_log_line(raw)
 
-            if not m:
+            if not parsed:
+                unmatched.append((line_num, raw.rstrip("\r\n")))
                 continue
 
-            mon = MONTH_MAP[m.group("month")]
+            mon = MONTH_MAP[parsed["month"]]
 
             # 處理跨年
             if prev_mon is not None and mon < prev_mon and (prev_mon - mon) >= 6:
@@ -75,10 +121,11 @@ def load_logs_df(log_path: Path) -> pd.DataFrame:
 
             ts_str = (
                 f"{year}-{mon:02d}-"
-                f"{int(m.group('day')):02d} {m.group('time')}"
+                f"{parsed['day']:02d} {parsed['time']}"
             )
 
-            msg = m.group("message")
+            msg = parsed["message"]
+            proc = parsed["proc"]
 
             # 建立事件模板
             tmpl = re.sub(
@@ -91,12 +138,18 @@ def load_logs_df(log_path: Path) -> pd.DataFrame:
             rows.append({
                 "line_number": line_num,
                 "timestamp": pd.to_datetime(ts_str),
-                "process": m.group("proc"),
+                "process": proc,
                 "message": msg,
-                "event_type": f"{m.group('proc')}: {tmpl}",
+                "event_type": f"{proc}: {tmpl}",
             })
 
-    return pd.DataFrame(rows)
+    stats = {
+        "total_lines": total_lines,
+        "parsed_count": len(rows),
+        "unmatched_count": len(unmatched),
+        "parse_rate": (len(rows) / total_lines * 100) if total_lines else 0.0,
+    }
+    return pd.DataFrame(rows), unmatched, stats
 
 
 # ==========================================
@@ -259,7 +312,13 @@ if __name__ == "__main__":
     # 讀取資料
     # --------------------------------------
 
-    df = load_logs_df(LOG_PATH)
+    df, unmatched, stats = load_logs_df(LOG_PATH)
+    print(
+        f"\n原始總行數: {stats['total_lines']} | "
+        f"成功解析日誌筆數: {stats['parsed_count']} | "
+        f"未匹配行數: {stats['unmatched_count']} | "
+        f"解析率: {stats['parse_rate']:.2f}%"
+    )
 
     if df.empty:
         raise ValueError("沒有成功解析任何日誌。")
@@ -269,7 +328,6 @@ if __name__ == "__main__":
         parse_dates=["start", "end"]
     )
 
-    print(f"\n成功解析日誌筆數：{len(df)}")
     print(f"候選時間窗數量：{len(windows_df)}")
 
     # --------------------------------------
