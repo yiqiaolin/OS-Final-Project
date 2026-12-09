@@ -139,13 +139,13 @@
                     <!-- RQ2 -->
                     <!-- [EDIT] RQ2組的這裡要改 -->
                     <div class="question">
-                        <span>RQ 02</span>
-                        <strong>Event Concentration and Repetition</strong>
-                        <p>
-                            Are candidate events such as SSH authentication failures
-                            and OOM events concentrated or repeated?
-                        </p>
-                    </div>
+  <span>RQ 02</span>
+  <strong>Event Concentration and Repetition</strong>
+  <p>
+    How are abnormal candidate events—specifically SSH authentication failures and kernel OOM events—distributed over time, and how do their temporal concentration and repetition patterns compare?
+  </p>
+</div>
+
                     <!-- [EDIT] RQ2組改到這裡 -->
 
                     <!-- RQ3 -->
@@ -1294,8 +1294,8 @@ system failure or security incident occurred.
                         <b>01</b>
                         <h3>Data Processing</h3>
                         <p>
-                            [Describe what was learned about log parsing
-                            and data preparation.]
+                            Raw Linux system logs are semi-structured and contain noise, missing year fields, and occasional encoding anomalies (such as invalid UTF-8 bytes). We learned how to design regular expressions to parse raw text into structured schemas and normalize recurring messages into templates, achieving a 99.93% parsing success rate while isolating unparsed lines for inspection.
+
                         </p>
                     </div>
 
@@ -1303,7 +1303,8 @@ system failure or security incident occurred.
                         <b>02</b>
                         <h3>System Analysis</h3>
                         <p>
-                            [Describe what was learned about Linux system activities.]
+                            System log activity is heavily driven by core components such as the kernel, sshd, and ftpd, exhibiting distinct daily and hourly patterns. By combining temporal analysis with process composition, we learned to distinguish routine scheduled maintenance (such as 04:00 logrotate tasks) from isolated events like system reboots.
+
                         </p>
                     </div>
 
@@ -1311,8 +1312,8 @@ system failure or security incident occurred.
                         <b>03</b>
                         <h3>Anomaly Investigation</h3>
                         <p>
-                            [Describe what was learned about identifying
-                            unusual events.]
+                            Effective anomaly detection requires combining temporal analysis and OS context rather than relying solely on keyword counts.
+
                         </p>
                     </div>
 
@@ -1320,7 +1321,8 @@ system failure or security incident occurred.
                         <b>04</b>
                         <h3>Reproducibility</h3>
                         <p>
-                            [Describe what was learned about reproducible analysis.]
+                            Modular Python scripts, standardized intermediate files, and clear documentation allow independent verification and reliable team collaboration.
+
                         </p>
                     </div>
 
