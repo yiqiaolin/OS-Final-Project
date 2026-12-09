@@ -615,14 +615,248 @@
 
                     <h3>Activity Distribution and Temporal Changes</h3>
 
-                    <!-- [FLEXIBLE] 放入 RQ1 實際完成的成果 -->
-                    <!-- 可使用圖表、表格、數據卡片或文字說明 -->
-                    <!-- 不限制圖表類型、數量與呈現方式 -->
+                    <h4>Member 1 — Linux Process Distribution and Temporal Activity Patterns</h4>
 
-                    <!-- [EDIT] 分析結果與觀察 -->
-                    <p class="caption">
-                        [Add your actual findings and explanations here.]
-                    </p>
+<p>
+    This analysis investigates 25,549 successfully parsed Linux log
+    records covering 72 process and service labels. The objective is
+    to examine process frequency distributions, temporal activity
+    patterns, and the operating system behaviors associated with
+    different activity peaks.
+</p>
+
+<h4>1. Process Frequency Distribution</h4>
+
+<img src="docs/result/RQ1/RQ1_Member1_Week2_Fig1.png"
+     alt="Top 10 most frequent Linux processes"
+     style="width:100%; height:auto;">
+
+<p class="caption">
+    Figure 1. Frequency ranking of the top ten Linux process
+    and service labels, measured in log records.
+</p>
+
+<p>
+    The kernel is the dominant log source, generating 13,670
+    records (53.51%), followed by sshd(pam_unix) with 4,996
+    records (19.55%) and ftpd with 3,453 records (13.52%).
+    Together, these three sources account for approximately
+    86.58% of all parsed records.
+</p>
+
+<h4>2. Daily Log Activity</h4>
+
+<img src="docs/result/RQ1/RQ1_Member1_Week2_Fig2.png"
+     alt="Daily Linux log frequency"
+     style="width:100%; height:auto;">
+
+<p class="caption">
+    Figure 2. Daily Linux log activity from June 9 to
+    February 28, measured in records per day.
+</p>
+
+<p>
+    Nine of the ten highest-activity dates occur between
+    November 20 and December 6. November 21 has the highest
+    daily count of 1,791 records. January 26 exhibits an
+    isolated activity peak of 778 records.
+</p>
+
+<h4>3. Hourly Activity Distribution</h4>
+
+<img src="docs/result/RQ1/RQ1_Member1_Week2_Fig3.png"
+     alt="Aggregated hourly Linux log activity"
+     style="width:100%; height:auto;">
+
+<p class="caption">
+    Figure 3. Aggregated log activity across 24 hourly
+    categories, measured in cumulative log records.
+</p>
+
+<p>
+    The highest cumulative hourly activity occurs at 04:00,
+    with 2,401 records, followed by 12:00 with 2,059 records
+    and 14:00 with 1,510 records. These results demonstrate
+    that recorded system activity is unevenly distributed
+    throughout the day.
+</p>
+
+<h4>4. Process Composition Across Date Groups</h4>
+
+<img src="docs/result/RQ1/RQ1_Member1_Week3_Fig4.png"
+     alt="Process composition across different date groups"
+     style="width:100%; height:auto;">
+
+<p class="caption">
+    Figure 4. Percentage distribution of major process
+    categories across the three selected date groups.
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Date Group</th>
+            <th>Days</th>
+            <th>Total Logs</th>
+            <th>Daily Average</th>
+            <th>Kernel Share</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Baseline Period</td>
+            <td>245</td>
+            <td>12,947</td>
+            <td>52.8</td>
+            <td>15.38%</td>
+        </tr>
+        <tr>
+            <td>High-Activity Period</td>
+            <td>17</td>
+            <td>11,824</td>
+            <td>695.5</td>
+            <td>94.40%</td>
+        </tr>
+        <tr>
+            <td>Isolated Daily Peak</td>
+            <td>1</td>
+            <td>778</td>
+            <td>778.0</td>
+            <td>66.45%</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>
+    During the concentrated high-activity period, the average
+    daily log count is approximately 13.2 times the baseline
+    average. Among the 11,824 records, 9,510 contain the phrase
+    "Out of Memory", including 8,027 records matching a
+    process termination pattern involving httpd.
+</p>
+
+<p>
+    In contrast, the January 26 peak is associated with
+    reboot-related messages and increased device-management
+    activity. These findings demonstrate that high log
+    density can result from different operating system
+    behaviors.
+</p>
+
+<h4>5. Hourly Process Composition</h4>
+
+<img src="docs/result/RQ1/RQ1_Member1_Week3_Fig5.png"
+     alt="Hourly activity breakdown by major process"
+     style="width:100%; height:auto;">
+
+<p class="caption">
+    Figure 5. Hourly distribution of major Linux process
+    categories, measured in cumulative log records.
+</p>
+
+<p>
+    All 231 logrotate records and 880 of the 944
+    su(pam_unix) records occur at 04:00. This concentration
+    is consistent with recurring scheduled maintenance
+    and authentication-related background activities.
+</p>
+
+<p>
+    The midday peak is strongly influenced by individual
+    high-activity intervals, including January 26 and
+    December 6.
+</p>
+
+<h4>6. Operating System Interpretation</h4>
+
+<ul>
+    <li>
+        <strong>Memory Management:</strong>
+        Repeated OOM-related messages provide evidence of
+        memory-related process termination and help explain
+        the increase in kernel-generated log activity.
+    </li>
+    <li>
+        <strong>System Reboot:</strong>
+        Shutdown and runlevel 6 messages provide evidence
+        of reboot-related activity on January 26.
+    </li>
+    <li>
+        <strong>Scheduled Maintenance:</strong>
+        The concentration of logrotate and su(pam_unix)
+        records at 04:00 is consistent with recurring
+        maintenance activities.
+    </li>
+</ul>
+
+<h4>7. Research Limitations</h4>
+
+<ul>
+    <li>The dataset does not provide ground-truth failure labels.</li>
+    <li>Log counts do not directly measure CPU or memory utilization.</li>
+    <li>Original timestamps do not contain explicit year information.</li>
+    <li>The analysis represents a single Linux host.</li>
+    <li>Matching OOM records do not necessarily represent distinct incidents.</li>
+    <li>Date groups are selected retrospectively for descriptive comparison.</li>
+</ul>
+
+<h4>8. Conclusion</h4>
+
+<p>
+    Linux log activity is concentrated among a small number
+    of major system components and varies considerably over
+    time. Different activity peaks are associated with
+    different operating system behaviors, including
+    memory-related process termination, reboot-related
+    activity, and recurring maintenance.
+</p>
+
+<p>
+    Combining temporal analysis, process composition, and
+    original log messages provides a more meaningful
+    interpretation of system behavior than log frequency
+    alone.
+</p>
+
+<h4>9. Reports and Reproducibility</h4>
+
+<ul>
+    <li>
+        <a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week2.md">
+            Week 2 Preliminary Analysis Report
+        </a>
+    </li>
+    <li>
+        <a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week2.ipynb">
+            Week 2 Analysis Notebook
+        </a>
+    </li>
+    <li>
+        <a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week3.md">
+            Week 3 Advanced Analysis Report
+        </a>
+    </li>
+    <li>
+        <a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week3.ipynb">
+            Week 3 Advanced Analysis Notebook
+        </a>
+    </li>
+    <li>
+        <a href="https://github.com/logpai/loghub/tree/master/Linux">
+            Original Loghub Linux Dataset
+        </a>
+    </li>
+</ul>
+
+<p>
+    The analyses can be reproduced using Python, Pandas,
+    and Matplotlib by executing the associated notebooks.
+</p>
+
+<p>
+    <strong>Contributor:</strong> YU-HSIN CHIANG (1140352),
+    RQ1 Member 1.
+</p>
 
                 </div>
                 <!-- [EDIT] RQ1組改到這裡 -->
