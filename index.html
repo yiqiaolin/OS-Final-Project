@@ -1598,7 +1598,17 @@ system failure or security incident occurred.
 
                         <!-- [EDIT] 根據 RQ2 實際結果撰寫結論 -->
                         <p>
-                            [Summarize the main findings of RQ2.]
+                                                        SSH authentication failures are short-interval
+                            repeated events (87.06% of consecutive failures
+                            within 10 seconds; 13 of the 14 candidate windows)
+                            spread across 177 dates, whereas OOM events are a
+                            sustained episode of 10,404 kills confined to 24
+                            dates, dominated by <code>httpd</code> (85.57%) and
+                            repeating within 60 seconds in 80.64% of cases.
+                            Event concentration therefore depends on the time
+                            scale: SSH is concentrated in minutes, OOM in days.
+                            Neither result alone confirms an intrusion or a
+                            root cause.
                         </p>
                     </div>
                 </div>
