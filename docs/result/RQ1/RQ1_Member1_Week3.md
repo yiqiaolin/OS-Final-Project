@@ -6,7 +6,7 @@
 * **Research Question:** RQ1 — Activity Distribution and Temporal Changes
 * **Data Source:** [Loghub Linux Dataset](https://github.com/logpai/loghub/tree/master/Linux)
 * **Input Data:** [parsed_logs.csv](../../../linux_analysis/parsed_logs.csv)
-* **Analysis Notebook:** [rq1-1_week3.ipynb](./rq1-1_week3.ipynb)
+* **Analysis Notebook:** [RQ1_Member1_Week3.ipynb](./RQ1_Member1_Week3.ipynb)
 * **Dataset:** 25,549 successfully parsed log records from a single host, `combo`.
 
 ## 1. Research Objective
@@ -45,7 +45,7 @@ These groups are selected retrospectively based on observed log activity and are
 
 ## 3. Comparison of Process Distributions Across Date Groups
 
-![Figure 4: Process Distribution Across Date Groups](./m1_fig4_period_process_comparison.png)
+![Figure 4: Process Distribution Across Date Groups](./RQ1_Member1_Week3_Fig4.png)
 
 **Figure 4.** Comparison of process composition across the baseline period, concentrated high-activity period, and isolated daily peak.
 
@@ -79,7 +79,11 @@ The average daily log count reaches approximately 695.5 records, which is about 
 
 During this period, the kernel contributes 11,162 log records, accounting for approximately 94.40% of the group's total activity.
 
-Among these records, 9,510 are identified as OOM-related process termination messages involving `httpd`, accounting for approximately 80.43% of all records in this period.
+Among the 11,824 peak-period records, 9,510 contain the phrase "Out of Memory", accounting for approximately 80.43% of all records in this period.
+
+Of these 9,510 records, 8,027 also match the process termination pattern involving `httpd`.
+
+These counts represent matching log records rather than the number of distinct OOM incidents.
 
 This result indicates that repeated memory-related events are a major contributor to the concentrated increase in kernel log activity.
 
@@ -101,7 +105,7 @@ This comparison demonstrates that high log density can result from different typ
 
 ## 4. Comparison of Major Process Distributions Across 24 Hours
 
-![Figure 5: Hourly Process Distribution](./m1_fig5_hourly_process_stacked.png)
+![Figure 5: Hourly Process Distribution](./RQ1_Member1_Week3_Fig5.png)
 
 **Figure 5.** Hourly distribution of major Linux process categories, measured in cumulative log records.
 
@@ -251,14 +255,24 @@ The results provide a foundation for the subsequent RQ2 abnormal-event investiga
 
 The analysis is implemented using Python, Pandas, and Matplotlib.
 
-The associated notebook processes the structured Linux log dataset, calculates group-level statistics, and generates Figures 4 and 5.
+The associated notebook retrieves the structured Linux log dataset directly from the project repository, calculates group-level statistics, verifies message-level evidence, and generates Figures 4 and 5.
+
+Required Python packages:
+
+- pandas
+- matplotlib
+
+Generated figures:
+
+- RQ1_Member1_Week3_Fig4.png
+- RQ1_Member1_Week3_Fig5.png
 
 For the analysis code and execution results, refer to:
 
-- [Week 3 Advanced Analysis Notebook](./rq1-1_week3.ipynb)
+- [Week 3 Advanced Analysis Notebook](./RQ1_Member1_Week3.ipynb)
 - [Structured Linux Log Dataset](../../../linux_analysis/parsed_logs.csv)
-- [Week 2 Preliminary Analysis](./rq1-1.md)
-- [Week 2 Analysis Notebook](./rq1-1.ipynb)
+- [Week 2 Preliminary Analysis](./RQ1_Member1_Week2.md)
+- [Week 2 Analysis Notebook](./RQ1_Member1_Week2.ipynb)
 
 ## 9. References
 
