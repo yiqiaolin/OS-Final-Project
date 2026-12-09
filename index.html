@@ -493,11 +493,52 @@
                         <h3>Event Concentration and Repetition</h3>
 
                         <!-- 填入 RQ2 實際使用的分析方法 -->
-                        <p>
-                            Describe how candidate events such as SSH authentication
-                            failures and OOM events are identified and analyzed.
-                            Explain the time windows, event counting methods,
-                            and criteria used to investigate event concentration.
+                                                <p>
+                            Two candidate event types were extracted from
+                            <code>parsed_logs.csv</code> (25,549 records):
+                            SSH authentication failures (3,934 records, event
+                            category <em>SSH Authentication Failure</em>) and
+                            OOM Killer events (10,404 kernel records of the form
+                            <code>Out of Memory: Killed process &lt;PID&gt; (&lt;name&gt;)</code>).
+                            Because timestamps contain no year, dates are
+                            expressed as MM-DD.
+                        </p>
+                        <ol>
+                            <li>
+                                <strong>Multi-scale time grouping:</strong>
+                                events were counted per date, per hour of day
+                                (00–23), and per minute.
+                            </li>
+                            <li>
+                                <strong>Inter-event interval (Δt):</strong>
+                                the time difference between consecutive events
+                                of the same type was measured. For SSH, the
+                                share of intervals ≤ 10 s and of same-second
+                                events (Δt = 0) was computed; for OOM, the
+                                share of intervals ≤ 60 s and ≤ 10 s.
+                            </li>
+                            <li>
+                                <strong>Burst-window alignment:</strong>
+                                single-minute peaks were compared with the 14
+                                candidate windows in <code>anomaly_windows.csv</code>
+                                (threshold: at least 20 events per minute).
+                            </li>
+                            <li>
+                                <strong>Concentration metrics:</strong>
+                                active days, active minutes, mean events per
+                                active minute, peak-minute count, cumulative
+                                share of the top 5 / top 10 minutes, and the
+                                share of events falling inside the candidate
+                                windows were computed for both event types.
+                            </li>
+                            <li>
+                                <strong>Process breakdown and raw-log evidence:</strong>
+                                for OOM events, the terminated processes were
+                                tabulated; representative raw log sequences were
+                                inspected, with remote IP addresses partially
+                                masked.
+                            </li>
+                        </ol>
                         </p>
 
                         <!-- [FLEXIBLE] 可自由增加分析步驟或相關內容 -->
