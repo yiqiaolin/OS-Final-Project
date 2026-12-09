@@ -474,73 +474,59 @@
                         <h4>Member 1 – Process Distribution and Temporal Activity Analysis</h4>
 
 <p>
-    Python, Pandas, and Matplotlib are used to analyze
-    25,549 successfully parsed Linux log records.
-    The analysis consists of preliminary statistical
-    analysis and advanced comparative analysis.
+    Analyze 25,549 successfully parsed Linux log records
+    covering 72 process and service labels using Python,
+    Pandas, and Matplotlib. The analysis examines process
+    frequency, temporal activity patterns, and differences
+    in process composition across selected periods.
 </p>
 
-<h4>Week 2 – Preliminary Analysis</h4>
-
-<ol>
-    <li>
-        Calculate the frequency and percentage of each
-        process and service label, and identify the
-        ten most frequently recorded log sources.
-    </li>
-    <li>
-        Arrange daily log counts in chronological order
-        from June 9 to February 28 of the following year
-        to identify high-activity periods.
-    </li>
-    <li>
-        Aggregate log records into 24 hourly categories
-        to examine daily activity patterns and identify
-        major hourly peaks.
-    </li>
-</ol>
-
-<h4>Week 3 – Advanced Analysis</h4>
-
-<ol>
-    <li>
-        Divide the observation period into three date
-        groups: a 245-day baseline period, a 17-day
-        high-activity period from November 20 to
-        December 6, and an isolated daily peak on
-        January 26.
-    </li>
-    <li>
-        Compare total log counts, average daily log
-        counts, and process percentage distributions
-        across the three date groups.
-    </li>
-    <li>
-        Compare the hourly composition of major
-        process categories to investigate the activity
-        peaks at 04:00 and 12:00.
-    </li>
-    <li>
-        Examine original log messages for evidence
-        of OOM-related process termination, system
-        reboot, and maintenance-related activities.
-    </li>
-</ol>
+<h4>1. Process Frequency Analysis</h4>
 
 <p>
-    Process percentages are calculated by dividing
-    the number of records from each process category
-    by the total number of records in the corresponding
-    group and multiplying by 100.
+    Count the log records associated with each process
+    and service label, calculate their percentages relative
+    to the total number of records, and identify the ten
+    most frequently recorded log sources.
 </p>
 
+<h4>2. Multi-scale Time Grouping</h4>
+
 <p>
-    The selected date groups are based on observed
-    activity patterns rather than verified normal
-    or abnormal labels. Log frequency is used as
-    an indicator of recorded system activity, not
-    as a direct measurement of resource utilization
-    or system failure.
+    Aggregate log records by date and hour of day (00–23).
+    Arrange daily counts in chronological order from June 9
+    to February 28 of the following year to identify
+    concentrated high-activity periods and major hourly peaks.
+</p>
+
+<h4>3. Date-group Comparison</h4>
+
+<p>
+    Divide the observation period into three groups:
+    a 245-day baseline period, a 17-day high-activity
+    period from November 20 to December 6, and an isolated
+    daily peak on January 26. Compare total log counts,
+    daily averages, and process percentage distributions
+    across the three groups.
+</p>
+
+<h4>4. Hourly Process Composition</h4>
+
+<p>
+    Compare the distribution of major process categories
+    across 24 hourly intervals. Examine the contributions
+    of individual process labels to the activity peaks
+    at 04:00 and 12:00.
+</p>
+
+<h4>5. Raw-log Evidence and OS Interpretation</h4>
+
+<p>
+    Examine original log messages for evidence of OOM-related
+    process termination, system reboot, and scheduled
+    maintenance activities. Interpret the observed patterns
+    using operating system concepts while distinguishing
+    recorded activity from confirmed system failures.
 </p>
 
 <!-- RQ1 Member 2 methodology can be added below -->
