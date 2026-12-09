@@ -3,7 +3,7 @@
 * **Author:** YU-HSIN CHIANG (1140352)
 * **Data Source:** [Loghub Linux Dataset](https://github.com/logpai/loghub/tree/master/Linux)
 * **Project Repository:** [OS-Final-Project](https://github.com/yiqiaolin/OS-Final-Project)
-* **Analysis Notebook:** [rq1-1.ipynb](./rq1-1.ipynb)
+* **Analysis Notebook:** [RQ1_Member1_Week2.ipynb](./RQ1_Member1_Week2.ipynb)
 * **Dataset Overview:** 25,549 successfully parsed log records, covering 72 process and service labels from June 9 to February 28 of the following year, with 1,124 active date-hour intervals.
 
 ## 1. Research Objective and Methodology
@@ -36,7 +36,7 @@ The three most frequently recorded log sources account for approximately 86.58% 
 
 This distribution indicates that recorded Linux system activity is highly concentrated among a small number of kernel and system-service components.
 
-![Figure 1: Linux Process Frequency Ranking](./m1_fig1_process_ranking.png)
+![Figure 1: Linux Process Frequency Ranking](./RQ1_Member1_Week2_Fig1.png)
 
 **Figure 1.** Frequency ranking of the top ten Linux process and service labels, measured in log records.
 
@@ -65,7 +65,7 @@ The observation period extends from June 9 to February 28 of the following year.
 
 After arranging the records in chronological order, most dates exhibit relatively low log activity. However, a concentrated high-activity period appears between late November and early December, followed by an isolated daily peak in late January.
 
-![Figure 2: Daily Log Activity](./m1_fig2_daily_frequency.png)
+![Figure 2: Daily Log Activity](./RQ1_Member1_Week2_Fig2.png)
 
 **Figure 2.** Daily variation in Linux log activity, measured in log records per day.
 
@@ -101,7 +101,7 @@ Compared with most neighboring dates, this date exhibits a noticeable increase i
 
 Log records from different dates are aggregated into 24 hourly categories, from 00:00 to 23:00, to examine the overall activity distribution throughout the day.
 
-![Figure 3: Hourly Log Activity Distribution](./m1_fig3_hourly_distribution.png)
+![Figure 3: Hourly Log Activity Distribution](./RQ1_Member1_Week2_Fig3.png)
 
 **Figure 3.** Aggregate log activity by hour of day, measured in cumulative log records.
 
@@ -166,7 +166,7 @@ The preliminary RQ1 analysis provides the following findings:
 
 ## 7. Related Resources
 
-- [Preliminary Analysis Notebook](./rq1-1.ipynb)
-- [Week 3 Advanced Analysis Report](./RQ1-1_week3.md)
-- [Week 3 Advanced Analysis Notebook](./rq1-1_week3.ipynb)
+- [Preliminary Analysis Notebook](./RQ1_Member1_Week2.ipynb)
+- [Week 3 Advanced Analysis Report](./RQ1_Member1_Week3.md)
+- [Week 3 Advanced Analysis Notebook](./RQ1_Member1_Week3.ipynb)
 - [Loghub Linux Dataset](https://github.com/logpai/loghub/tree/master/Linux)
