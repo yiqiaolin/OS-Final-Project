@@ -1443,10 +1443,86 @@
                     changes in event patterns over time.
                 </p>
 
-                <pre><code>
-# Run RQ1 analysis
-[ RQ1 analysis command ]
-    </code></pre>
+                
+<h4>RQ1 Member 1 – Linux Process Distribution and Temporal Activity Patterns</h4>
+
+<p>
+    The analysis is implemented using Python, Pandas, and Matplotlib.
+    Both notebooks retrieve the required CSV datasets directly from
+    the project repository.
+</p>
+
+<h4>Required Python Packages</h4>
+
+<pre><code>pip install pandas matplotlib</code></pre>
+
+<h4>Week 2 – Preliminary Analysis</h4>
+
+<p>
+    Open the following notebook in Google Colab and select
+    Runtime &gt; Run all to reproduce the process frequency ranking,
+    daily activity trends, and hourly activity distribution.
+</p>
+
+<ul>
+    <li>
+        <a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week2.ipynb" target="_blank" rel="noopener">
+            Week 2 Analysis Notebook
+        </a>
+    </li>
+</ul>
+
+<p>Required input datasets:</p>
+
+<ul>
+    <li><code>linux_analysis/process_frequency.csv</code></li>
+    <li><code>linux_analysis/daily_frequency.csv</code></li>
+    <li><code>linux_analysis/hourly_frequency.csv</code></li>
+</ul>
+
+<p>Corresponding visualization files:</p>
+
+<ul>
+    <li><code>docs/result/RQ1/RQ1_Member1_Week2_Fig1.png</code></li>
+    <li><code>docs/result/RQ1/RQ1_Member1_Week2_Fig2.png</code></li>
+    <li><code>docs/result/RQ1/RQ1_Member1_Week2_Fig3.png</code></li>
+</ul>
+
+<h4>Week 3 – Advanced Analysis</h4>
+
+<p>
+    Open the following notebook in Google Colab and select
+    Runtime &gt; Run all to reproduce the date-group comparisons,
+    hourly process composition, and message-level evidence checks.
+</p>
+
+<ul>
+    <li>
+        <a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week3.ipynb" target="_blank" rel="noopener">
+            Week 3 Advanced Analysis Notebook
+        </a>
+    </li>
+</ul>
+
+<p>Required input dataset:</p>
+
+<ul>
+    <li><code>linux_analysis/parsed_logs.csv</code></li>
+</ul>
+
+<p>Corresponding visualization files:</p>
+
+<ul>
+    <li><code>docs/result/RQ1/RQ1_Member1_Week3_Fig4.png</code></li>
+    <li><code>docs/result/RQ1/RQ1_Member1_Week3_Fig5.png</code></li>
+</ul>
+
+<p>
+    Successful execution reproduces the statistical results and all
+    five figures. The notebooks also include data consistency checks
+    to verify the analysis results.
+</p>
+
                 <!-- [EDIT] RQ1組改到這裡 -->
 
                 <!-- [EDIT] RQ2 執行方式 -->
