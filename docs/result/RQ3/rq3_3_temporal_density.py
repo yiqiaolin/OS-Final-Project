@@ -52,7 +52,6 @@ MONTH_MAP = {
     "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12
 }
 
-# 若跑出來的解析數與 25549 差幾筆，可調整這兩個開關做微調
 INCLUDE_DASH_ROOT = True
 INCLUDE_REPEATED = False
 
