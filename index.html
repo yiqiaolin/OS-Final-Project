@@ -139,13 +139,13 @@
                     <!-- RQ2 -->
                     <!-- [EDIT] RQ2組的這裡要改 -->
                     <div class="question">
-                        <span>RQ 02</span>
-                        <strong>Event Concentration and Repetition</strong>
-                        <p>
-                            Are candidate events such as SSH authentication failures
-                            and OOM events concentrated or repeated?
-                        </p>
-                    </div>
+  <span>RQ 02</span>
+  <strong>Event Concentration and Repetition</strong>
+  <p>
+    How are abnormal candidate events—specifically SSH authentication failures and kernel OOM events—distributed over time, and how do their temporal concentration and repetition patterns compare?
+  </p>
+</div>
+
                     <!-- [EDIT] RQ2組改到這裡 -->
 
                     <!-- RQ3 -->
@@ -493,11 +493,53 @@
                         <h3>Event Concentration and Repetition</h3>
 
                         <!-- 填入 RQ2 實際使用的分析方法 -->
+                                                <p>
+                            Two candidate event types were extracted from
+                            <code>parsed_logs.csv</code> (25,549 records):
+                            SSH authentication failures (3,934 records, event
+                            category <em>SSH Authentication Failure</em>) and
+                            OOM Killer events (10,404 kernel records of the form
+                            <code>Out of Memory: Killed process &lt;PID&gt; (&lt;name&gt;)</code>).
+                            Because timestamps contain no year, dates are
+                            expressed as MM-DD.
+                        </p>
+                                               <h4>1. Multi-scale Time Grouping</h4>
                         <p>
-                            Describe how candidate events such as SSH authentication
-                            failures and OOM events are identified and analyzed.
-                            Explain the time windows, event counting methods,
-                            and criteria used to investigate event concentration.
+                            Events were counted per date, per hour of day
+                            (00–23), and per minute.
+                        </p>
+
+                        <h4>2. Inter-event Interval (Δt)</h4>
+                        <p>
+                            The time difference between consecutive events of
+                            the same type was measured. For SSH, the share of
+                            intervals ≤ 10 s and of same-second events
+                            (Δt = 0) was computed; for OOM, the share of
+                            intervals ≤ 60 s and ≤ 10 s.
+                        </p>
+
+                        <h4>3. Burst-window Alignment</h4>
+                        <p>
+                            Single-minute peaks were compared with the 14
+                            candidate windows in <code>anomaly_windows.csv</code>
+                            (threshold: at least 20 events per minute).
+                        </p>
+
+                        <h4>4. Concentration Metrics</h4>
+                        <p>
+                            Active days, active minutes, mean events per active
+                            minute, peak-minute count, cumulative share of the
+                            top 5 / top 10 minutes, and the share of events
+                            falling inside the candidate windows were computed
+                            for both event types.
+                        </p>
+
+                        <h4>5. Process Breakdown and Raw-log Evidence</h4>
+                        <p>
+                            For OOM events, the terminated processes were
+                            tabulated; representative raw log sequences were
+                            inspected, with remote IP addresses partially
+                            masked.
                         </p>
 
                         <!-- [FLEXIBLE] 可自由增加分析步驟或相關內容 -->
@@ -615,14 +657,248 @@
 
                     <h3>Activity Distribution and Temporal Changes</h3>
 
-                    <!-- [FLEXIBLE] 放入 RQ1 實際完成的成果 -->
-                    <!-- 可使用圖表、表格、數據卡片或文字說明 -->
-                    <!-- 不限制圖表類型、數量與呈現方式 -->
+                    <h4>Member 1 — Linux Process Distribution and Temporal Activity Patterns</h4>
 
-                    <!-- [EDIT] 分析結果與觀察 -->
-                    <p class="caption">
-                        [Add your actual findings and explanations here.]
-                    </p>
+<p>
+    This analysis investigates 25,549 successfully parsed Linux log
+    records covering 72 process and service labels. The objective is
+    to examine process frequency distributions, temporal activity
+    patterns, and the operating system behaviors associated with
+    different activity peaks.
+</p>
+
+<h4>1. Process Frequency Distribution</h4>
+
+<img src="docs/result/RQ1/RQ1_Member1_Week2_Fig1.png"
+     alt="Top 10 most frequent Linux processes"
+     style="width:100%; height:auto;">
+
+<p class="caption">
+    Figure 1. Frequency ranking of the top ten Linux process
+    and service labels, measured in log records.
+</p>
+
+<p>
+    The kernel is the dominant log source, generating 13,670
+    records (53.51%), followed by sshd(pam_unix) with 4,996
+    records (19.55%) and ftpd with 3,453 records (13.52%).
+    Together, these three sources account for approximately
+    86.58% of all parsed records.
+</p>
+
+<h4>2. Daily Log Activity</h4>
+
+<img src="docs/result/RQ1/RQ1_Member1_Week2_Fig2.png"
+     alt="Daily Linux log frequency"
+     style="width:100%; height:auto;">
+
+<p class="caption">
+    Figure 2. Daily Linux log activity from June 9 to
+    February 28, measured in records per day.
+</p>
+
+<p>
+    Nine of the ten highest-activity dates occur between
+    November 20 and December 6. November 21 has the highest
+    daily count of 1,791 records. January 26 exhibits an
+    isolated activity peak of 778 records.
+</p>
+
+<h4>3. Hourly Activity Distribution</h4>
+
+<img src="docs/result/RQ1/RQ1_Member1_Week2_Fig3.png"
+     alt="Aggregated hourly Linux log activity"
+     style="width:100%; height:auto;">
+
+<p class="caption">
+    Figure 3. Aggregated log activity across 24 hourly
+    categories, measured in cumulative log records.
+</p>
+
+<p>
+    The highest cumulative hourly activity occurs at 04:00,
+    with 2,401 records, followed by 12:00 with 2,059 records
+    and 14:00 with 1,510 records. These results demonstrate
+    that recorded system activity is unevenly distributed
+    throughout the day.
+</p>
+
+<h4>4. Process Composition Across Date Groups</h4>
+
+<img src="docs/result/RQ1/RQ1_Member1_Week3_Fig4.png"
+     alt="Process composition across different date groups"
+     style="width:100%; height:auto;">
+
+<p class="caption">
+    Figure 4. Percentage distribution of major process
+    categories across the three selected date groups.
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Date Group</th>
+            <th>Days</th>
+            <th>Total Logs</th>
+            <th>Daily Average</th>
+            <th>Kernel Share</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Baseline Period</td>
+            <td>245</td>
+            <td>12,947</td>
+            <td>52.8</td>
+            <td>15.38%</td>
+        </tr>
+        <tr>
+            <td>High-Activity Period</td>
+            <td>17</td>
+            <td>11,824</td>
+            <td>695.5</td>
+            <td>94.40%</td>
+        </tr>
+        <tr>
+            <td>Isolated Daily Peak</td>
+            <td>1</td>
+            <td>778</td>
+            <td>778.0</td>
+            <td>66.45%</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>
+    During the concentrated high-activity period, the average
+    daily log count is approximately 13.2 times the baseline
+    average. Among the 11,824 records, 9,510 contain the phrase
+    "Out of Memory", including 8,027 records matching a
+    process termination pattern involving httpd.
+</p>
+
+<p>
+    In contrast, the January 26 peak is associated with
+    reboot-related messages and increased device-management
+    activity. These findings demonstrate that high log
+    density can result from different operating system
+    behaviors.
+</p>
+
+<h4>5. Hourly Process Composition</h4>
+
+<img src="docs/result/RQ1/RQ1_Member1_Week3_Fig5.png"
+     alt="Hourly activity breakdown by major process"
+     style="width:100%; height:auto;">
+
+<p class="caption">
+    Figure 5. Hourly distribution of major Linux process
+    categories, measured in cumulative log records.
+</p>
+
+<p>
+    All 231 logrotate records and 880 of the 944
+    su(pam_unix) records occur at 04:00. This concentration
+    is consistent with recurring scheduled maintenance
+    and authentication-related background activities.
+</p>
+
+<p>
+    The midday peak is strongly influenced by individual
+    high-activity intervals, including January 26 and
+    December 6.
+</p>
+
+<h4>6. Operating System Interpretation</h4>
+
+<ul>
+    <li>
+        <strong>Memory Management:</strong>
+        Repeated OOM-related messages provide evidence of
+        memory-related process termination and help explain
+        the increase in kernel-generated log activity.
+    </li>
+    <li>
+        <strong>System Reboot:</strong>
+        Shutdown and runlevel 6 messages provide evidence
+        of reboot-related activity on January 26.
+    </li>
+    <li>
+        <strong>Scheduled Maintenance:</strong>
+        The concentration of logrotate and su(pam_unix)
+        records at 04:00 is consistent with recurring
+        maintenance activities.
+    </li>
+</ul>
+
+<h4>7. Research Limitations</h4>
+
+<ul>
+    <li>The dataset does not provide ground-truth failure labels.</li>
+    <li>Log counts do not directly measure CPU or memory utilization.</li>
+    <li>Original timestamps do not contain explicit year information.</li>
+    <li>The analysis represents a single Linux host.</li>
+    <li>Matching OOM records do not necessarily represent distinct incidents.</li>
+    <li>Date groups are selected retrospectively for descriptive comparison.</li>
+</ul>
+
+<h4>8. Conclusion</h4>
+
+<p>
+    Linux log activity is concentrated among a small number
+    of major system components and varies considerably over
+    time. Different activity peaks are associated with
+    different operating system behaviors, including
+    memory-related process termination, reboot-related
+    activity, and recurring maintenance.
+</p>
+
+<p>
+    Combining temporal analysis, process composition, and
+    original log messages provides a more meaningful
+    interpretation of system behavior than log frequency
+    alone.
+</p>
+
+<h4>9. Reports and Reproducibility</h4>
+
+<ul>
+    <li>
+        <a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week2.md">
+            Week 2 Preliminary Analysis Report
+        </a>
+    </li>
+    <li>
+        <a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week2.ipynb">
+            Week 2 Analysis Notebook
+        </a>
+    </li>
+    <li>
+        <a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week3.md">
+            Week 3 Advanced Analysis Report
+        </a>
+    </li>
+    <li>
+        <a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week3.ipynb">
+            Week 3 Advanced Analysis Notebook
+        </a>
+    </li>
+    <li>
+        <a href="https://github.com/logpai/loghub/tree/master/Linux">
+            Original Loghub Linux Dataset
+        </a>
+    </li>
+</ul>
+
+<p>
+    The analyses can be reproduced using Python, Pandas,
+    and Matplotlib by executing the associated notebooks.
+</p>
+
+<p>
+    <strong>Contributor:</strong> YU-HSIN CHIANG (1140352),
+    RQ1 Member 1.
+</p>
 
                 </div>
                 <!-- [EDIT] RQ1組改到這裡 -->
@@ -639,13 +915,195 @@
 
                     <h3>Event Concentration and Repetition</h3>
 
-                    <!-- [FLEXIBLE] 放入 RQ2 實際完成的成果 -->
-                    <!-- 可使用圖表、表格、事件案例或文字說明 -->
-                    <!-- 不限制圖表類型、數量與呈現方式 -->
+                                      <h4>Member 3 — SSH Authentication Failures</h4>
 
-                    <!-- [EDIT] 分析結果與觀察 -->
+                    <p>
+                        The 3,934 SSH authentication failures are spread over
+                        177 different dates and only 507 active minutes
+                        (7.76 failures per active minute on average), which
+                        indicates repeated failures packed into short bursts.
+                    </p>
+
+                    <img src="docs/result/RQ2/fig1_ssh_hourly.svg"
+                        alt="Hourly distribution of SSH authentication failures"
+                        class="result-figure" />
                     <p class="caption">
-                        [Add your actual findings and explanations here.]
+                        Figure RQ2-1. Number of SSH authentication failures per
+                        hour of day (N = 3,934 records).
+                    </p>
+
+                    <p>
+                        <strong>Short-interval repetition.</strong>
+                        Of 3,933 consecutive failure pairs, 3,424 (87.06%) are
+                        separated by 10 seconds or less, and 2,121 (53.93%)
+                        occur within the same second. This pattern is more
+                        consistent with automated repeated attempts than with
+                        manual password entry.
+                    </p>
+
+                    <p>
+                        <strong>Time-of-day and date concentration.</strong>
+                        Failures peak at 14:00 (289 records, 7.35%); the
+                        10:00–16:00 range holds 1,577 records (40.09%) and the
+                        04:00–07:00 range holds 884 (22.47%). The lowest
+                        activity is at 21:00–22:00 (112 records, 2.85%). The
+                        five busiest dates (01-23, 07-10, 11-19, 10-15, 08-29)
+                        contribute only 498 records (12.66%), so failures are
+                        recurring across the period rather than dominated by one
+                        day.
+                    </p>
+
+                    <div class="table-wrap">
+                        <table class="dataset-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Minute</th>
+                                    <th>SSH Failures</th>
+                                    <th>Share of All SSH Failures</th>
+                                    <th>In anomaly_windows.csv</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td>08-29 07:23</td><td>50</td><td>1.27%</td><td>Yes</td></tr>
+                                <tr><td>2</td><td>07-10 16:02</td><td>46</td><td>1.17%</td><td>Yes</td></tr>
+                                <tr><td>3</td><td>10-15 15:50</td><td>40</td><td>1.02%</td><td>Yes</td></tr>
+                                <tr><td>4</td><td>09-25 14:06</td><td>31</td><td>0.79%</td><td>Yes</td></tr>
+                                <tr><td>5</td><td>08-29 07:22</td><td>30</td><td>0.76%</td><td>Yes</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="caption">
+                        Table RQ2-1. The five densest one-minute windows of SSH
+                        authentication failures.
+                    </p>
+
+                    <p>
+                        13 of the 14 candidate windows in
+                        <code>anomaly_windows.csv</code> are SSH failure bursts
+                        (373 records, 9.48% of all SSH failures). The remaining
+                        window (06-30 20:53) is an
+                        <em>Other Error/Failure</em> window.
+                    </p>
+
+                    <p><strong>Representative raw log (window 02-05 18:17, lines 24459–24464):</strong></p>
+<pre><code>Feb 05 18:17:26 sshd(pam_unix): authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.154.xxx.xxx  user=root
+Feb 05 18:17:26 sshd(pam_unix): authentication failure; ... rhost=211.154.xxx.xxx  user=root
+Feb 05 18:17:27 sshd(pam_unix): authentication failure; ... rhost=211.154.xxx.xxx  user=root
+Feb 05 18:17:36 sshd(pam_unix): authentication failure; ... rhost=211.154.xxx.xxx  user=root
+Feb 05 18:17:36 sshd(pam_unix): authentication failure; ... rhost=211.154.xxx.xxx  user=root
+Feb 05 18:17:36 sshd(pam_unix): authentication failure; ... rhost=211.154.xxx.xxx  user=root</code></pre>
+                    <p>
+                        The same remote host repeatedly fails to authenticate as
+                        <code>root</code>: six failures within ten seconds, three
+                        of them in the same second.
+                    </p>
+
+                    <h4>Member 4 — OOM Events and Concentration Comparison</h4>
+
+                    <p>
+                        <strong>Concentration over days.</strong>
+                        All 10,404 OOM Killer records (40.72% of parsed
+                        records) fall within 24 dates between 11-15 and 12-09;
+                        no OOM record appears on any other date. 11-21 alone has
+                        1,750 records (16.82%), and the five busiest dates
+                        (11-21, 12-04, 12-03, 11-20, 12-05) contain 5,536
+                        records (53.21%).
+                    </p>
+
+                    <p>
+                        <strong>Repetition.</strong>
+                        Of 10,403 consecutive OOM pairs, 8,389 (80.64%) are
+                        within 60 seconds and 5,613 (53.96%) within 10 seconds,
+                        so OOM kills recur continuously over hours rather than
+                        appearing as isolated events. The densest minute
+                        (11-21 12:40) contains only 11 records.
+                    </p>
+
+                    <img src="docs/result/RQ2/fig2_oom_processes.svg"
+                        alt="Processes terminated by the Linux OOM Killer"
+                        class="result-figure" />
+                    <p class="caption">
+                        Figure RQ2-2. Processes terminated by the OOM Killer
+                        (10,404 events, 20 distinct process names).
+                    </p>
+
+                    <p>
+                        <strong>Affected processes.</strong>
+                        <code>httpd</code> accounts for 8,903 kills (85.57%),
+                        followed by <code>python</code> (1,153; 11.08%),
+                        <code>sendmail</code> (230; 2.21%), <code>mrtg</code>
+                        (50; 0.48%) and <code>mysqld</code> (25; 0.24%). These
+                        five processes make up 99.58% of all OOM kills.
+                    </p>
+
+                    <p><strong>Representative raw log (Dec 05 11:05–11:06, lines 20175–20181):</strong></p>
+<pre><code>Dec 05 11:05:41 kernel: Out of Memory: Killed process 5603 (httpd).
+Dec 05 11:05:52 kernel: Out of Memory: Killed process 5601 (python).
+Dec 05 11:06:03 kernel: Out of Memory: Killed process 5604 (httpd).
+Dec 05 11:06:08 kernel: Out of Memory: Killed process 5082 (sendmail).
+Dec 05 11:06:14 kernel: Out of Memory: Killed process 5204 (sendmail).
+Dec 05 11:06:19 kernel: Out of Memory: Killed process 5321 (sendmail).
+Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
+                    <p>
+                        Within 43 seconds the kernel terminates four different
+                        services, one every 5–11 seconds, which shows that
+                        memory pressure affected several daemons at once.
+                    </p>
+
+                    <h4>SSH vs. OOM: Temporal Concentration</h4>
+
+                    <div class="table-wrap">
+                        <table class="dataset-table">
+                            <thead>
+                                <tr>
+                                    <th>Metric</th>
+                                    <th>SSH Authentication Failure</th>
+                                    <th>OOM Killer</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Total events</td><td>3,934</td><td>10,404</td></tr>
+                                <tr><td>Active days</td><td>177</td><td>24</td></tr>
+                                <tr><td>Active minutes</td><td>507</td><td>3,276</td></tr>
+                                <tr><td>Mean events per active minute</td><td>7.76</td><td>3.18</td></tr>
+                                <tr><td>Peak minute</td><td>50 (08-29 07:23)</td><td>11 (11-21 12:40)</td></tr>
+                                <tr><td>Top 5 minutes (cumulative share)</td><td>197 (5.01%)</td><td>51 (0.49%)</td></tr>
+                                <tr><td>Top 10 minutes (cumulative share)</td><td>313 (7.96%)</td><td>101 (0.97%)</td></tr>
+                                <tr><td>Inside the 14 candidate windows</td><td>373 (9.48%)</td><td>0 (0.00%)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="caption">
+                        Table RQ2-2. Concentration metrics of SSH authentication
+                        failures and OOM events.
+                    </p>
+
+                    <img src="docs/result/RQ2/fig3_ssh_vs_oom_concentration.svg"
+                        alt="Temporal concentration comparison of SSH failures and OOM events"
+                        class="result-figure" />
+                    <p class="caption">
+                        Figure RQ2-3. Share of events in the peak minutes and in
+                        the candidate anomaly windows (%).
+                    </p>
+
+                    <p>
+                        The two event types show opposite temporal shapes. SSH
+                        failures are <strong>micro-scale bursts</strong>: they
+                        are spread over many days, but a few minutes carry up to
+                        50 failures each. OOM events are
+                        <strong>macro-scale sustained episodes</strong>:
+                        confined to 24 days, with a modest per-minute density
+                        (at most 11) that persists for thousands of minutes.
+                        Consequently, the 20-events-per-minute threshold
+                        captures SSH bursts but detects none of the OOM events.
+                    </p>
+
+                    <p class="caption">
+                        Note: counts are log records, not distinct incidents or
+                        attackers, and the logs alone cannot confirm a
+                        successful intrusion or the root cause of the memory
+                        exhaustion.
                     </p>
 
                 </div>
@@ -971,7 +1429,20 @@
                     <div>
                         <h3>Overall Findings</h3>
                         <p>
-                            [Discuss the major findings and their relationships.]
+                            <strong>RQ1 Member 1:</strong>
+The analysis reveals that Linux log activity is highly
+concentrated among a small number of major system
+components. The kernel, SSH authentication services,
+and FTP services account for approximately 86.58%
+of all successfully parsed records.
+The concentrated high-activity period exhibits an
+average daily log count approximately 13.2 times
+the baseline average.
+However, different activity peaks exhibit distinct
+process compositions and underlying event patterns.
+Combining temporal analysis, process composition,
+and original log messages provides a more meaningful
+understanding of system behavior than log frequency alone.
                         </p>
                     </div>
                 </div>
@@ -982,9 +1453,20 @@
                     <div>
                         <h3>Operating System Interpretation</h3>
                         <p>
-                            [Explain how the findings relate to operating system
-                            concepts such as services, processes, logging,
-                            error handling, and system reliability.]
+                            <strong>RQ1 Member 1:</strong>
+The observed activity patterns reflect several important
+operating system mechanisms, including kernel memory
+management, process termination, system reboot,
+device management, and scheduled maintenance.
+Repeated OOM-related messages explain much of the
+increased kernel activity between November 20 and
+December 6. The January 26 activity peak is associated
+with system reboot-related events, while the 04:00
+activity peak is consistent with recurring maintenance
+and PAM-related background activities.
+These findings demonstrate that different operating
+system mechanisms can produce similar increases
+in log frequency.
                         </p>
                     </div>
                 </div>
@@ -995,8 +1477,15 @@
                     <div>
                         <h3>Limitations</h3>
                         <p>
-                            [Describe the limitations, assumptions,
-                            and uncertainties of this analysis.]
+                            <strong>RQ1 Member 1:</strong>
+The dataset represents a single Linux host and includes
+25,549 successfully parsed log records. Log frequency
+does not directly measure CPU utilization, memory usage,
+or process execution time. The original timestamps do
+not contain explicit year information, and the dataset
+does not provide ground-truth failure labels.
+High log activity alone cannot establish whether a
+system failure or security incident occurred.
                         </p>
                     </div>
                 </div>
@@ -1029,8 +1518,8 @@
                         <b>01</b>
                         <h3>Data Processing</h3>
                         <p>
-                            [Describe what was learned about log parsing
-                            and data preparation.]
+                            Raw Linux system logs are semi-structured and contain noise, missing year fields, and occasional encoding anomalies (such as invalid UTF-8 bytes). We learned how to design regular expressions to parse raw text into structured schemas and normalize recurring messages into templates, achieving a 99.93% parsing success rate while isolating unparsed lines for inspection.
+
                         </p>
                     </div>
 
@@ -1038,7 +1527,8 @@
                         <b>02</b>
                         <h3>System Analysis</h3>
                         <p>
-                            [Describe what was learned about Linux system activities.]
+                            System log activity is heavily driven by core components such as the kernel, sshd, and ftpd, exhibiting distinct daily and hourly patterns. By combining temporal analysis with process composition, we learned to distinguish routine scheduled maintenance (such as 04:00 logrotate tasks) from isolated events like system reboots.
+
                         </p>
                     </div>
 
@@ -1046,8 +1536,8 @@
                         <b>03</b>
                         <h3>Anomaly Investigation</h3>
                         <p>
-                            [Describe what was learned about identifying
-                            unusual events.]
+                            Effective anomaly detection requires combining temporal analysis and OS context rather than relying solely on keyword counts.
+
                         </p>
                     </div>
 
@@ -1055,7 +1545,8 @@
                         <b>04</b>
                         <h3>Reproducibility</h3>
                         <p>
-                            [Describe what was learned about reproducible analysis.]
+                            Modular Python scripts, standardized intermediate files, and clear documentation allow independent verification and reliable team collaboration.
+
                         </p>
                     </div>
 
@@ -1108,7 +1599,17 @@
 
                         <!-- [EDIT] 根據 RQ2 實際結果撰寫結論 -->
                         <p>
-                            [Summarize the main findings of RQ2.]
+                                                        SSH authentication failures are short-interval
+                            repeated events (87.06% of consecutive failures
+                            within 10 seconds; 13 of the 14 candidate windows)
+                            spread across 177 dates, whereas OOM events are a
+                            sustained episode of 10,404 kills confined to 24
+                            dates, dominated by <code>httpd</code> (85.57%) and
+                            repeating within 60 seconds in 80.64% of cases.
+                            Event concentration therefore depends on the time
+                            scale: SSH is concentrated in minutes, OOM in days.
+                            Neither result alone confirms an intrusion or a
+                            root cause.
                         </p>
                     </div>
                 </div>
@@ -1209,10 +1710,86 @@
                     changes in event patterns over time.
                 </p>
 
-                <pre><code>
-# Run RQ1 analysis
-[ RQ1 analysis command ]
-    </code></pre>
+                
+<h4>RQ1 Member 1 – Linux Process Distribution and Temporal Activity Patterns</h4>
+
+<p>
+    The analysis is implemented using Python, Pandas, and Matplotlib.
+    Both notebooks retrieve the required CSV datasets directly from
+    the project repository.
+</p>
+
+<h4>Required Python Packages</h4>
+
+<pre><code>pip install pandas matplotlib</code></pre>
+
+<h4>Week 2 – Preliminary Analysis</h4>
+
+<p>
+    Open the following notebook in Google Colab and select
+    Runtime &gt; Run all to reproduce the process frequency ranking,
+    daily activity trends, and hourly activity distribution.
+</p>
+
+<ul>
+    <li>
+        <a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week2.ipynb" target="_blank" rel="noopener">
+            Week 2 Analysis Notebook
+        </a>
+    </li>
+</ul>
+
+<p>Required input datasets:</p>
+
+<ul>
+    <li><code>linux_analysis/process_frequency.csv</code></li>
+    <li><code>linux_analysis/daily_frequency.csv</code></li>
+    <li><code>linux_analysis/hourly_frequency.csv</code></li>
+</ul>
+
+<p>Corresponding visualization files:</p>
+
+<ul>
+    <li><code>docs/result/RQ1/RQ1_Member1_Week2_Fig1.png</code></li>
+    <li><code>docs/result/RQ1/RQ1_Member1_Week2_Fig2.png</code></li>
+    <li><code>docs/result/RQ1/RQ1_Member1_Week2_Fig3.png</code></li>
+</ul>
+
+<h4>Week 3 – Advanced Analysis</h4>
+
+<p>
+    Open the following notebook in Google Colab and select
+    Runtime &gt; Run all to reproduce the date-group comparisons,
+    hourly process composition, and message-level evidence checks.
+</p>
+
+<ul>
+    <li>
+        <a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week3.ipynb" target="_blank" rel="noopener">
+            Week 3 Advanced Analysis Notebook
+        </a>
+    </li>
+</ul>
+
+<p>Required input dataset:</p>
+
+<ul>
+    <li><code>linux_analysis/parsed_logs.csv</code></li>
+</ul>
+
+<p>Corresponding visualization files:</p>
+
+<ul>
+    <li><code>docs/result/RQ1/RQ1_Member1_Week3_Fig4.png</code></li>
+    <li><code>docs/result/RQ1/RQ1_Member1_Week3_Fig5.png</code></li>
+</ul>
+
+<p>
+    Successful execution reproduces the statistical results and all
+    five figures. The notebooks also include data consistency checks
+    to verify the analysis results.
+</p>
+
                 <!-- [EDIT] RQ1組改到這裡 -->
 
                 <!-- [EDIT] RQ2 執行方式 -->
