@@ -1633,82 +1633,232 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
             <!-- 共同編輯               -->
             <!-- ========================================= -->
 
-            <section class="report-section" id="discussion">
+            
+<section class="report-section" id="discussion">
 
-                <div class="section-kicker">05 / DISCUSSION</div>
-                <h2>Discussion</h2>
+    <div class="section-kicker">05 / DISCUSSION</div>
+    <h2>Discussion</h2>
 
-                <!-- 根據實際研究發現進行綜合討論 -->
-                <!-- 可討論三個 RQ 之間的關聯 -->
+    <div class="insight">
+        <span>FINDINGS</span>
 
-                <div class="insight">
-                    <span>FINDINGS</span>
+        <div>
+            <h3>Overall Findings</h3>
 
-                    <div>
-                        <h3>Overall Findings</h3>
-                        <p>
-                            <strong>RQ1 Member 1:</strong>
-The analysis reveals that Linux log activity is highly
-concentrated among a small number of major system
-components. The kernel, SSH authentication services,
-and FTP services account for approximately 86.58%
-of all successfully parsed records.
-The concentrated high-activity period exhibits an
-average daily log count approximately 13.2 times
-the baseline average.
-However, different activity peaks exhibit distinct
-process compositions and underlying event patterns.
-Combining temporal analysis, process composition,
-and original log messages provides a more meaningful
-understanding of system behavior than log frequency alone.
-                        </p>
-                    </div>
-                </div>
+            <h4>1. Relationship Between System Activity and Candidate Events</h4>
 
-                <div class="insight">
-                    <span>OS INTERPRETATION</span>
+            <p>
+                The results of RQ1 and RQ2 reveal a strong relationship
+                between overall system activity and specific event patterns.
+                RQ1 identifies a concentrated high-activity period from
+                November 20 to December 6, during which kernel records
+                account for 94.40% of all log activity.
+                RQ2 identifies 10,404 OOM Killer records concentrated
+                across 24 dates between November 15 and December 9.
+                These overlapping periods indicate that repeated
+                memory-related process termination is a major contributor
+                to the increase in kernel log activity.
+            </p>
 
-                    <div>
-                        <h3>Operating System Interpretation</h3>
-                        <p>
-                            <strong>RQ1 Member 1:</strong>
-The observed activity patterns reflect several important
-operating system mechanisms, including kernel memory
-management, process termination, system reboot,
-device management, and scheduled maintenance.
-Repeated OOM-related messages explain much of the
-increased kernel activity between November 20 and
-December 6. The January 26 activity peak is associated
-with system reboot-related events, while the 04:00
-activity peak is consistent with recurring maintenance
-and PAM-related background activities.
-These findings demonstrate that different operating
-system mechanisms can produce similar increases
-in log frequency.
-                        </p>
-                    </div>
-                </div>
+            <p>
+                Message-template analysis further supports this finding:
+                the most frequent template records the termination of
+                httpd by the OOM Killer, appearing 8,903 times.
+                In contrast, SSH authentication failures occur across
+                177 dates and exhibit short, concentrated bursts.
+                Approximately 87.06% of consecutive SSH failure records
+                occur within 10 seconds, whereas OOM records exhibit
+                sustained repetition across a narrower range of dates.
+                These findings demonstrate that event concentration
+                depends strongly on the time scale of analysis.
+            </p>
 
-                <div class="insight">
-                    <span>LIMITATIONS</span>
+            <h4>2. Complementarity of Detection Methods</h4>
 
-                    <div>
-                        <h3>Limitations</h3>
-                        <p>
-                            <strong>RQ1 Member 1:</strong>
-The dataset represents a single Linux host and includes
-25,549 successfully parsed log records. Log frequency
-does not directly measure CPU utilization, memory usage,
-or process execution time. The original timestamps do
-not contain explicit year information, and the dataset
-does not provide ground-truth failure labels.
-High log activity alone cannot establish whether a
-system failure or security incident occurred.
-                        </p>
-                    </div>
-                </div>
+            <p>
+                RQ3 demonstrates that keyword-based detection,
+                OS-semantic rule-based detection, and temporal
+                density-based detection identify different aspects
+                of system behavior. Keyword-based detection identifies
+                4,161 records, OS-semantic rules identify 14,358 records,
+                and temporal density-based detection identifies
+                9,117 records.
+            </p>
 
-            </section>
+            <p>
+                The selected keywords fail to identify all 10,404
+                OOM Killer records because these messages do not
+                contain the specified keywords. OS-semantic rules
+                address this limitation by recognizing operating
+                system-specific event patterns. However, semantic
+                rules remain dependent on predefined conditions
+                and may overlook unfamiliar event types.
+            </p>
+
+            <p>
+                Temporal density-based detection identifies concentrated
+                activity regardless of specific error keywords.
+                For example, the January 26 activity peak identified
+                in RQ1 also appears among the highest-density periods
+                in RQ3. Its log composition includes kernel and
+                device-management activities associated with system
+                reboot and initialization.
+            </p>
+
+            <p>
+                The three methods collectively identify 22,354 unique
+                log records, accounting for approximately 87.50%
+                of the dataset. Their complementary results demonstrate
+                the value of combining message content, operating
+                system semantics, and temporal information.
+                However, detection coverage should not be interpreted
+                as detection accuracy.
+            </p>
+        </div>
+    </div>
+
+    <div class="insight">
+        <span>OS INTERPRETATION</span>
+
+        <div>
+            <h3>Operating System Interpretation</h3>
+
+            <h4>1. Memory Management and Process Termination</h4>
+
+            <p>
+                The concentration of OOM Killer records reflects
+                the role of the Linux kernel in memory management
+                and resource protection. When memory allocation
+                cannot be satisfied, the kernel may terminate
+                selected processes to reclaim memory.
+                The repeated termination of httpd suggests recurring
+                memory pressure during the identified high-activity
+                period. Nevertheless, the available logs do not
+                establish whether the underlying cause is a memory
+                leak, increased workload, or another resource-related
+                condition.
+            </p>
+
+            <h4>2. Authentication and Access Control</h4>
+
+            <p>
+                SSH authentication failures reflect the operation
+                of remote-access services and PAM authentication
+                mechanisms. The short intervals between repeated
+                failures are consistent with automated authentication
+                attempts and illustrate the importance of access
+                control and security monitoring.
+                However, repeated authentication failures do not
+                establish that unauthorized access was successful.
+            </p>
+
+            <h4>3. System Reboot and Scheduled Maintenance</h4>
+
+            <p>
+                High log density is not necessarily associated
+                with abnormal system behavior. The January 26 peak
+                includes reboot-related messages, kernel initialization,
+                and device-management activities. Similarly,
+                the concentration of logrotate and su(pam_unix)
+                records at 04:00 is consistent with recurring
+                scheduled maintenance and authentication-related
+                background activities.
+            </p>
+
+            <p>
+                These examples explain why temporal density-based
+                detection can identify routine-looking system
+                activities as candidate abnormal periods.
+                Operating system context and original log messages
+                are therefore essential for distinguishing resource
+                pressure, authentication activity, and routine
+                system operations.
+            </p>
+
+        </div>
+    </div>
+
+    <div class="insight">
+        <span>LIMITATIONS</span>
+
+        <div>
+            <h3>Limitations</h3>
+
+            <h4>1. Dataset Scope and Log Parsing</h4>
+
+            <p>
+                The dataset represents a single Linux host and
+                contains 25,549 successfully parsed log records.
+                Another 18 records could not be parsed.
+                Differences in log formats, encoding, and preprocessing
+                rules may affect which records are included in
+                the analysis. Message-template normalization may
+                also merge distinct events or separate semantically
+                similar messages, affecting frequency statistics.
+            </p>
+
+            <h4>2. Timestamp and Resource Measurement Limitations</h4>
+
+            <p>
+                The original timestamps do not contain explicit
+                year information and provide only second-level
+                time precision. Records sharing the same timestamp
+                cannot necessarily be interpreted as simultaneous
+                independent events. Furthermore, log frequency
+                does not directly measure CPU utilization,
+                memory consumption, network traffic, or process
+                execution time.
+            </p>
+
+            <h4>3. Detection Rules and Time-window Sensitivity</h4>
+
+            <p>
+                Detection results depend on keyword selection,
+                semantic rules, time-window length, and density
+                thresholds. The 14 candidate failure-event windows
+                examined in RQ1 and RQ2 differ in scope from
+                the 224 overall log-density candidate windows
+                identified in RQ3.
+            </p>
+
+            <p>
+                In RQ2, none of the OOM Killer records fall within
+                the 14 candidate failure-event windows, despite
+                their high overall frequency. This illustrates
+                how short time windows may overlook sustained
+                resource-related activity. Conversely, overall
+                log-density detection may identify routine
+                system initialization as a high-density period.
+            </p>
+
+            <h4>4. Absence of Ground-truth Anomaly Labels</h4>
+
+            <p>
+                The dataset does not provide complete ground-truth
+                anomaly labels. Therefore, the accuracy, precision,
+                and recall of the three detection methods cannot
+                be reliably evaluated. Log counts also represent
+                recorded messages rather than necessarily distinct
+                incidents.
+            </p>
+
+            <p>
+                The results support conclusions about activity
+                distribution, recurring event patterns, temporal
+                concentration, and the complementary coverage
+                of detection methods. However, they cannot
+                independently confirm successful security attacks,
+                the root cause of memory exhaustion, the reason
+                for system reboot, or the overall reliability
+                of the operating system. Further system measurements
+                and manual investigation are required.
+            </p>
+
+        </div>
+    </div>
+
+</section>
+
 
 
             <!-- ========================================= -->
