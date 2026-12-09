@@ -1205,7 +1205,20 @@
                     <div>
                         <h3>Overall Findings</h3>
                         <p>
-                            [Discuss the major findings and their relationships.]
+                            <strong>RQ1 Member 1:</strong>
+The analysis reveals that Linux log activity is highly
+concentrated among a small number of major system
+components. The kernel, SSH authentication services,
+and FTP services account for approximately 86.58%
+of all successfully parsed records.
+The concentrated high-activity period exhibits an
+average daily log count approximately 13.2 times
+the baseline average.
+However, different activity peaks exhibit distinct
+process compositions and underlying event patterns.
+Combining temporal analysis, process composition,
+and original log messages provides a more meaningful
+understanding of system behavior than log frequency alone.
                         </p>
                     </div>
                 </div>
@@ -1216,9 +1229,20 @@
                     <div>
                         <h3>Operating System Interpretation</h3>
                         <p>
-                            [Explain how the findings relate to operating system
-                            concepts such as services, processes, logging,
-                            error handling, and system reliability.]
+                            <strong>RQ1 Member 1:</strong>
+The observed activity patterns reflect several important
+operating system mechanisms, including kernel memory
+management, process termination, system reboot,
+device management, and scheduled maintenance.
+Repeated OOM-related messages explain much of the
+increased kernel activity between November 20 and
+December 6. The January 26 activity peak is associated
+with system reboot-related events, while the 04:00
+activity peak is consistent with recurring maintenance
+and PAM-related background activities.
+These findings demonstrate that different operating
+system mechanisms can produce similar increases
+in log frequency.
                         </p>
                     </div>
                 </div>
@@ -1229,8 +1253,15 @@
                     <div>
                         <h3>Limitations</h3>
                         <p>
-                            [Describe the limitations, assumptions,
-                            and uncertainties of this analysis.]
+                            <strong>RQ1 Member 1:</strong>
+The dataset represents a single Linux host and includes
+25,549 successfully parsed log records. Log frequency
+does not directly measure CPU utilization, memory usage,
+or process execution time. The original timestamps do
+not contain explicit year information, and the dataset
+does not provide ground-truth failure labels.
+High log activity alone cannot establish whether a
+system failure or security incident occurred.
                         </p>
                     </div>
                 </div>
