@@ -2206,7 +2206,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             Log frequency alone does not establish resource
                             utilization or confirmed system failures.
                         </p>
-                        </p>
+                        
                         <!-- Member 2 RQ1 conclusion addition; Member 1 conclusion retained -->
                         <p>
                             Message-template analysis further identifies the httpd
@@ -2270,7 +2270,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             keywords; it also requires understanding the actual meaning of
                             operating system events.
                         </p>
-                        </p>
+                        
                         <p>
                             <strong>2. OS semantic analysis provides deeper interpretation than text search.</strong>
                             Analyzing the 20 special <code>rpc.statd</code> records revealed
@@ -2279,7 +2279,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             Attack; however, they can only be described as suspicious
                             indicators, as these logs alone cannot prove a successful attack.
                         </p>
-                        </p>
+                        
                         <p>
                             <strong>3. The three detection approaches are complementary.</strong>
                             Keyword-based detection (RQ3-1) identified 4,161 records by
@@ -2290,7 +2290,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             9,125 records as high-activity intervals based on temporal
                             distribution and event density.
                         </p>
-                        </p>
+                        
                         <p>
                             <strong>Combined results.</strong>
                             All three methods jointly detected 1,068 records, while RQ3-2
@@ -2329,7 +2329,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             Killer events form a sustained episode of 10,404 kills
                             confined to 24 dates.
                         </p>
-                        </p>
+                        
                         <p>
                             RQ3 demonstrated that the three detection methods capture
                             different subsets of events. Keyword search missed all
@@ -2343,7 +2343,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             three methods together covered 22,354 unique records
                             (87.50%).
                         </p>
-                        </p>
+                        
                         <p>
                             Taken together, the three research questions show that no
                             single indicator is sufficient for interpreting system
@@ -2360,7 +2360,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             temporal patterns at an appropriate scale, and inspection
                             of the original log messages.
                         </p>
-                        </p>
+                        
                         <p>
                             <strong>Key Limitations:</strong> The analysis is based
                             on a single Linux host with no year information in
