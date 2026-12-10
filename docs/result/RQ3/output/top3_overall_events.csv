@@ -35,12 +35,13 @@ udev: removing device node '/udev/vcs6',5,0.4
 udev: removing device node '/udev/vcsa6',5,0.4
 udev: removing device node '/udev/vcs7',5,0.4
 udev: removing device node '/udev/vcsa7',5,0.4
-gpm: *** info [mice.c(<NUM>)]: ,5,0.4
+gpm: *** info [mice.c(<NUM>)]:,5,0.4
 gpm: imps2: Auto-detected intellimouse PS/<NUM>,5,0.4
 kernel: audit(<NUM>.<NUM>:<NUM>): item=<NUM> inode=<NUM> dev=<NUM>:<NUM>,5,0.4
 squid: .,4,0.3
 udev: removing device node '/udev/vcs1',4,0.3
 udev: removing device node '/udev/vcsa1',4,0.3
+syslogd: restart.,3,0.2
 syslog: syslogd startup succeeded,3,0.2
 syslog: klogd startup succeeded,3,0.2
 "kernel: klogd <NUM>.<NUM>.<NUM>, log source = /proc/kmsg started.",3,0.2
@@ -113,11 +114,11 @@ hcid: HCI daemon ver <NUM>.<NUM> started,3,0.2
 bluetooth: hcid startup succeeded,3,0.2
 kernel: Transparent bridge - <NUM>:<NUM>:1e.<NUM>,3,0.2
 bluetooth: sdpd startup succeeded,3,0.2
-sdpd: sdpd v1.<NUM> started ,3,0.2
+sdpd: sdpd v1.<NUM> started,3,0.2
 kernel: PCI: Using IRQ router PIIX/ICH [<NUM>/<NUM>] at <NUM>:<NUM>:1f.<NUM>,3,0.2
-network: Setting network parameters:  succeeded ,3,0.2
+network: Setting network parameters:  succeeded,3,0.2
 kernel: apm: BIOS version <NUM>.<NUM> Flags 0x03 (Driver version <NUM>.16ac),3,0.2
-network: Bringing up loopback interface:  succeeded ,3,0.2
+network: Bringing up loopback interface:  succeeded,3,0.2
 kernel: audit(<NUM>.<NUM>:<NUM>): initialized,3,0.2
 "kernel: Total HugeTLB memory allocated, <NUM>",3,0.2
 kernel: VFS: Disk quotas dquot_6.<NUM>.<NUM>,3,0.2
@@ -144,24 +145,24 @@ kernel: Uniform Multi-Platform E-IDE driver Revision: <NUM>.00alpha2,3,0.2
 autofs: automount startup succeeded,3,0.2
 kernel: ide: Assuming 33MHz system bus speed for PIO modes; override with idebus=xx,3,0.2
 kernel: ICH: IDE controller at PCI slot <NUM>:<NUM>:1f.<NUM>,3,0.2
-smartd: smartd version <NUM>.<NUM> Copyright (C) <NUM>-<NUM> Bruce Allen ,3,0.2
+smartd: smartd version <NUM>.<NUM> Copyright (C) <NUM>-<NUM> Bruce Allen,3,0.2
 kernel: ICH: chipset revision <NUM>,3,0.2
-smartd: Home page is http://smartmontools.sourceforge.net/  ,3,0.2
+smartd: Home page is http://smartmontools.sourceforge.net/,3,0.2
 kernel: ICH: not <NUM>%% native mode: will probe irqs later,3,0.2
-smartd: Opened configuration file /etc/smartd.conf ,3,0.2
+smartd: Opened configuration file /etc/smartd.conf,3,0.2
 "kernel: ide0: BM-DMA at 0xffa0-0xffa7, BIOS settings: hda:DMA, hdb:pio",3,0.2
-smartd: Configuration file /etc/smartd.conf parsed. ,3,0.2
+smartd: Configuration file /etc/smartd.conf parsed.,3,0.2
 "kernel: ide1: BM-DMA at 0xffa8-0xffaf, BIOS settings: hdc:DMA, hdd:pio",3,0.2
-"smartd: Device: /dev/hda, opened ",3,0.2
+"smartd: Device: /dev/hda, opened",3,0.2
 "kernel: hda: IBM-DTLA-<NUM>, ATA DISK drive",3,0.2
-"smartd: Device: /dev/hda, found in smartd database. ",3,0.2
+"smartd: Device: /dev/hda, found in smartd database.",3,0.2
 kernel: Using cfq io scheduler,3,0.2
-"smartd: Device: /dev/hda, is SMART capable. Adding to ""monitor"" list. ",3,0.2
+"smartd: Device: /dev/hda, is SMART capable. Adding to ""monitor"" list.",3,0.2
 "kernel: ide0 at 0x1f0-0x1f7,0x3f6 on irq <NUM>",3,0.2
-smartd: Monitoring <NUM> ATA and <NUM> SCSI devices ,3,0.2
+smartd: Monitoring <NUM> ATA and <NUM> SCSI devices,3,0.2
 "kernel: hdc: SAMSUNG CD-ROM SN-<NUM>, ATAPI CD/DVD-ROM drive",3,0.2
 apmd: Charge: * * * (-<NUM>% unknown),3,0.2
-smartd: smartd has fork()ed into background mode. New PID=<NUM>. ,3,0.2
+smartd: smartd has fork()ed into background mode. New PID=<NUM>.,3,0.2
 smartd: smartd startup succeeded,3,0.2
 kernel: hdc: Disabling (U)DMA for SAMSUNG CD-ROM SN-<NUM> (blacklisted),3,0.2
 "kernel: ide1 at 0x170-0x177,0x376 on irq <NUM>",3,0.2
@@ -237,7 +238,7 @@ xinetd: Started working: <NUM> available services,3,0.2
 udev: creating device node '/udev/lp0',3,0.2
 spamassassin: spamd startup succeeded,3,0.2
 privoxy: privoxy startup succeeded,3,0.2
-gpm: *** info [startup.c(<NUM>)]: ,3,0.2
+gpm: *** info [startup.c(<NUM>)]:,3,0.2
 gpm: Started gpm successfully. Entered daemon mode.,3,0.2
 gpm: gpm startup succeeded,3,0.2
 su(pam_unix): session opened for user htt by (uid=<NUM>),3,0.2
@@ -249,7 +250,7 @@ crond: crond startup succeeded,3,0.2
 xfs: xfs startup succeeded,3,0.2
 anacron: anacron startup succeeded,3,0.2
 atd: atd startup succeeded,3,0.2
-readahead: Starting background readahead: ,3,0.2
+readahead: Starting background readahead:,3,0.2
 rc: Starting readahead:  succeeded,3,0.2
 messagebus: messagebus startup succeeded,3,0.2
 httpd: httpd startup succeeded,3,0.2
@@ -258,13 +259,13 @@ named: named startup succeeded,3,0.2
 snmpd: snmpd startup succeeded,3,0.2
 ntpd: ntpd <NUM>.<NUM>.<NUM>@<NUM>.<NUM>-r Thu Mar <NUM> <NUM>:<NUM>:<NUM> EST <NUM> (<NUM>),3,0.2
 ntpd: ntpd startup succeeded,3,0.2
-snmpd: NET-SNMP version <NUM>.<NUM>.<NUM> ,3,0.2
+snmpd: NET-SNMP version <NUM>.<NUM>.<NUM>,3,0.2
 ntpd: precision = <NUM>.<NUM> usec,3,0.2
 ntpd: kernel time sync status <NUM>,3,0.2
 ntpd: frequency initialized <NUM>.<NUM> PPM from /var/lib/ntp/drift,3,0.2
 "ntpd: configure: keyword ""authenticate"" unknown, line ignored",3,0.2
 mysqld: Starting MySQL:  succeeded,3,0.2
-"rsyncd: rsyncd version <NUM>.<NUM>.<NUM> starting, listening on port <NUM> ",3,0.2
+"rsyncd: rsyncd version <NUM>.<NUM>.<NUM> starting, listening on port <NUM>",3,0.2
 mdmonitor: mdadm succeeded,3,0.2
 mdmpd: mdmpd failed,3,0.2
 udev: removing device node '/udev/vcs8',3,0.2
@@ -277,21 +278,21 @@ init: Switching to runlevel: <NUM>,2,0.1
 atd: atd shutdown succeeded,2,0.1
 privoxy: privoxy shutdown succeeded,2,0.1
 cups: cupsd shutdown succeeded,2,0.1
-cannaserver: irw_killserver:cannaserver end ,2,0.1
+cannaserver: irw_killserver:cannaserver end,2,0.1
 canna: Stopping Canna server: succeeded,2,0.1
 gpm: gpm shutdown succeeded,2,0.1
 httpd: httpd shutdown succeeded,2,0.1
-squid: Stopping squid: ,2,0.1
+squid: Stopping squid:,2,0.1
 squid: Squid Parent: child process <NUM> exited with status <NUM>,2,0.1
 squid: ,2,0.1
 rc: Stopping squid:  succeeded,2,0.1
 sshd: sshd -TERM succeeded,2,0.1
 sendmail: sendmail shutdown succeeded,2,0.1
 spamassassin: spamd shutdown succeeded,2,0.1
-smartd: smartd received signal <NUM>: Terminated ,2,0.1
-smartd: smartd is exiting (exit status <NUM>) ,2,0.1
+smartd: smartd received signal <NUM>: Terminated,2,0.1
+smartd: smartd is exiting (exit status <NUM>),2,0.1
 smartd: smartd shutdown succeeded,2,0.1
-snmpd: Received TERM or STOP signal...  shutting down... ,2,0.1
+snmpd: Received TERM or STOP signal...  shutting down...,2,0.1
 snmpd: snmpd shutdown succeeded,2,0.1
 xinetd: Exiting...,2,0.1
 xinetd: xinetd shutdown succeeded,2,0.1
@@ -307,9 +308,9 @@ kernel: Kernel logging (proc) stopped.,2,0.1
 kernel: Kernel log daemon terminating.,2,0.1
 syslog: klogd shutdown succeeded,2,0.1
 kernel: Kernel command line: ro root=LABEL=/ rhgb quiet,2,0.1
-sysctl: net.ipv4.conf.default.rp_filter = <NUM> ,2,0.1
-sysctl: kernel.sysrq = <NUM> ,2,0.1
-sysctl: kernel.core_uses_pid = <NUM> ,2,0.1
+sysctl: net.ipv4.conf.default.rp_filter = <NUM>,2,0.1
+sysctl: kernel.sysrq = <NUM>,2,0.1
+sysctl: kernel.core_uses_pid = <NUM>,2,0.1
 kernel: audit: initializing netlink socket (disabled),2,0.1
 kernel: SELinux:  Disabled at runtime.,2,0.1
 kernel: SELinux:  Unregistering netfilter hooks,2,0.1
@@ -329,7 +330,7 @@ kernel: audit(<NUM>.<NUM>:<NUM>): item=<NUM> name=/proc/sys/kernel/hotplug inode
 kernel: audit(<NUM>.<NUM>:<NUM>): syscall=<NUM> exit=<NUM> a0=<NUM> a1=fef3cbb0 a2=aea13c a3=<NUM> items=<NUM> pid=<NUM> loginuid=-<NUM> uid=<NUM> gid=<NUM> euid=<NUM> suid=<NUM> fsuid=<NUM> egid=<NUM> sgid=<NUM> fsgid=<NUM>,2,0.1
 sshd(pam_unix): session closed for user root,1,0.1
 messagebus: messagebus -TERM succeeded,1,0.1
-xfs: terminating ,1,0.1
+xfs: terminating,1,0.1
 xfs: xfs shutdown succeeded,1,0.1
 FreeWnn: jserver shutdown succeeded,1,0.1
 mysqld: Stopping MySQL:  succeeded,1,0.1

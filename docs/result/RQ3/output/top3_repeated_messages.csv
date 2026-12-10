@@ -11,6 +11,6 @@
 2,2005-12-06 12:20:00,2005-12-06 12:25:00,udev,removing device node '/udev/vcs3',2,0.5
 3,2005-10-25 10:06:00,2005-10-25 10:11:00,udev,creating device node '/udev/vcsa4',2,0.5
 3,2005-10-25 10:06:00,2005-10-25 10:11:00,kernel,3c59x: Donald Becker and others. www.scyld.com/network/vortex.html,2,0.5
+3,2005-10-25 10:06:00,2005-10-25 10:11:00,udev,removing device node '/udev/vcs3',2,0.5
 3,2005-10-25 10:06:00,2005-10-25 10:11:00,gpm,imps2: Auto-detected intellimouse PS/2,2,0.5
 3,2005-10-25 10:06:00,2005-10-25 10:11:00,udev,removing device node '/udev/vcs2',2,0.5
-3,2005-10-25 10:06:00,2005-10-25 10:11:00,kernel,PCI: Found IRQ 5 for device 0000:01:0c.0,2,0.5
