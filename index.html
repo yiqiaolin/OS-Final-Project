@@ -1601,184 +1601,23 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
 
 
 
-                    <!-- ========================================= -->
-                    <!-- RQ3-3 TEMPORAL DENSITY-BASED DETECTION   -->
-                    <!-- ========================================= -->
 
-                    <h4>3-3. Temporal Density-based Detection</h4>
-
-                    <p>
-                        This analysis examines the temporal distribution of
-                        Linux system logs across 25,549 parsed records to
-                        identify high-density burst windows. Using a baseline
-                        setting of a <code>1min</code> time window and a
-                        threshold of <code>20</code> logs per minute,
-                        consecutive buckets exceeding the threshold are merged
-                        into candidate burst intervals. Rather than treating
-                        high-density windows as confirmed failures or attacks,
-                        this method highlights periods of concentrated system
-                        activity for further inspection.
-                    </p>
-
-                    <!-- Top 3 burst windows table -->
-                    <div class="table-wrap">
-                        <table class="dataset-table">
-                            <thead>
-                                <tr>
-                                    <th>Rank</th>
-                                    <th>Time Window</th>
-                                    <th>Total Logs</th>
-                                    <th>Peak / Min</th>
-                                    <th>Pattern</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Top 1</td>
-                                    <td><code>2006-01-26 12:22:00 ~ 2006-01-26 12:24:00</code></td>
-                                    <td>612</td>
-                                    <td>514</td>
-                                    <td>Mixed Events</td>
-                                </tr>
-                                <tr>
-                                    <td>Top 2</td>
-                                    <td><code>2005-12-06 12:20:00 ~ 2005-12-06 12:25:00</code></td>
-                                    <td>369</td>
-                                    <td>150</td>
-                                    <td>Mixed Events</td>
-                                </tr>
-                                <tr>
-                                    <td>Top 3</td>
-                                    <td><code>2005-10-25 10:06:00 ~ 2005-10-25 10:11:00</code></td>
-                                    <td>365</td>
-                                    <td>185</td>
-                                    <td>Mixed Events</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p class="caption">
-                        Table 4. Top 3 high-density burst windows detected under the baseline setting (1min window,
-                        threshold &ge; 20 logs/min).
-                    </p>
-
-                    <img src="docs/result/RQ3/rq3-3_chart1_top3_burst_windows.png"
-                        alt="Comparison of Top 3 high-density burst windows" class="result-figure" />
-
-                    <p class="caption">
-                        Figure 2. Comparison of Top 3 high-density burst windows by total logs and peak rate.
-                    </p>
-
-                    <p>
-                        Under the baseline setting, 224 candidate windows were
-                        identified, covering 9,125 log records. All Top 3 burst
-                        windows exhibit a mixed-event pattern rather than being
-                        dominated by a single exact event template, with records
-                        heavily concentrated in <code>kernel</code> and
-                        <code>udev</code> alongside <code>gpm</code> and
-                        <code>squid</code> activity.
-                    </p>
-
-                    <img src="docs/result/RQ3/rq3-3_chart2_top3_event_types.png"
-                        alt="Top event types across the Top 3 burst windows" class="result-figure" />
-
-                    <p class="caption">
-                        Figure 3. Combined top event types within the Top 3 high-density burst windows.
-                    </p>
-
-                    <!-- Sensitivity analysis table -->
-                    <div class="table-wrap">
-                        <table class="dataset-table">
-                            <thead>
-                                <tr>
-                                    <th>Time Window</th>
-                                    <th>Density Threshold</th>
-                                    <th>Candidate Windows</th>
-                                    <th>Detected Logs</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><code>1min</code></td>
-                                    <td>10</td>
-                                    <td>472</td>
-                                    <td>12,494</td>
-                                </tr>
-                                <tr>
-                                    <td><code>1min</code></td>
-                                    <td>20</td>
-                                    <td>224</td>
-                                    <td>9,125</td>
-                                </tr>
-                                <tr>
-                                    <td><code>1min</code></td>
-                                    <td>30</td>
-                                    <td>49</td>
-                                    <td>5,004</td>
-                                </tr>
-                                <tr>
-                                    <td><code>1min</code></td>
-                                    <td>50</td>
-                                    <td>23</td>
-                                    <td>3,703</td>
-                                </tr>
-                                <tr>
-                                    <td><code>5min</code></td>
-                                    <td>50</td>
-                                    <td>27</td>
-                                    <td>4,880</td>
-                                </tr>
-                                <tr>
-                                    <td><code>5min</code></td>
-                                    <td>100</td>
-                                    <td>13</td>
-                                    <td>3,652</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p class="caption">
-                        Table 5. Sensitivity comparison across different time windows and density thresholds.
-                    </p>
-
-                    <img src="docs/result/RQ3/rq3-3_chart3_sensitivity_analysis.png"
-                        alt="Sensitivity analysis of window size and density threshold" class="result-figure" />
-
-                    <p class="caption">
-                        Figure 4. Sensitivity analysis comparing candidate windows and detected log counts across window
-                        sizes and thresholds.
-                    </p>
-
-                    <p>
-                        Increasing the <code>1min</code> threshold from 20 to 30
-                        sharply reduces candidate windows from 224 to 49,
-                        indicating substantial moderate clustering between 20
-                        and 29 logs/min. Expanding the window to <code>5min</code>
-                        smooths short single-minute spikes and retains intervals
-                        with more sustained activity.
-                    </p>
-
-                    <!-- Representative findings -->
-                    <h4>Representative Findings</h4>
-
-                    <p>
-                        <strong>High-Frequency Routine Device and Kernel Logs (Potential False Positives / Missed by
-                            Keywords):</strong>
-                        Within the Top 3 burst windows, several repeated messages
-                        appear benign on their own without explicit error
-                        keywords, such as
-                        <code>udev</code> creating or removing device nodes
-                        (<code>creating device node '/udev/vcs1'</code>,
-                        <code>creating device node '/udev/vcsa1'</code>,
-                        <code>removing device node '/udev/vcs5'</code>) and
-                        <code>kernel</code> status messages
-                        (<code>EXT3-fs: mounted filesystem with ordered data mode.</code>,
-                        <code>PCI: Found IRQ 5 for device 0000:01:0c.0</code>).
-                        While individual entries look routine, their rapid
-                        co-occurrence drives up local event density.
+                    Within the Top 3 burst windows, several repeated messages
+                    appear benign on their own without explicit error
+                    keywords, such as
+                    <code>udev</code> creating or removing device nodes
+                    (<code>creating device node '/udev/vcs1'</code>,
+                    <code>creating device node '/udev/vcsa1'</code>,
+                    <code>removing device node '/udev/vcs5'</code>) and
+                    <code>kernel</code> status messages
+                    (<code>EXT3-fs: mounted filesystem with ordered data mode.</code>,
+                    <code>PCI: Found IRQ 5 for device 0000:01:0c.0</code>).
+                    While individual entries look routine, their rapid
+                    co-occurrence drives up local event density.
                     </p>
 
                     <!-- [EDIT] 放入每分鐘事件分布、不同門檻比較及候選時間區段分析 -->
+
 
 
                     <!-- ========================================= -->
@@ -1787,7 +1626,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
 
                     <h4>Overall Comparison</h4>
 
-                    <!-- [EDIT] 三種偵測方法的整合比較圖 -->
+                    <!-- Three-method integration comparison -->
                     <img src="docs/result/RQ3/output/integration_figure2_overlap_regions.png"
                         alt="Exclusive Detection Regions of Three Detection Methods" class="result-figure" />
 
@@ -1796,19 +1635,19 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                         among the three detection methods.
                     </p>
 
-                    <!-- [EDIT] 整合三種偵測方法的結果、互補性與限制 -->
+                    <!-- Integrated results, complementarity, and limitations -->
                     <p>
                         The three detection methods identified 4,161,
-                        14,358, and 9,117 log records, respectively.
+                        14,358, and 9,125 log records, respectively.
                         Based on record-level matching, they collectively
-                        covered 22,354 unique records, representing 87.50%
+                        covered 22,362 unique records, representing 87.53%
                         of the 25,549 parsed log records. A total of 1,068
                         records were detected by all three methods.
 
                         In terms of exclusive detection results,
                         OS-semantic rule-based detection identified
                         10,332 unique records, while temporal density-based
-                        detection identified 7,778 and keyword-based
+                        detection identified 7,786 and keyword-based
                         detection identified 30. These results demonstrate
                         that the three approaches provide complementary
                         perspectives by examining log content, OS event
@@ -1825,6 +1664,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                     </p>
 
                 </div>
+
 
 
                 <!-- [FLEXIBLE] 可複製 figure-card 增加更多分析成果 -->
@@ -1875,7 +1715,170 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             Approximately 87.06% of consecutive SSH failure records
                             occur within 10 seconds, whereas OOM records exhibit
                             sustained repetition across a narrower range of dates.
-                            These findings demonstrate that event concentration
+                            <!-- ========================================= -->
+                            <!-- RQ3-3 TEMPORAL DENSITY-BASED DETECTION   -->
+                            <!-- ========================================= -->
+
+                        <h4>3-3. Temporal Density-based Detection</h4>
+
+                        <p>
+                            This analysis examines the temporal distribution of
+                            Linux system logs across 25,549 parsed records to
+                            identify high-density burst windows. Using a baseline
+                            setting of a <code>1min</code> time window and a
+                            threshold of <code>20</code> logs per minute,
+                            consecutive buckets meeting or exceeding the threshold are merged
+                            into candidate burst intervals. Rather than treating
+                            high-density windows as confirmed failures or attacks,
+                            this method highlights periods of concentrated system
+                            activity for further inspection.
+                        </p>
+
+                        <!-- Top 3 burst windows table -->
+                        <div class="table-wrap">
+                            <table class="dataset-table">
+                                <thead>
+                                    <tr>
+                                        <th>Rank</th>
+                                        <th>Time Window</th>
+                                        <th>Total Logs</th>
+                                        <th>Peak / Min</th>
+                                        <th>Pattern</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Top 1</td>
+                                        <td><code>2006-01-26 12:22:00 ~ 2006-01-26 12:24:00</code></td>
+                                        <td>612</td>
+                                        <td>514</td>
+                                        <td>Mixed Events</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Top 2</td>
+                                        <td><code>2005-12-06 12:20:00 ~ 2005-12-06 12:25:00</code></td>
+                                        <td>369</td>
+                                        <td>150</td>
+                                        <td>Mixed Events</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Top 3</td>
+                                        <td><code>2005-10-25 10:06:00 ~ 2005-10-25 10:11:00</code></td>
+                                        <td>365</td>
+                                        <td>185</td>
+                                        <td>Mixed Events</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="caption">
+                            Table 4. Top 3 high-density burst windows detected under the baseline setting (1min window,
+                            threshold &ge; 20 logs/min).
+                        </p>
+
+                        <img src="docs/result/RQ3/rq3-3_chart1_top3_burst_windows.png"
+                            alt="Comparison of Top 3 high-density burst windows" class="result-figure" />
+
+                        <p class="caption">
+                            Figure 2. Comparison of Top 3 high-density burst windows by total logs and peak rate.
+                        </p>
+
+                        <p>
+                            Under the baseline setting, 224 candidate windows were
+                            identified, covering 9,125 log records. All Top 3 burst
+                            windows exhibit a mixed-event pattern rather than being
+                            dominated by a single exact event template, with records
+                            heavily concentrated in <code>kernel</code> and
+                            <code>udev</code> alongside <code>gpm</code> and
+                            <code>squid</code> activity.
+                        </p>
+
+                        <img src="docs/result/RQ3/rq3-3_chart2_top3_event_types.png"
+                            alt="Top event types across the Top 3 burst windows" class="result-figure" />
+
+                        <p class="caption">
+                            Figure 3. Combined top event types within the Top 3 high-density burst windows.
+                        </p>
+
+                        <!-- Sensitivity analysis table -->
+                        <div class="table-wrap">
+                            <table class="dataset-table">
+                                <thead>
+                                    <tr>
+                                        <th>Time Window</th>
+                                        <th>Density Threshold</th>
+                                        <th>Candidate Windows</th>
+                                        <th>Detected Logs</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>1min</code></td>
+                                        <td>10</td>
+                                        <td>472</td>
+                                        <td>12,494</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>1min</code></td>
+                                        <td>20</td>
+                                        <td>224</td>
+                                        <td>9,125</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>1min</code></td>
+                                        <td>30</td>
+                                        <td>49</td>
+                                        <td>5,004</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>1min</code></td>
+                                        <td>50</td>
+                                        <td>23</td>
+                                        <td>3,703</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>5min</code></td>
+                                        <td>50</td>
+                                        <td>27</td>
+                                        <td>4,880</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>5min</code></td>
+                                        <td>100</td>
+                                        <td>13</td>
+                                        <td>3,652</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="caption">
+                            Table 5. Sensitivity comparison across different time windows and density thresholds.
+                        </p>
+
+                        <img src="docs/result/RQ3/rq3-3_chart3_sensitivity_analysis.png"
+                            alt="Sensitivity analysis of window size and density threshold" class="result-figure" />
+
+                        <p class="caption">
+                            Figure 4. Sensitivity analysis comparing candidate windows and detected log counts across
+                            window
+                            sizes and thresholds.
+                        </p>
+
+                        <p>
+                            Increasing the <code>1min</code> threshold from 20 to 30
+                            sharply reduces candidate windows from 224 to 49,
+                            indicating substantial moderate clustering between 20
+                            and 29 logs/min. Expanding the window to <code>5min</code>
+                            smooths short single-minute spikes and retains intervals
+                            with more sustained activity.
+                        </p>
+
+                        <!-- Representative findings -->
+                        <h4>Representative Findings</h4>
+
+                        <p>
+                            <strong>High-Frequency Routine Device and Kernel Logs (Potential False Positives / Missed by
+                                Keywords):</strong> These findings demonstrate that event concentration
                             depends strongly on the time scale of analysis.
                         </p>
 
@@ -1913,7 +1916,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             of system behavior. Keyword-based detection identifies
                             4,161 records, OS-semantic rules identify 14,358 records,
                             and temporal density-based detection identifies
-                            9,117 records.
+                            9,125 records.
                         </p>
 
                         <p>
@@ -1937,8 +1940,8 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                         </p>
 
                         <p>
-                            The three methods collectively identify 22,354 unique
-                            log records, accounting for approximately 87.50%
+                            The three methods collectively identify 22,362 unique
+                            log records, accounting for approximately 87.53%
                             of the dataset. Their complementary results demonstrate
                             the value of combining message content, operating
                             system semantics, and temporal information.
@@ -2260,50 +2263,44 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                     <div>
                         <h3>Comparison of Detection Methods</h3>
 
-                        <p>
-                            <strong>1. Keyword search alone may miss important OS events.</strong>
-                            All 10,404 OOM log records matched none of <code>error</code>,
-                            <code>failed</code>, or <code>failure</code>. Out of 3,934
-                            SSH/PAM authentication failure records, 11 were missed by
-                            keyword search because their messages used the plural form
-                            <code>failures</code>. Log analysis cannot rely solely on text
-                            keywords; it also requires understanding the actual meaning of
-                            operating system events.
-                        </p>
-                        
-                        <p>
-                            <strong>2. OS semantic analysis provides deeper interpretation than text search.</strong>
-                            Analyzing the 20 special <code>rpc.statd</code> records revealed
-                            unusual format strings and anomalous byte sequences. These
-                            patterns exhibit characteristics associated with a Format String
-                            Attack; however, they can only be described as suspicious
-                            indicators, as these logs alone cannot prove a successful attack.
-                        </p>
-                        
-                        <p>
-                            <strong>3. The three detection approaches are complementary.</strong>
-                            Keyword-based detection (RQ3-1) identified 4,161 records by
-                            filtering logs based on error keywords in the message text.
-                            OS-semantic rule-based detection (RQ3-2) identified 14,358
-                            records based on operating system event semantics such as OOM
-                            and SSH/PAM. Temporal density-based detection (RQ3-3) identified
-                            9,125 records as high-activity intervals based on temporal
-                            distribution and event density.
-                        </p>
-                        
-                        <p>
-                            <strong>Combined results.</strong>
-                            All three methods jointly detected 1,068 records, while RQ3-2
-                            uniquely detected 10,332 records and RQ3-3 uniquely detected
-                            7,778 records. The union across all three methods is 22,354
-                            records, accounting for 87.50% of the 25,549 records. This shows
-                            that different methods can identify system logs worthy of
-                            investigation from distinct perspectives.
-                        </p>
+                        <!-- [EDIT] 根據 RQ3 實際結果撰寫結論 -->
+                        <h4>1. Keyword Search Alone May Miss Important OS Events</h4>
+                        <ul>
+                            <li>All 10,404 OOM log records matched none of <code>error</code>, <code>failed</code>, or
+                                <code>failure</code>.
+                            </li>
+                            <li>Out of 3,934 SSH/PAM authentication failure records, 11 were missed by keyword search
+                                because their messages used the plural form <code>failures</code>.</li>
+                            <li>Log analysis cannot rely solely on text keywords; it also requires understanding the
+                                actual meaning of operating system events.</li>
+                        </ul>
+
+                        <h4>2. OS Semantic Analysis Provides Deeper Interpretation Than Text Search</h4>
+                        <p style="font-size: 16px; line-height: 1.7;">Analyzing the 20 special <code>rpc.statd</code>
+                            records revealed unusual format strings and anomalous byte sequences. These patterns exhibit
+                            characteristics associated with a Format String Attack; however, they can only be described
+                            as suspicious indicators, as these logs alone cannot prove a successful attack.</p>
+
+                        <h4>3. The Three Detection Approaches Are Complementary</h4>
+                        <ul>
+                            <li><strong>RQ3-1 Keyword-based Detection:</strong> 4,161 detected records — filters logs
+                                based on error keywords in the message text.</li>
+                            <li><strong>RQ3-2 OS-Semantic Rule-based Detection:</strong> 14,358 detected records —
+                                identifies logs based on operating system event semantics such as OOM and SSH/PAM.</li>
+                            <li><strong>RQ3-3 Temporal Density-based Detection:</strong> 9,125 detected records —
+                                identifies high-activity intervals based on temporal distribution and event density.
+                            </li>
+                        </ul>
+                        <h4>Combined Results:</h4>
+                        <p style="font-size: 16px; line-height: 1.7;">All three methods jointly detected 1,068 records,
+                            while RQ3-2 uniquely detected 10,332 records and RQ3-3 uniquely detected 7,786 records. The
+                            union across all three methods is 22,362 records, accounting for 87.53% of the 25,549
+                            records. This shows that different methods can identify system logs worthy of investigation
+                            from distinct perspectives.</p>
                     </div>
                 </div>
 
-                                               <!-- 整體研究結論 -->
+                <!-- 整體研究結論 -->
                 <div class="insight">
                     <span>OVERALL</span>
 
@@ -2400,6 +2397,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                     conducted for the three research questions.
                 </p>
 
+
                 <!-- ========================================= -->
                 <!-- DATA PREPROCESSING                        -->
                 <!-- ========================================= -->
@@ -2409,7 +2407,6 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                 <p>
                     Process the original Linux system logs and convert
                     raw log entries into structured data.
-
                     The preprocessing program extracts log fields,
                     normalizes message templates, classifies events,
                     and generates statistical summaries for subsequent
@@ -2419,6 +2416,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                 <!-- 執行資料前處理 -->
                 <pre><code>
 # Run Linux log preprocessing
+
 ./.venv/bin/python src/analyze_linux.py dataset/Linux.log
 </code></pre>
 
@@ -2440,7 +2438,31 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                     <li><code>linux_analysis/keyword_frequency.csv</code></li>
                     <li><code>linux_analysis/anomaly_windows.csv</code></li>
                     <li><code>linux_analysis/unparsed_logs.csv</code></li>
+                    <li><code>linux_analysis/invalid_utf8_logs.csv</code></li>
                 </ul>
+
+                <!-- 無效 UTF-8 日誌分析 -->
+                <h4>Invalid UTF-8 Log Detection</h4>
+
+                <p>
+                    Detect Linux log entries containing invalid UTF-8 byte sequences.
+                    The program identifies decoding errors, preserves the invalid
+                    bytes in hexadecimal escape format, and extracts relevant log
+                    information for further investigation.
+                </p>
+
+                <!-- 執行無效 UTF-8 日誌檢查 -->
+                <pre><code>
+# Run invalid UTF-8 log detection
+
+./.venv/bin/python src/extract_invalid_utf8.py
+</code></pre>
+
+                <p>
+                    The detection program generates a CSV file containing
+                    the original line number, timestamp, process name,
+                    log message, invalid bytes, and invalid byte count.
+                </p>
 
                 <!-- [EDIT] RQ1 執行方式 -->
                 <!-- [EDIT] RQ1組的這裡要改 -->
@@ -2898,16 +2920,11 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
 
                     <h3>Team Contributions</h3>
 
-                    <p>
-                        Describe each member's contribution to the project,
-                        including data preparation, programming, analysis,
-                        interpretation, and documentation.
-                    </p>
-
                     <!-- [EDIT] 可依照實際分工增加或刪除成員 -->
                     <ul>
                         <li>姜羽芯(1140352) — Discussion (RQ1–RQ3), RQ1 (Linux Process and Temporal Activity Analysis)</li>
-                        <li>蕭歆嬡(1140340) — RQ1 (Message Template Frequency and Unparsed Log Analysis, Daily Template Time-Series Analysis)</li>
+                        <li>蕭歆嬡(1140340) — RQ1 (Message Template Frequency and Unparsed Log Analysis, Daily Template
+                            Time-Series Analysis)</li>
                         <li>謝睿涵(1140451) — Overall Conclusion, RQ2(SSH) </li>
                         <li>王鳳儀(1140458) — What we learn, RQ2(OOM) </li>
                         <li>林以喬(1140449) — Data preparation, RQ3(3-1, 3-2, 3-4)</li>

@@ -47,7 +47,7 @@ RQ3-2 依照原先定義的三項語意規則重新建立逐筆偵測結果：
 | Parsed Logs | 25,549 | 0 |
 | Invalid UTF-8 Logs | 20 | 0 |
 | Keyword Matches | 4,161 | 0 |
-| Temporal Burst Results | 9,117 | 0 |
+| Temporal Burst Results | 9,125 | 0 |
 
 四份資料均未發現重複行號，降低了因重複資料而影響交集計算的可能性。
 
@@ -60,14 +60,14 @@ RQ3-2 依照原先定義的三項語意規則重新建立逐筆偵測結果：
 | Detection Method | Detected Records | Percentage of All Logs |
 |---|---:|---:|
 | RQ3-1 Keyword-based | 4,161 | 16.29% |
-| RQ3-2 OS-Semantic Rule-based | 14,358 | 56.19% |
-| RQ3-3 Temporal Density-based | 9,117 | 35.68% |
+| RQ3-2 OS-Semantic Rule-based | 14,358 | 56.20% |
+| RQ3-3 Temporal Density-based | 9,125 | 35.72% |
 
 *Note: Percentages are calculated using 25,549 parsed log records as the denominator. The results overlap and therefore cannot be added directly.*
 
-RQ3-2 的偵測筆數最多，共 14,358 筆，占全部日誌約 56.19%。這表示根據作業系統事件特徵所建立的規則，能辨識出大量單純關鍵字搜尋無法完整涵蓋的日誌。
+RQ3-2 的偵測筆數最多，共 14,358 筆，占全部日誌約 56.20%。這表示根據作業系統事件特徵所建立的規則，能辨識出大量單純關鍵字搜尋無法完整涵蓋的日誌。
 
-RQ3-3 則偵測到 9,117 筆日誌，顯示時間密度分析能從日誌的時間分布補充其他方法的偵測結果。
+RQ3-3 則偵測到 9,125 筆日誌，顯示時間密度分析能從日誌的時間分布補充其他方法的偵測結果。
 
 **Figure 1. Detection Records by Method**
 
@@ -94,12 +94,12 @@ RQ3-3 則偵測到 9,117 筆日誌，顯示時間密度分析能從日誌的時�
 |---|---:|
 | Only RQ3-1 | 30 |
 | Only RQ3-2 | 10,332 |
-| Only RQ3-3 | 7,778 |
+| Only RQ3-3 | 7,786 |
 | RQ3-1 + RQ3-2 only | 2,875 |
 | RQ3-1 + RQ3-3 only | 188 |
 | RQ3-2 + RQ3-3 only | 83 |
 | All Three Methods | 1,068 |
-| **Total Union** | **22,354** |
+| **Total Union** | **22,362** |
 
 **Figure 2. Exclusive Detection Regions**
 
@@ -109,7 +109,7 @@ RQ3-3 則偵測到 9,117 筆日誌，顯示時間密度分析能從日誌的時�
 
 - RQ3-1 單獨偵測到 30 筆日誌。
 - RQ3-2 單獨偵測到 10,332 筆日誌。
-- RQ3-3 單獨偵測到 7,778 筆日誌。
+- RQ3-3 單獨偵測到 7,786 筆日誌。
 
 其中，RQ3-2 與 RQ3-3 都具有相當數量的獨立偵測結果，顯示這兩種方法能補充關鍵字搜尋未涵蓋的日誌。
 
@@ -125,7 +125,7 @@ RQ3-2 的獨立偵測數量為 10,332 筆，是三種方法中最多的。
 
 ### 4.2 Contribution of Temporal Density Detection
 
-RQ3-3 單獨偵測到 7,778 筆日誌。
+RQ3-3 單獨偵測到 7,786 筆日誌。
 
 這些紀錄未被另外兩種方法標記，但出現在設定條件所辨識的高密度時間區間中。
 
@@ -143,7 +143,7 @@ RQ3-3 單獨偵測到 7,778 筆日誌。
 
 ## 5. Conclusion
 
-本研究整合三種日誌偵測方法後，共涵蓋 22,354 筆不同的日誌紀錄，占全部 25,549 筆日誌約 87.50%。
+本研究整合三種日誌偵測方法後，共涵蓋 22,362 筆不同的日誌紀錄，占全部 25,549 筆日誌約 87.53%。
 
 其中，RQ3-2 的獨立偵測結果最多，RQ3-3 也提供了大量額外的時間密度偵測結果。這說明作業系統語意分析與時間密度分析能補充單純關鍵字搜尋的不足。
 
