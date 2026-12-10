@@ -2111,11 +2111,65 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                     </div>
                 </div>
 
-                <!-- [EDIT] 整體研究結論 -->
-                <p class="subtle-note">
-                    [Add the overall conclusion and the most important
-                    limitations of this project.]
-                </p>
+                               <!-- 整體研究結論 -->
+                <div class="insight">
+                    <span>OVERALL</span>
+
+                    <div>
+                        <h3>Overall Conclusion</h3>
+
+                        <p>
+                            This project shows that Linux system logs, when
+                            parsed into structured records and examined at
+                            multiple time scales, reveal clearly distinguishable
+                            operating system behaviors. RQ1 found that log
+                            activity is dominated by a few components (kernel,
+                            sshd, and ftpd account for 86.58% of records) and
+                            that activity peaks arise from different causes:
+                            memory-related process termination, system reboot,
+                            and scheduled maintenance. RQ2 showed that candidate
+                            abnormal events differ in their temporal shape:
+                            SSH authentication failures form short, repeated
+                            bursts within minutes across 177 dates, whereas OOM
+                            Killer events form a sustained episode confined to
+                            24 dates. RQ3 demonstrated that keyword matching,
+                            OS-semantic rules, and temporal density detection
+                            capture different subsets of events and together
+                            cover 22,354 unique records (87.50%), with each
+                            method contributing findings the others miss.
+                        </p>
+
+                        <p>
+                            Taken together, the results indicate that no single
+                            indicator is sufficient for interpreting system
+                            logs. Log frequency, error keywords, and event
+                            density each provide only a partial view; the 10,404
+                            OOM records missed by keywords and the routine
+                            reboot activity flagged by density detection both
+                            illustrate this. Meaningful interpretation requires
+                            combining message content, operating system
+                            semantics, temporal patterns, and inspection of the
+                            original log messages.
+                        </p>
+
+                        <p>
+                            <strong>Key Limitations:</strong> The analysis is
+                            based on a single Linux host with no year
+                            information in timestamps and no ground-truth
+                            anomaly labels. Log counts represent recorded
+                            messages rather than distinct incidents, and the
+                            results depend on parsing rules, keyword choices,
+                            semantic rules, and window or threshold settings.
+                            The findings therefore identify candidate events
+                            and behavioral patterns for further investigation,
+                            but cannot confirm successful attacks, the root
+                            cause of memory exhaustion, or detection accuracy.
+                            Future work could incorporate labeled datasets,
+                            resource metrics such as CPU and memory usage, and
+                            logs from multiple hosts to validate these findings.
+                        </p>
+                    </div>
+                </div>
 
             </section>
 
