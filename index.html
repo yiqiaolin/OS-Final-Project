@@ -531,6 +531,32 @@
                         </p>
 
                         <!-- RQ1 Member 2 methodology can be added below -->
+                        <h4>6. Message Template Frequency Analysis (Member 2)</h4>
+                        <p>
+                            Group the 25,549 successfully parsed log records by process
+                            and normalized message template. Calculate the frequency of
+                            each process-template pair, rank the top 15 pairs, and
+                            calculate percentages using all successfully parsed records
+                            as the denominator.
+                        </p>
+
+                        <h4>7. Unparsed Log Classification</h4>
+                        <p>
+                            Examine the 18 records that do not match the standard log
+                            format using rule-based regular expressions. Classify them
+                            as Repeated Message Summary or Process Exit records, while
+                            retaining the original records for inspection.
+                        </p>
+
+                        <h4>8. Daily Template Time-Series Analysis</h4>
+                        <p>
+                            Select the three most frequent message templates:
+                            OOM - httpd, SSH Authentication Failure, and OOM - python.
+                            Aggregate their occurrence counts by month and day and
+                            visualize their daily trends. Because the original
+                            timestamps do not contain year information, the analysis
+                            uses month-day labels.
+                        </p>
                     </div>
                 </div>
                 <!-- [EDIT] RQ1組改到這裡 -->
@@ -953,6 +979,123 @@
 
                 </div>
                 <!-- [EDIT] RQ1組改到這裡 -->
+
+                <!-- MEMBER 2 RQ1 RESULTS: added without changing Member 1 content -->
+                <div class="figure-card">
+                    <div class="figure-top">
+                        <span class="figure-no">RQ 01</span>
+                        <span class="figure-tag">Message Template Analysis</span>
+                    </div>
+
+                    <h3>Member 2 — Message Template Frequency and Unparsed Log Analysis</h3>
+                    <p>
+                        This analysis examines recurring Linux log message templates,
+                        their daily frequency patterns, and records that do not match
+                        the standard parsing format. The dataset contains 25,549
+                        successfully parsed records and 1,148 unique process-template
+                        pairs.
+                    </p>
+
+                    <h4>1. Top Three Message Templates</h4>
+                    <table class="dataset-table">
+                        <thead>
+                            <tr>
+                                <th>Message Template</th>
+                                <th>Frequency</th>
+                                <th>Percentage of Parsed Records</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>OOM - httpd</td>
+                                <td>8,903</td>
+                                <td>34.85%</td>
+                            </tr>
+                            <tr>
+                                <td>SSH Authentication Failure</td>
+                                <td>1,597</td>
+                                <td>6.25%</td>
+                            </tr>
+                            <tr>
+                                <td>OOM - python</td>
+                                <td>1,153</td>
+                                <td>4.51%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>
+                        The most frequent template records the Linux kernel terminating
+                        an httpd process through the OOM Killer. It appears 8,903 times,
+                        accounting for 34.85% of successfully parsed records. The high
+                        frequency indicates that memory-related process termination is
+                        a prominent pattern in this dataset; it does not by itself
+                        identify the underlying cause of memory pressure.
+                    </p>
+
+                    <h4>2. Unparsed Log Classification</h4>
+                    <p>
+                        Eighteen records could not be parsed using the standard log
+                        format. Thirteen are Repeated Message Summary records (72.22%),
+                        and five are Process Exit records (27.78%). These records still
+                        contain useful system information and are retained for separate
+                        classification rather than discarded.
+                    </p>
+                    <table class="dataset-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Count</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Repeated Message Summary</td>
+                                <td>13</td>
+                                <td>72.22%</td>
+                            </tr>
+                            <tr>
+                                <td>Process Exit</td>
+                                <td>5</td>
+                                <td>27.78%</td>
+                            </tr>
+                            <tr>
+                                <th>Total</th>
+                                <th>18</th>
+                                <th>100%</th>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>3. Daily Frequency of the Top Three Templates</h4>
+                    <img src="docs/result/RQ1/Member2_fig2_template_daily_trend.png"
+                        alt="Daily frequency of the three most frequent Linux log templates"
+                        style="width:100%; height:auto;">
+                    <p class="caption">
+                        Figure 6. Daily frequency of the top three Linux log templates.
+                    </p>
+                    <p>
+                        The httpd OOM template shows pronounced peaks between November
+                        and early December, with the largest daily count exceeding
+                        1,600 records. SSH authentication failures are distributed
+                        across a wider range of dates, while python OOM messages show
+                        periods of concentration, particularly around late November
+                        and early December. These patterns describe observed log
+                        frequencies and do not independently establish the causes of
+                        memory pressure or authentication failures.
+                    </p>
+
+                    <h4>4. Interpretation and Limitations</h4>
+                    <p>
+                        Message-template analysis provides more detailed information
+                        about recurring system events than process-level counts alone.
+                        The unparsed records also demonstrate that Linux logs can use
+                        special formats, such as repeated-message summaries and
+                        process-exit notifications. The classification is based on
+                        predefined text patterns, and the available logs do not provide
+                        enough context to determine the cause or impact of every event.
+                    </p>
+                </div>
 
 
                 <!-- RQ2 RESULTS -->
@@ -1736,6 +1879,31 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             depends strongly on the time scale of analysis.
                         </p>
 
+                        <!-- Member 2 RQ1 discussion addition; existing discussion retained -->
+                        <p>
+                            Further message-template analysis identifies three
+                            prominent patterns: OOM - httpd (8,903 records), SSH
+                            Authentication Failure (1,597 records), and OOM - python
+                            (1,153 records). Their daily distributions show different
+                            temporal patterns: httpd OOM messages have pronounced
+                            peaks between November and early December, SSH
+                            authentication failures are spread across a wider range
+                            of dates, and python OOM messages show periods of
+                            concentration. This template-level view complements the
+                            process-level results by distinguishing recurring message
+                            types within the same system component.
+                        </p>
+
+                        <p>
+                            The unparsed-log investigation also identifies 18 records
+                            that do not follow the standard log format. Thirteen are
+                            Repeated Message Summary records (72.22%), and five are
+                            Process Exit records (27.78%). These records are not
+                            necessarily invalid or meaningless; they contain system
+                            information in a different structure and should be
+                            preserved for separate classification.
+                        </p>
+
                         <h4>2. Complementarity of Detection Methods</h4>
 
                         <p>
@@ -2037,6 +2205,21 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             increases in log frequency.
                             Log frequency alone does not establish resource
                             utilization or confirmed system failures.
+                        </p>
+
+                        <!-- Member 2 RQ1 conclusion addition; Member 1 conclusion retained -->
+                        <p>
+                            Message-template analysis further identifies the httpd
+                            OOM message as the most frequent template, appearing
+                            8,903 times (34.85% of parsed records). SSH authentication
+                            failure and python OOM messages appear 1,597 and 1,153
+                            times, respectively, and their daily distributions reveal
+                            different temporal patterns. In addition, the 18 unparsed
+                            records consist of 13 Repeated Message Summary records and
+                            five Process Exit records. These findings demonstrate the
+                            importance of analyzing message templates and preserving
+                            non-standard log records to obtain a more complete view of
+                            Linux system behavior.
                         </p>
                     </div>
                 </div>
@@ -2686,8 +2869,8 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
 
                     <!-- [EDIT] 可依照實際分工增加或刪除成員 -->
                     <ul>
-                        <li>姜羽芯(1140352) — Discussion, RQ1(Linux process and temporal activity analysis)</li>
-                        <li>Member 2 — Discussion, RQ1()</li>
+                        <li>姜羽芯(1140352) — Discussion (RQ1–RQ3), RQ1 (Linux Process and Temporal Activity Analysis)</li>
+                        <li>蕭歆嬡(1140340) — RQ1 (Message Template Frequency and Unparsed Log Analysis, Daily Template Time-Series Analysis)</li>
                         <li>謝睿涵(1140451) — Overall Conclusion, RQ2(SSH) </li>
                         <li>王鳳儀(1140458) — What we learn, RQ2(OOM) </li>
                         <li>林以喬(1140449) — Data preparation, RQ3(3-1, 3-2, 3-4)</li>
