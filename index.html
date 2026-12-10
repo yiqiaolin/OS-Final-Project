@@ -2079,23 +2079,23 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
 
                         <!-- [EDIT] 根據 RQ3 實際結果撰寫結論 -->
                         <h4>1. Keyword Search Alone May Miss Important OS Events</h4>
-<ul>
-    <li>All 10,404 OOM log records matched none of <code>error</code>, <code>failed</code>, or <code>failure</code>.</li>
-    <li>Out of 3,934 SSH/PAM authentication failure records, 11 were missed by keyword search because their messages used the plural form <code>failures</code>.</li>
-    <li>Log analysis cannot rely solely on text keywords; it also requires understanding the actual meaning of operating system events.</li>
-</ul>
+                        <ul>
+                           <li>All 10,404 OOM log records matched none of <code>error</code>, <code>failed</code>, or <code>failure</code>.</li>
+                           <li>Out of 3,934 SSH/PAM authentication failure records, 11 were missed by keyword search because their messages used the plural form <code>failures</code>.</li>
+                           <li>Log analysis cannot rely solely on text keywords; it also requires understanding the actual meaning of operating system events.</li>
+                        </ul>
 
-<h4>2. OS Semantic Analysis Provides Deeper Interpretation Than Text Search</h4>
-<p style="font-size: 16px; line-height: 1.7;">Analyzing the 20 special <code>rpc.statd</code> records revealed unusual format strings and anomalous byte sequences. These patterns exhibit characteristics associated with a Format String Attack; however, they can only be described as suspicious indicators, as these logs alone cannot prove a successful attack.</p>
+                        <h4>2. OS Semantic Analysis Provides Deeper Interpretation Than Text Search</h4>
+                        <p style="font-size: 16px; line-height: 1.7;">Analyzing the 20 special <code>rpc.statd</code> records revealed unusual format strings and anomalous byte sequences. These patterns exhibit characteristics associated with a Format String Attack; however, they can only be described as suspicious indicators, as these logs alone cannot prove a successful attack.</p>
 
-<h4>3. The Three Detection Approaches Are Complementary</h4>
-<ul>
-    <li><strong>RQ3-1 Keyword-based Detection:</strong> 4,161 detected records — filters logs based on error keywords in the message text.</li>
-    <li><strong>RQ3-2 OS-Semantic Rule-based Detection:</strong> 14,358 detected records — identifies logs based on operating system event semantics such as OOM and SSH/PAM.</li>
-    <li><strong>RQ3-3 Temporal Density-based Detection:</strong> 9,117 detected records — identifies high-activity intervals based on temporal distribution and event density.</li>
-</ul>
-<h4>Combined Results:</h4>
-<p style="font-size: 16px; line-height: 1.7;">All three methods jointly detected 1,068 records, while RQ3-2 uniquely detected 10,332 records and RQ3-3 uniquely detected 7,778 records. The union across all three methods is 22,354 records, accounting for 87.50% of the 25,549 records. This shows that different methods can identify system logs worthy of investigation from distinct perspectives.</p>
+                        <h4>3. The Three Detection Approaches Are Complementary</h4>
+                        <ul>
+                           <li><strong>RQ3-1 Keyword-based Detection:</strong> 4,161 detected records — filters logs based on error keywords in the message text.</li>
+                           <li><strong>RQ3-2 OS-Semantic Rule-based Detection:</strong> 14,358 detected records — identifies logs based on operating system event semantics such as OOM and SSH/PAM.</li>
+                           <li><strong>RQ3-3 Temporal Density-based Detection:</strong> 9,117 detected records — identifies high-activity intervals based on temporal distribution and event density.</li>
+                        </ul>
+                        <h4>Combined Results:</h4>
+                        <p style="font-size: 16px; line-height: 1.7;">All three methods jointly detected 1,068 records, while RQ3-2 uniquely detected 10,332 records and RQ3-3 uniquely detected 7,778 records. The union across all three methods is 22,354 records, accounting for 87.50% of the 25,549 records. This shows that different methods can identify system logs worthy of investigation from distinct perspectives.</p>
                     </div>
                 </div>
 
