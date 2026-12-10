@@ -1,4 +1,5 @@
 line_number,RQ3_1_Keyword,RQ3_2_Semantic,RQ3_3_Temporal
+1,False,False,True
 2,False,False,True
 3,False,False,True
 4,False,False,True
@@ -333,6 +334,7 @@ line_number,RQ3_1_Keyword,RQ3_2_Semantic,RQ3_3_Temporal
 333,False,False,True
 334,False,False,True
 335,False,False,True
+346,False,False,True
 347,False,False,True
 348,False,False,True
 349,False,False,True
@@ -2252,6 +2254,7 @@ line_number,RQ3_1_Keyword,RQ3_2_Semantic,RQ3_3_Temporal
 2902,True,True,False
 2903,True,True,False
 2904,True,True,False
+2911,False,False,True
 2912,False,False,True
 2913,False,False,True
 2914,False,False,True
@@ -3824,6 +3827,7 @@ line_number,RQ3_1_Keyword,RQ3_2_Semantic,RQ3_3_Temporal
 5120,True,True,False
 5121,True,True,False
 5122,True,True,False
+5136,False,False,True
 5137,False,False,True
 5138,False,False,True
 5139,False,False,True
@@ -4493,6 +4497,7 @@ line_number,RQ3_1_Keyword,RQ3_2_Semantic,RQ3_3_Temporal
 5888,False,False,True
 5889,False,False,True
 5890,False,False,True
+5892,False,False,True
 5893,False,False,True
 5894,False,False,True
 5895,False,False,True
@@ -5743,6 +5748,7 @@ line_number,RQ3_1_Keyword,RQ3_2_Semantic,RQ3_3_Temporal
 7467,False,False,True
 7468,False,False,True
 7469,False,False,True
+7471,False,False,True
 7472,False,False,True
 7473,False,False,True
 7474,False,False,True
@@ -18888,6 +18894,7 @@ line_number,RQ3_1_Keyword,RQ3_2_Semantic,RQ3_3_Temporal
 21113,False,False,True
 21114,False,False,True
 21115,False,False,True
+21117,False,False,True
 21118,False,False,True
 21119,False,False,True
 21120,False,False,True
@@ -20502,6 +20509,7 @@ line_number,RQ3_1_Keyword,RQ3_2_Semantic,RQ3_3_Temporal
 23437,False,False,True
 23438,False,False,True
 23439,False,False,True
+23441,False,False,True
 23442,False,False,True
 23443,False,False,True
 23444,False,False,True
