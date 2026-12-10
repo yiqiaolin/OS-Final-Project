@@ -28,16 +28,16 @@
         </div>
         <nav aria-label="Report sections">
             <span class="nav-label">PROJECT REPORT</span>
-            <a href="#overview">01   Overview</a>
-            <a href="#questions">02   Introduction</a>
-            <a href="#dataset">03   Dataset</a>
-            <a href="#methods">04   Methodology</a>
-            <a href="#results">05   Results and Analysis</a>
-            <a href="#discussion">06   Discussion</a>
-            <a href="#learning">07   What We Learned</a>
-            <a href="#conclusion">08   Conclusion</a>
-            <a href="#reproduce">09   Reproducibility</a>
-            <a href="#references">10   References</a>
+            <a href="#overview">00 &nbsp; Overview</a>
+            <a href="#questions">01 &nbsp; Introduction</a>
+            <a href="#dataset">02 &nbsp; Dataset</a>
+            <a href="#methods">03 &nbsp; Methodology</a>
+            <a href="#results">04 &nbsp; Results and Analysis</a>
+            <a href="#discussion">05 &nbsp; Discussion</a>
+            <a href="#learning">06 &nbsp; What We Learned</a>
+            <a href="#conclusion">07 &nbsp; Conclusion</a>
+            <a href="#reproduce">08 &nbsp; Reproducibility</a>
+            <a href="#references">09 &nbsp; References</a>
         </nav>
         <div class="sidebar-bottom">
             <strong>About this project</strong>
@@ -1384,10 +1384,15 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                         of unusual log messages.
                     </p>
                     <!-- [EDIT] RQ3-2 的補充觀察或研究限制可放在這裡 -->
+
+
+
                     <!-- ========================================= -->
                     <!-- RQ3-3 TEMPORAL DENSITY-BASED DETECTION   -->
                     <!-- ========================================= -->
+
                     <h4>3-3. Temporal Density-based Detection</h4>
+
                     <p>
                         This analysis examines the temporal distribution of
                         Linux system logs across 25,549 parsed records to
@@ -1455,11 +1460,14 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                         <code>udev</code> alongside <code>gpm</code> and
                         <code>squid</code> activity.
                     </p>
-                    <img alt="Top event types across the Top 3 burst windows" class="result-figure"
-                        src="docs/result/RQ3/rq3-3_chart2_top3_event_types.png">
+
+                    <img src="docs/result/RQ3/rq3-3_chart2_top3_event_types.png"
+                        alt="Top event types across the Top 3 burst windows" class="result-figure" />
+
                     <p class="caption">
                         Figure 3. Combined top event types within the Top 3 high-density burst windows.
                     </p>
+
                     <!-- Sensitivity analysis table -->
                     <div class="table-wrap">
                         <table class="dataset-table">
@@ -1514,8 +1522,10 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                     <p class="caption">
                         Table 5. Sensitivity comparison across different time windows and density thresholds.
                     </p>
-                    <img alt="Sensitivity analysis of window size and density threshold" class="result-figure"
-                        src="docs/result/RQ3/rq3-3_chart3_sensitivity_analysis.png" />
+
+                    <img src="docs/result/RQ3/rq3-3_chart3_sensitivity_analysis.png"
+                        alt="Sensitivity analysis of window size and density threshold" class="result-figure" />
+
                     <p class="caption">
                         Figure 4. Sensitivity analysis comparing candidate windows and detected log counts across window
                         sizes and thresholds.
@@ -1528,8 +1538,10 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                         smooths short single-minute spikes and retains intervals
                         with more sustained activity.
                     </p>
+
                     <!-- Representative findings -->
                     <h4>Representative Findings</h4>
+
                     <p>
                         <strong>High-Frequency Routine Device and Kernel Logs (Potential False Positives / Missed by
                             Keywords):</strong>
@@ -1547,13 +1559,17 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                         co-occurrence drives up local event density.
                     </p>
                     <!-- [EDIT] 放入每分鐘事件分布、不同門檻比較及候選時間區段分析 -->
+
+
                     <!-- ========================================= -->
                     <!-- OVERALL COMPARISON                        -->
                     <!-- ========================================= -->
                     <h4>Overall Comparison</h4>
+
                     <!-- [EDIT] 三種偵測方法的整合比較圖 -->
-                    <img alt="Exclusive Detection Regions of Three Detection Methods" class="result-figure"
-                        src="docs/result/RQ3/output/integration_figure2_overlap_regions.png" />
+                    <img src="docs/result/RQ3/output/integration_figure2_overlap_regions.png"
+                        alt="Exclusive Detection Regions of Three Detection Methods" class="result-figure" />
+
                     <p class="caption">
                         Figure 5. Exclusive detection regions and overlaps
                         among the three detection methods.
@@ -1561,16 +1577,16 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                     <!-- [EDIT] 整合三種偵測方法的結果、互補性與限制 -->
                     <p>
                         The three detection methods identified 4,161,
-                        14,358, and 9,125 log records, respectively.
+                        14,358, and 9,117 log records, respectively.
                         Based on record-level matching, they collectively
-                        covered 22,362 unique records, representing 87.53%
+                        covered 22,354 unique records, representing 87.50%
                         of the 25,549 parsed log records. A total of 1,068
                         records were detected by all three methods.
 
                         In terms of exclusive detection results,
                         OS-semantic rule-based detection identified
                         10,332 unique records, while temporal density-based
-                        detection identified 7,786 and keyword-based
+                        detection identified 7,778 and keyword-based
                         detection identified 30. These results demonstrate
                         that the three approaches provide complementary
                         perspectives by examining log content, OS event
@@ -1586,6 +1602,8 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                         confirmed system failures or attacks.
                     </p>
                 </div>
+
+
                 <!-- [FLEXIBLE] 可複製 figure-card 增加更多分析成果 -->
                 <!-- [OPTIONAL] 若某個研究問題有多項成果，可自行增加內容 -->
             </section>
