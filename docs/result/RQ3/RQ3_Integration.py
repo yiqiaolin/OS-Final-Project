@@ -13,7 +13,7 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 parsed_path = ROOT / "linux_analysis/parsed_logs.csv"
 invalid_path = ROOT / "linux_analysis/invalid_utf8_logs.csv"
 keyword_path = OUTPUT_DIR / "keyword_matches.csv"
-temporal_path = ROOT / "rq3_3_temporal_burst_results.csv"
+temporal_path = OUTPUT_DIR / "rq3_3_temporal_burst_results.csv"
 
 # =========================================================
 # 2. 讀取資料

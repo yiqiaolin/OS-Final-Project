@@ -1,0 +1,57 @@
+=======================================================
+【成員 3】SSH 驗證失敗深度分析統計結果
+=======================================================
+SSH 驗證失敗總筆數: 3934 筆
+涵蓋不重複日期數: 177 天 | 活躍分鐘數: 507 分鐘
+平均每活躍分鐘失敗數: 7.76 筆/分
+相鄰兩筆失敗間隔 <= 10 秒: 3424/3933 次 (87.06%)
+相鄰兩筆失敗同秒(0秒)連發: 2121/3933 次 (53.93%)
+落入全組 14 個 anomaly_windows 事件數: 373 筆 (9.48%)
+
+--- SSH 失敗次數 Top 5 日期 ---
+  日期 01-23: 146 筆 (3.71%)
+  日期 07-10: 90 筆 (2.29%)
+  日期 11-19: 89 筆 (2.26%)
+  日期 10-15: 88 筆 (2.24%)
+  日期 08-29: 85 筆 (2.16%)
+
+--- SSH 失敗次數 24 小時分布 (00時 ~ 23時) ---
+  00:00 ->   87 筆 ( 2.21%)
+  01:00 ->  156 筆 ( 3.97%)
+  02:00 ->  126 筆 ( 3.20%)
+  03:00 ->  130 筆 ( 3.30%)
+  04:00 ->  207 筆 ( 5.26%)
+  05:00 ->  197 筆 ( 5.01%)
+  06:00 ->  205 筆 ( 5.21%)
+  07:00 ->  275 筆 ( 6.99%)
+  08:00 ->   99 筆 ( 2.52%)
+  09:00 ->  162 筆 ( 4.12%)
+  10:00 ->  222 筆 ( 5.64%)
+  11:00 ->  219 筆 ( 5.57%)
+  12:00 ->  216 筆 ( 5.49%)
+  13:00 ->  185 筆 ( 4.70%)
+  14:00 ->  289 筆 ( 7.35%)
+  15:00 ->  227 筆 ( 5.77%)
+  16:00 ->  219 筆 ( 5.57%)
+  17:00 ->  105 筆 ( 2.67%)
+  18:00 ->  134 筆 ( 3.41%)
+  19:00 ->   84 筆 ( 2.14%)
+  20:00 ->  151 筆 ( 3.84%)
+  21:00 ->   62 筆 ( 1.58%)
+  22:00 ->   50 筆 ( 1.27%)
+  23:00 ->  127 筆 ( 3.23%)
+
+--- SSH 單分鐘最高密度 Top 5 時間窗 ---
+  分鐘 08-29 07:23: 50 筆 (1.27%) [在 anomaly_windows 內]
+  分鐘 07-10 16:02: 46 筆 (1.17%) [在 anomaly_windows 內]
+  分鐘 10-15 15:50: 40 筆 (1.02%) [在 anomaly_windows 內]
+  分鐘 09-25 14:06: 31 筆 (0.79%) [在 anomaly_windows 內]
+  分鐘 08-29 07:22: 30 筆 (0.76%) [在 anomaly_windows 內]
+
+--- 代表性原始日誌片段 (02-05 18:17，已遮罩來源 IP) ---
+  [Line 24459] Feb 05 18:17:26 sshd(pam_unix): authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.154.xxx.xxx  user=root
+  [Line 24460] Feb 05 18:17:26 sshd(pam_unix): authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.154.xxx.xxx  user=root
+  [Line 24461] Feb 05 18:17:27 sshd(pam_unix): authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.154.xxx.xxx  user=root
+  [Line 24462] Feb 05 18:17:36 sshd(pam_unix): authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.154.xxx.xxx  user=root
+  [Line 24463] Feb 05 18:17:36 sshd(pam_unix): authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.154.xxx.xxx  user=root
+  [Line 24464] Feb 05 18:17:36 sshd(pam_unix): authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.154.xxx.xxx  user=root

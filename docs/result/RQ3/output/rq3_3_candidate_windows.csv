@@ -1,7 +1,7 @@
 ﻿window_id,start,end,duration_buckets,total_logs,peak_per_bucket,top_processes,top_events
-0,2005-06-09 06:06:00,2005-06-09 06:08:00,2,305,246,"{'kernel': 183, 'udev': 45, 'smartd': 10}","{'kernel: NET: Registered protocol family <NUM>': 6, ""udev: creating device node '/udev/vcs3'"": 2}"
+0,2005-06-09 06:06:00,2005-06-09 06:08:00,2,305,246,"{'kernel': 183, 'udev': 45, 'smartd': 10}","{'kernel: NET: Registered protocol family <NUM>': 6, 'kernel: kjournald starting.  Commit interval <NUM> seconds': 2}"
 1,2005-06-09 10:07:00,2005-06-09 10:08:00,1,30,30,{'named': 30},"{'named: listening on IPv4 interface eth0:<NUM>, <IP>#<NUM>': 22, 'named: starting BIND <NUM>.<NUM>.<NUM> -u named -t /var/named/chroot': 1}"
-2,2005-06-10 11:31:00,2005-06-10 11:33:00,2,296,214,"{'kernel': 181, 'udev': 37, 'smartd': 10}","{'kernel: NET: Registered protocol family <NUM>': 6, ""udev: creating device node '/udev/vcsa5'"": 2}"
+2,2005-06-10 11:31:00,2005-06-10 11:33:00,2,296,214,"{'kernel': 181, 'udev': 37, 'smartd': 10}","{'kernel: NET: Registered protocol family <NUM>': 6, 'kernel: kjournald starting.  Commit interval <NUM> seconds': 2}"
 3,2005-06-10 15:32:00,2005-06-10 15:33:00,1,30,30,{'named': 30},"{'named: listening on IPv4 interface eth0:<NUM>, <IP>#<NUM>': 22, 'named: starting BIND <NUM>.<NUM>.<NUM> -u named -t /var/named/chroot': 1}"
 4,2005-06-11 03:28:00,2005-06-11 03:29:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Sat Jun <NUM> <NUM>:<NUM>:<NUM> <NUM>': 23}
 5,2005-06-11 09:46:00,2005-06-11 09:47:00,1,20,20,{'sshd(pam_unix)': 20},{'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=unknown.sagonet.net  user=root': 20}
@@ -53,7 +53,7 @@
 51,2005-07-24 02:38:00,2005-07-24 02:39:00,1,25,25,{'ftpd': 25},"{'ftpd: connection from <IP> () at Sun Jul <NUM> <NUM>:<NUM>:<NUM> <NUM>': 23, 'ftpd: ANONYMOUS FTP LOGIN FROM <IP>,  (anonymous)': 2}"
 52,2005-07-25 06:39:00,2005-07-25 06:40:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Mon Jul <NUM> <NUM>:<NUM>:<NUM> <NUM>': 23}
 53,2005-07-26 05:47:00,2005-07-26 05:48:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> () at Tue Jul <NUM> <NUM>:<NUM>:<NUM> <NUM>': 23}
-54,2005-07-27 14:41:00,2005-07-27 14:44:00,3,296,170,"{'kernel': 181, 'udev': 37, 'smartd': 10}","{'kernel: NET: Registered protocol family <NUM>': 6, ""udev: creating device node '/udev/vcsa4'"": 2}"
+54,2005-07-27 14:41:00,2005-07-27 14:44:00,3,296,170,"{'kernel': 181, 'udev': 37, 'smartd': 10}","{'kernel: NET: Registered protocol family <NUM>': 6, 'kernel: kjournald starting.  Commit interval <NUM> seconds': 2}"
 55,2005-07-27 18:42:00,2005-07-27 18:43:00,1,30,30,{'named': 30},"{'named: listening on IPv4 interface eth0:<NUM>, <IP>#<NUM>': 22, 'named: starting BIND <NUM>.<NUM>.<NUM> -u named -t /var/named/chroot': 1}"
 56,2005-08-02 00:41:00,2005-08-02 00:42:00,1,21,21,{'ftpd': 21},{'ftpd: connection from <IP> () at Tue Aug  <NUM> <NUM>:<NUM>:<NUM> <NUM>': 21}
 57,2005-08-02 05:53:00,2005-08-02 05:54:00,1,32,32,{'sshd(pam_unix)': 32},"{'sshd(pam_unix): check pass; user unknown': 16, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP>': 16}"
@@ -88,7 +88,7 @@
 86,2005-09-13 11:02:00,2005-09-13 11:03:00,1,21,21,{'ftpd': 21},{'ftpd: connection from <IP> () at Tue Sep <NUM> <NUM>:<NUM>:<NUM> <NUM>': 21}
 87,2005-09-15 17:30:00,2005-09-15 17:31:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (<NUM>-<NUM>-<NUM>-<NUM>.dsl.telesp.net.br) at Thu Sep <NUM> <NUM>:<NUM>:<NUM> <NUM>': 23}
 88,2005-09-15 18:30:00,2005-09-15 18:31:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (host26-<NUM>.pool81112.interbusiness.it) at Thu Sep <NUM> <NUM>:<NUM>:<NUM> <NUM>': 23}
-89,2005-09-19 05:57:00,2005-09-19 05:59:00,2,295,230,"{'kernel': 181, 'udev': 37, 'smartd': 10}","{'kernel: NET: Registered protocol family <NUM>': 6, ""udev: creating device node '/udev/vcs3'"": 2}"
+89,2005-09-19 05:57:00,2005-09-19 05:59:00,2,295,230,"{'kernel': 181, 'udev': 37, 'smartd': 10}","{'kernel: NET: Registered protocol family <NUM>': 6, 'kernel: kjournald starting.  Commit interval <NUM> seconds': 2}"
 90,2005-09-19 09:58:00,2005-09-19 09:59:00,1,30,30,{'named': 30},"{'named: listening on IPv4 interface eth0:<NUM>, <IP>#<NUM>': 22, 'named: starting BIND <NUM>.<NUM>.<NUM> -u named -t /var/named/chroot': 1}"
 91,2005-09-22 15:57:00,2005-09-22 15:58:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (l03m-<NUM>-<NUM>-<NUM>-<NUM>.d4.club-internet.fr) at Thu Sep <NUM> <NUM>:<NUM>:<NUM> <NUM>': 23}
 92,2005-09-22 19:26:00,2005-09-22 19:27:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (pc3.digi-aube-unet.ocn.ne.jp) at Thu Sep <NUM> <NUM>:<NUM>:<NUM> <NUM>': 23}
@@ -120,7 +120,7 @@
 118,2005-10-21 00:55:00,2005-10-21 00:56:00,1,21,21,{'ftpd': 21},{'ftpd: connection from <IP> (p549E7BA5.dip.t-dialin.net) at Fri Oct <NUM> <NUM>:<NUM>:<NUM> <NUM>': 21}
 119,2005-10-21 09:52:00,2005-10-21 09:53:00,1,23,23,{'ftpd': 23},{'ftpd: connection from <IP> (p5785FD9E.dip0.t-ipconnect.de) at Fri Oct <NUM> <NUM>:<NUM>:<NUM> <NUM>': 23}
 120,2005-10-23 01:21:00,2005-10-23 01:22:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=vit94-<NUM>-<NUM>-<NUM>-<NUM>-<NUM>.fbx.proxad.net': 10}"
-121,2005-10-25 10:06:00,2005-10-25 10:11:00,5,365,185,"{'kernel': 180, 'udev': 57, 'smartd': 13}","{'kernel: NET: Registered protocol family <NUM>': 6, 'squid: .': 2}"
+121,2005-10-25 10:06:00,2005-10-25 10:11:00,5,365,185,"{'kernel': 180, 'udev': 57, 'smartd': 13}","{'kernel: NET: Registered protocol family <NUM>': 6, ""udev: removing device node '/udev/vcs3'"": 2}"
 122,2005-10-25 14:07:00,2005-10-25 14:08:00,1,26,26,{'named': 26},"{'named: no longer listening on <IP>#<NUM>': 24, 'named: shutting down': 1}"
 123,2005-10-25 14:09:00,2005-10-25 14:10:00,1,30,30,{'named': 30},"{'named: listening on IPv4 interface eth0:<NUM>, <IP>#<NUM>': 22, 'named: starting BIND <NUM>.<NUM>.<NUM> -u named -t /var/named/chroot': 1}"
 124,2005-11-05 06:40:00,2005-11-05 06:45:00,5,176,46,{'ftpd': 176},{'ftpd: connection from <IP> (dslb-<NUM>-<NUM>-<NUM>-<NUM>.pools.arcor-ip.net) at Sat Nov  <NUM> <NUM>:<NUM>:<NUM> <NUM>': 176}
@@ -142,31 +142,31 @@
 140,2005-11-19 11:36:00,2005-11-19 11:37:00,1,20,20,{'sshd(pam_unix)': 20},{'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=pc180-<NUM>.nttu.edu.tw  user=root': 20}
 141,2005-11-19 11:52:00,2005-11-19 11:53:00,1,26,26,{'sshd(pam_unix)': 26},{'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=pc180-<NUM>.nttu.edu.tw  user=root': 26}
 142,2005-11-21 12:41:00,2005-11-21 12:42:00,1,26,26,{'kernel': 26},"{'kernel: httpd: page allocation failure. order:<NUM>, mode:0xd2': 2, 'kernel: Call Trace:': 2}"
-143,2005-11-22 07:35:00,2005-11-22 07:37:00,2,82,62,{'kernel': 82},"{'kernel: [<0212ebf3>] __alloc_pages+0x274/0x281': 4, 'kernel: Call Trace:': 4}"
+143,2005-11-22 07:35:00,2005-11-22 07:37:00,2,82,62,{'kernel': 82},"{'kernel: Call Trace:': 4, 'kernel: [<0212ebf3>] __alloc_pages+0x274/0x281': 4}"
 144,2005-11-22 09:25:00,2005-11-22 09:27:00,2,64,35,{'kernel': 64},"{'kernel: [<<NUM>>] do_page_fault+0x0/0x446': 6, 'kernel: httpd: page allocation failure. order:<NUM>, mode:0xd2': 3}"
 145,2005-11-22 09:31:00,2005-11-22 09:32:00,1,59,59,{'kernel': 59},"{'kernel: Out of Memory: Killed process <NUM> (httpd).': 3, 'kernel: Call Trace:': 3}"
-146,2005-11-22 09:35:00,2005-11-22 09:37:00,2,55,30,{'kernel': 55},"{'kernel: Call Trace:': 4, 'kernel: httpd: page allocation failure. order:<NUM>, mode:0x1d2': 4}"
-147,2005-11-22 12:25:00,2005-11-22 12:26:00,1,25,25,{'kernel': 25},"{'kernel: Out of Memory: Killed process <NUM> (httpd).': 2, 'kernel: Call Trace:': 2}"
-148,2005-11-22 14:31:00,2005-11-22 14:33:00,2,218,127,{'kernel': 218},"{'kernel: [<<NUM>>] do_page_fault+0x0/0x446': 16, 'kernel: [<0212ebf3>] __alloc_pages+0x274/0x281': 13}"
+146,2005-11-22 09:35:00,2005-11-22 09:37:00,2,55,30,{'kernel': 55},"{'kernel: httpd: page allocation failure. order:<NUM>, mode:0x1d2': 4, 'kernel: Call Trace:': 4}"
+147,2005-11-22 12:25:00,2005-11-22 12:26:00,1,25,25,{'kernel': 25},"{'kernel: Out of Memory: Killed process <NUM> (httpd).': 2, 'kernel: sendmail: page allocation failure. order:<NUM>, mode:0x1d2': 2}"
+148,2005-11-22 14:31:00,2005-11-22 14:33:00,2,218,127,{'kernel': 218},"{'kernel: [<<NUM>>] do_page_fault+0x0/0x446': 16, 'kernel: Call Trace:': 13}"
 149,2005-11-22 17:26:00,2005-11-22 17:27:00,1,43,43,{'kernel': 43},"{'kernel: [<<NUM>>] follow_page+0xda/0xe5': 2, 'kernel: [<0213f1ba>] rw_vm+0x1ce/0x1ea': 2}"
 150,2005-11-22 19:25:00,2005-11-22 19:27:00,2,87,66,{'kernel': 87},"{'kernel: [<<NUM>>] do_page_fault+0x0/0x446': 6, 'kernel: Call Trace:': 5}"
 151,2005-11-23 06:16:00,2005-11-23 06:17:00,1,27,27,"{'sshd(pam_unix)': 20, 'kernel': 7}","{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=<IP>': 10}"
 152,2005-11-23 08:16:00,2005-11-23 08:17:00,1,63,63,{'kernel': 63},"{'kernel: [<<NUM>>] do_page_fault+0x0/0x446': 5, 'kernel: Call Trace:': 3}"
 153,2005-11-23 08:21:00,2005-11-23 08:22:00,1,40,40,{'kernel': 40},"{'kernel: httpd: page allocation failure. order:<NUM>, mode:0xd2': 3, 'kernel: Call Trace:': 3}"
-154,2005-11-23 13:41:00,2005-11-23 13:42:00,1,62,62,{'kernel': 62},"{'kernel: [<0212ebf3>] __alloc_pages+0x274/0x281': 3, 'kernel: Call Trace:': 3}"
-155,2005-11-23 14:40:00,2005-11-23 14:42:00,2,106,83,{'kernel': 106},"{'kernel: [<0212ebf3>] __alloc_pages+0x274/0x281': 6, 'kernel: Call Trace:': 6}"
+154,2005-11-23 13:41:00,2005-11-23 13:42:00,1,62,62,{'kernel': 62},"{'kernel: Call Trace:': 3, 'kernel: [<0212ebf3>] __alloc_pages+0x274/0x281': 3}"
+155,2005-11-23 14:40:00,2005-11-23 14:42:00,2,106,83,{'kernel': 106},"{'kernel: Call Trace:': 6, 'kernel: [<0212ebf3>] __alloc_pages+0x274/0x281': 6}"
 156,2005-11-23 14:46:00,2005-11-23 14:47:00,1,45,45,{'kernel': 45},"{'kernel: [<0212ebf3>] __alloc_pages+0x274/0x281': 2, 'kernel: [<<NUM>>] recalc_task_prio+0x141/0x14c': 2}"
 157,2005-11-23 20:27:00,2005-11-23 20:28:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=cfp.acm.org': 10}"
-158,2005-11-23 21:36:00,2005-11-23 21:37:00,1,74,74,{'kernel': 74},"{'kernel: [<0212ebf3>] __alloc_pages+0x274/0x281': 4, 'kernel: Call Trace:': 4}"
+158,2005-11-23 21:36:00,2005-11-23 21:37:00,1,74,74,{'kernel': 74},"{'kernel: Call Trace:': 4, 'kernel: [<0212ebf3>] __alloc_pages+0x274/0x281': 4}"
 159,2005-11-24 09:36:00,2005-11-24 09:37:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=ev1s-<NUM>-<NUM>-<NUM>-<NUM>.ev1servers.net': 10}"
 160,2005-11-24 11:10:00,2005-11-24 11:11:00,1,20,20,"{'ftpd': 15, 'kernel': 5}","{'ftpd: connection from <IP> (<NUM>-<NUM>-<NUM>-<NUM>.fnsce303.ipd.brasiltelecom.net.br) at Thu Nov <NUM> <NUM>:<NUM>:<NUM> <NUM>': 15, 'kernel: Out of Memory: Killed process <NUM> (sendmail).': 3}"
 161,2005-11-25 02:10:00,2005-11-25 02:12:00,2,129,85,{'kernel': 129},"{'kernel: [<0212ebf3>] __alloc_pages+0x274/0x281': 7, 'kernel: [<<NUM>>] do_page_fault+0x0/0x446': 7}"
-162,2005-11-29 04:42:00,2005-11-29 04:44:00,2,155,123,{'kernel': 155},"{'kernel: [<0213d341>] read_swap_cache_async+0x41/0x84': 11, 'kernel: [<0212ebf3>] __alloc_pages+0x274/0x281': 10}"
+162,2005-11-29 04:42:00,2005-11-29 04:44:00,2,155,123,{'kernel': 155},"{'kernel: [<0213d341>] read_swap_cache_async+0x41/0x84': 11, 'kernel: Call Trace:': 10}"
 163,2005-11-30 05:33:00,2005-11-30 05:34:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=ip67-<NUM>-<NUM>-<NUM>.z174-<NUM>-<NUM>.customer.algx.net': 10}"
 164,2005-12-03 07:55:00,2005-12-03 07:56:00,1,22,22,"{'ftpd': 21, 'kernel': 1}","{'ftpd: connection from <IP> (<NUM>-<NUM>-<NUM>-<NUM>.cust.telepacific.net) at Sat Dec  <NUM> <NUM>:<NUM>:<NUM> <NUM>': 21, 'kernel: Out of Memory: Killed process <NUM> (httpd).': 1}"
 165,2005-12-03 16:19:00,2005-12-03 16:20:00,1,20,20,{'sshd(pam_unix)': 20},"{'sshd(pam_unix): check pass; user unknown': 10, 'sshd(pam_unix): authentication failure; logname= uid=<NUM> euid=<NUM> tty=NODEVssh ruser= rhost=ap00.atfdc2-unet.ocn.ne.jp': 10}"
-166,2005-12-04 03:49:00,2005-12-04 03:50:00,1,60,60,{'kernel': 60},"{'kernel: [<<NUM>>] do_page_fault+0x12f/0x446': 5, 'kernel: ': 5}"
-167,2005-12-06 00:27:00,2005-12-06 00:28:00,1,52,52,{'kernel': 52},"{'kernel: Call Trace:': 4, 'kernel: httpd: page allocation failure. order:<NUM>, mode:0x1d2': 4}"
+166,2005-12-04 03:49:00,2005-12-04 03:50:00,1,60,60,{'kernel': 60},"{'kernel: [<<NUM>>] do_page_fault+0x12f/0x446': 5, 'kernel: [<<NUM>>] do_page_fault+0x0/0x446': 5}"
+167,2005-12-06 00:27:00,2005-12-06 00:28:00,1,52,52,{'kernel': 52},"{'kernel: httpd: page allocation failure. order:<NUM>, mode:0x1d2': 4, 'kernel: Call Trace:': 4}"
 168,2005-12-06 05:01:00,2005-12-06 05:02:00,1,20,20,"{'kernel': 18, 'su(pam_unix)': 2}","{'kernel: Out of Memory: Killed process <NUM> (httpd).': 4, 'kernel: httpd: page allocation failure. order:<NUM>, mode:0xd2': 1}"
 169,2005-12-06 12:20:00,2005-12-06 12:25:00,5,369,150,"{'kernel': 180, 'udev': 61, 'smartd': 13}","{'kernel: NET: Registered protocol family <NUM>': 6, ""udev: creating device node '/udev/vcsa1'"": 3}"
 170,2005-12-06 17:24:00,2005-12-06 17:25:00,1,30,30,{'named': 30},"{'named: listening on IPv4 interface eth0:<NUM>, <IP>#<NUM>': 22, 'named: starting BIND <NUM>.<NUM>.<NUM> -u named -t /var/named/chroot': 1}"
