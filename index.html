@@ -2131,6 +2131,26 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                     <li><code>linux_analysis/anomaly_windows.csv</code></li>
                     <li><code>linux_analysis/unparsed_logs.csv</code></li>
                 </ul>
+                <!-- Extract invalid UTF-8 log records -->
+<h4>Invalid UTF-8 Log Extraction</h4>
+<p>
+    Identify and extract Linux system log records containing
+    invalid UTF-8 encoded data for further inspection.
+</p>
+
+<pre><code>
+# Extract invalid UTF-8 log records
+./.venv/bin/python src/extract_invalid_utf8.py
+</code></pre>
+
+<p>
+    The extraction program generates a CSV file containing
+    the identified invalid UTF-8 log records.
+</p>
+
+<ul>
+    <li><code>linux_analysis/invalid_utf8_logs.csv</code></li>
+</ul>
                 <!-- [EDIT] RQ1 執行方式 -->
                 <!-- [EDIT] RQ1組的這裡要改 -->
                 <h3>RQ1 – Activity Distribution and Temporal Changes</h3>
