@@ -1,73 +1,77 @@
 <!DOCTYPE html>
 
 <html lang="en">
+
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1" name="viewport"/>
-<meta content="Linux System Log Analysis - Operating Systems Final Project" name="description"/>
-<title>Linux System Log Analysis | OS Final Project</title>
-<link href="assets/style.css" rel="stylesheet"/>
-<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23172d35'/%3E%3Cpath d='M14 22l12 10-12 10m18 0h18' fill='none' stroke='%23a9ddcf' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon"/>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="Linux System Log Analysis - Operating Systems Final Project" name="description" />
+    <title>Linux System Log Analysis | OS Final Project</title>
+    <link href="assets/style.css" rel="stylesheet" />
+    <link
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23172d35'/%3E%3Cpath d='M14 22l12 10-12 10m18 0h18' fill='none' stroke='%23a9ddcf' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+        rel="icon" />
 </head>
+
 <body>
-<!-- ========================================= -->
-<!-- SIDEBAR：左側導覽列                       -->
-<!-- [DO NOT EDIT] 保留原本的連結與區塊 ID       -->
-<!-- ========================================= -->
-<aside class="sidebar">
-<div class="brand">
-<div class="brand-icon">⌁</div>
-<div>
-<strong>OS Final Project</strong>
-<small>Linux System Log Analysis</small>
-</div>
-</div>
-<nav aria-label="Report sections">
-<span class="nav-label">PROJECT REPORT</span>
-<a href="#overview">01   Overview</a>
-<a href="#questions">02   Introduction</a>
-<a href="#dataset">03   Dataset</a>
-<a href="#methods">04   Methodology</a>
-<a href="#results">05   Results and Analysis</a>
-<a href="#discussion">06   Discussion</a>
-<a href="#learning">07   What We Learned</a>
-<a href="#conclusion">08   Conclusion</a>
-<a href="#reproduce">09   Reproducibility</a>
-<a href="#references">10   References</a>
-</nav>
-<div class="sidebar-bottom">
-<strong>About this project</strong>
-<p>
+    <!-- ========================================= -->
+    <!-- SIDEBAR：左側導覽列                       -->
+    <!-- [DO NOT EDIT] 保留原本的連結與區塊 ID       -->
+    <!-- ========================================= -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">⌁</div>
+            <div>
+                <strong>OS Final Project</strong>
+                <small>Linux System Log Analysis</small>
+            </div>
+        </div>
+        <nav aria-label="Report sections">
+            <span class="nav-label">PROJECT REPORT</span>
+            <a href="#overview">01   Overview</a>
+            <a href="#questions">02   Introduction</a>
+            <a href="#dataset">03   Dataset</a>
+            <a href="#methods">04   Methodology</a>
+            <a href="#results">05   Results and Analysis</a>
+            <a href="#discussion">06   Discussion</a>
+            <a href="#learning">07   What We Learned</a>
+            <a href="#conclusion">08   Conclusion</a>
+            <a href="#reproduce">09   Reproducibility</a>
+            <a href="#references">10   References</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <strong>About this project</strong>
+            <p>
                 An experimental analysis of Linux system logs
                 using real-world operating system data.
             </p>
-</div>
-</aside>
-<!-- ========================================= -->
-<!-- MOBILE NAVIGATION                         -->
-<!-- [DO NOT EDIT] 手機版導覽列                  -->
-<!-- ========================================= -->
-<div class="mobilebar">
-<strong>OS Final Project</strong>
-<a href="#overview">Read report ↓</a>
-</div>
-<main>
-<div class="content">
-<!-- ========================================= -->
-<!-- OVERVIEW                                  -->
-<!-- 專題名稱、簡介與組別資訊         -->
-<!--    已完成          -->
-<!-- ========================================= -->
-<section class="hero" id="overview">
-<!-- 專題標題 -->
-<h1>
+        </div>
+    </aside>
+    <!-- ========================================= -->
+    <!-- MOBILE NAVIGATION                         -->
+    <!-- [DO NOT EDIT] 手機版導覽列                  -->
+    <!-- ========================================= -->
+    <div class="mobilebar">
+        <strong>OS Final Project</strong>
+        <a href="#overview">Read report ↓</a>
+    </div>
+    <main>
+        <div class="content">
+            <!-- ========================================= -->
+            <!-- OVERVIEW                                  -->
+            <!-- 專題名稱、簡介與組別資訊         -->
+            <!--    已完成          -->
+            <!-- ========================================= -->
+            <section class="hero" id="overview">
+                <!-- 專題標題 -->
+                <h1>
                     Analyzing Linux System Logs:
                 </h1>
-<h2>
+                <h2>
                     Activity Patterns, Event Detection, and Method Comparison
                 </h2>
-<!-- 專題簡介 -->
-<p class="hero-description">
+                <!-- 專題簡介 -->
+                <p class="hero-description">
                     This project analyzes Linux system logs to explore the
                     distribution of system activities, changes in event patterns
                     over time, and the occurrence of concentrated or repeated events.
@@ -76,17 +80,17 @@
                     and time-based burst detection, to investigate their differences
                     in identifying potential anomalies.
                 </p>
-</section>
-<!-- ========================================= -->
-<!-- 01 INTRODUCTION                           -->
-<!-- 研究背景與三個研究問題                -->
-<!-- 各組各別編輯               -->
-<!-- ========================================= -->
-<section class="report-section" id="questions">
-<div class="section-kicker">01 / BACKGROUND</div>
-<h2>Introduction</h2>
-<!--  研究背景與動機 -->
-<p>
+            </section>
+            <!-- ========================================= -->
+            <!-- 01 INTRODUCTION                           -->
+            <!-- 研究背景與三個研究問題                -->
+            <!-- 各組各別編輯               -->
+            <!-- ========================================= -->
+            <section class="report-section" id="questions">
+                <div class="section-kicker">01 / BACKGROUND</div>
+                <h2>Introduction</h2>
+                <!--  研究背景與動機 -->
+                <p>
                     System logs record events generated by operating systems,
                     services, and processes during system operation.
                     By analyzing these records, we can understand system activities,
@@ -96,45 +100,45 @@
                     activity patterns and compare different approaches
                     to identifying potential abnormal events.
                 </p>
-<!-- 三個研究問題 -->
-<div class="question-grid">
-<!-- RQ1 -->
-<!-- [EDIT] RQ1組的這裡要改 -->
-<div class="question">
-<span>RQ 01</span>
-<strong>Activity Distribution and Temporal Changes</strong>
-<p>
+                <!-- 三個研究問題 -->
+                <div class="question-grid">
+                    <!-- RQ1 -->
+                    <!-- [EDIT] RQ1組的這裡要改 -->
+                    <div class="question">
+                        <span>RQ 01</span>
+                        <strong>Activity Distribution and Temporal Changes</strong>
+                        <p>
                             Which system activities occur most frequently?
                             How do activity patterns change over time?
                         </p>
-</div>
-<!-- [EDIT] RQ1組改到這裡 -->
-<!-- RQ2 -->
-<!-- [EDIT] RQ2組的這裡要改 -->
-<div class="question">
-<span>RQ 02</span>
-<strong>Event Concentration and Repetition</strong>
-<p>
+                    </div>
+                    <!-- [EDIT] RQ1組改到這裡 -->
+                    <!-- RQ2 -->
+                    <!-- [EDIT] RQ2組的這裡要改 -->
+                    <div class="question">
+                        <span>RQ 02</span>
+                        <strong>Event Concentration and Repetition</strong>
+                        <p>
                             How are abnormal candidate events—specifically SSH authentication failures and kernel OOM
                             events—distributed over time, and how do their temporal concentration and repetition
                             patterns compare?
                         </p>
-</div>
-<!-- [EDIT] RQ2組改到這裡 -->
-<!-- RQ3 -->
-<div class="question">
-<span>RQ 03</span>
-<strong>Comparison of Detection Methods</strong>
-<p>
+                    </div>
+                    <!-- [EDIT] RQ2組改到這裡 -->
+                    <!-- RQ3 -->
+                    <div class="question">
+                        <span>RQ 03</span>
+                        <strong>Comparison of Detection Methods</strong>
+                        <p>
                             How do keyword-based detection, OS-semantic rule-based
                             detection, and temporal burst detection differ in identifying
                             potential abnormal events, and what unique findings can
                             each method provide?
                         </p>
-</div>
-</div>
-<!-- 說明三個研究問題之間的關係 -->
-<p class="subtle-note">
+                    </div>
+                </div>
+                <!-- 說明三個研究問題之間的關係 -->
+                <p class="subtle-note">
                     These three research questions follow a progressive analysis approach.
                     RQ1 examines the distribution and temporal patterns of Linux system
                     activities. RQ2 investigates specific candidate abnormal events,
@@ -142,17 +146,17 @@
                     Finally, RQ3 compares different detection methods to understand
                     their findings, differences, and limitations.
                 </p>
-</section>
-<!-- ========================================= -->
-<!-- 02 DATASET                                -->
-<!-- 資料來源、欄位與前處理                -->
-<!-- 已完成          -->
-<!-- ========================================= -->
-<section class="report-section" id="dataset">
-<div class="section-kicker">02 / DATA</div>
-<h2>Dataset and Preparation</h2>
-<!-- 資料集來源與介紹 -->
-<p>
+            </section>
+            <!-- ========================================= -->
+            <!-- 02 DATASET                                -->
+            <!-- 資料來源、欄位與前處理                -->
+            <!-- 已完成          -->
+            <!-- ========================================= -->
+            <section class="report-section" id="dataset">
+                <div class="section-kicker">02 / DATA</div>
+                <h2>Dataset and Preparation</h2>
+                <!-- 資料集來源與介紹 -->
+                <p>
                     This project uses the Linux system log dataset from Loghub.
                     The original dataset contains 25,567 log records.
                     Each record describes an event generated during system operation,
@@ -163,35 +167,35 @@
                     statistical analysis, event classification, and temporal
                     investigation.
                 </p>
-<div class="two-col">
-<div>
-<h3>Data Profile</h3>
-<dl class="details">
-<!-- [EDIT] 以下為目前已確認的資料資訊 -->
-<dt>Source</dt>
-<dd>
-<a href="https://github.com/logpai/loghub/tree/master/Linux" target="_blank">
+                <div class="two-col">
+                    <div>
+                        <h3>Data Profile</h3>
+                        <dl class="details">
+                            <!-- [EDIT] 以下為目前已確認的資料資訊 -->
+                            <dt>Source</dt>
+                            <dd>
+                                <a href="https://github.com/logpai/loghub/tree/master/Linux" target="_blank">
                                     Loghub - Linux
                                 </a>
-</dd>
-<dt>Dataset</dt>
-<dd>Linux System Logs</dd>
-<dt>Original Records</dt>
-<dd>25,567 lines</dd>
-<dt>Parsed Records</dt>
-<dd>25,549 records</dd>
-<dt>Unparsed Records</dt>
-<dd>18 records</dd>
-<dt>Parsing Success Rate</dt>
-<dd>99.93%</dd>
-<dt>Format</dt>
-<dd>Raw Log Text / CSV</dd>
-</dl>
-</div>
-<div class="aside-card">
-<h3>Data Preparation</h3>
-<!-- 說明實際資料處理流程 -->
-<p>
+                            </dd>
+                            <dt>Dataset</dt>
+                            <dd>Linux System Logs</dd>
+                            <dt>Original Records</dt>
+                            <dd>25,567 lines</dd>
+                            <dt>Parsed Records</dt>
+                            <dd>25,549 records</dd>
+                            <dt>Unparsed Records</dt>
+                            <dd>18 records</dd>
+                            <dt>Parsing Success Rate</dt>
+                            <dd>99.93%</dd>
+                            <dt>Format</dt>
+                            <dd>Raw Log Text / CSV</dd>
+                        </dl>
+                    </div>
+                    <div class="aside-card">
+                        <h3>Data Preparation</h3>
+                        <!-- 說明實際資料處理流程 -->
+                        <p>
                             The original log file is processed line by line.
                             Each record is parsed to extract information such as
                             timestamp, host, process, PID, and message content.
@@ -206,157 +210,162 @@
                             analysis. Records that cannot be parsed are preserved
                             separately for further inspection.
                         </p>
-</div>
-</div>
-<br/>
-<div class="method-note">
-<strong>Data Preprocessing Documentation</strong>
-<p>
+                    </div>
+                </div>
+                <br />
+                <div class="method-note">
+                    <strong>Data Preprocessing Documentation</strong>
+                    <p>
                         This document provides a detailed description of the
                         data preprocessing workflow, including log parsing,
                         event classification, message normalization, and
                         data quality handling.
                     </p>
-<a href="docs/result/Preparation/log_preprocessing_report_bilingual.md" target="_blank">
+                    <a href="docs/result/Preparation/log_preprocessing_report_bilingual.md" target="_blank">
                         View Data Preprocessing Documentation
                     </a>
-</div>
-<br/>
-<!-- CSV 資料概覽 -->
-<h3>Processed Data Overview</h3>
-<p>
+                </div>
+                <br />
+                <!-- CSV 資料概覽 -->
+                <h3>Processed Data Overview</h3>
+                <p>
                     The processed dataset consists of ten CSV files,
                     each providing a different perspective on the original logs.
                 </p>
-<!-- CSV 資料檔案清單 -->
-<h3>Processed Data Files</h3>
-<p>
+                <!-- CSV 資料檔案清單 -->
+                <h3>Processed Data Files</h3>
+                <p>
                     The processed dataset consists of ten CSV files.
                     Each file provides a different view of the Linux system logs
                     for further analysis.
                 </p>
-<div class="table-wrap">
-<table class="dataset-table">
-<thead>
-<tr>
-<th>CSV File</th>
-<th>Records</th>
-<th>Purpose</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="linux_analysis/parsed_logs.csv" target="_blank">parsed_logs.csv</a></td>
-<td>25,549</td>
-<td>Structured log records</td>
-</tr>
-<tr>
-<td><a href="linux_analysis/process_frequency.csv" target="_blank">process_frequency.csv</a></td>
-<td>72</td>
-<td>Process frequency statistics</td>
-</tr>
-<tr>
-<td><a href="linux_analysis/event_frequency.csv" target="_blank">event_frequency.csv</a>
-</td>
-<td>13</td>
-<td>Event category statistics</td>
-</tr>
-<tr>
-<td><a href="linux_analysis/template_frequency.csv" target="_blank">template_frequency.csv</a></td>
-<td>1,148</td>
-<td>Message template statistics</td>
-</tr>
-<tr>
-<td><a href="linux_analysis/hourly_frequency.csv" target="_blank">hourly_frequency.csv</a></td>
-<td>1,124</td>
-<td>Hourly log counts</td>
-</tr>
-<tr>
-<td><a href="linux_analysis/daily_frequency.csv" target="_blank">daily_frequency.csv</a>
-</td>
-<td>263</td>
-<td>Daily log counts</td>
-</tr>
-<tr>
-<td><a href="linux_analysis/keyword_frequency.csv" target="_blank">keyword_frequency.csv</a></td>
-<td>12</td>
-<td>Keyword occurrence statistics</td>
-</tr>
-<tr>
-<td><a href="linux_analysis/anomaly_windows.csv" target="_blank">anomaly_windows.csv</a>
-</td>
-<td>14</td>
-<td>Candidate high-density time windows</td>
-</tr>
-<tr>
-<td><a href="linux_analysis/unparsed_logs.csv" target="_blank">unparsed_logs.csv</a>
-</td>
-<td>18</td>
-<td>Unparsed original log records</td>
-</tr>
-<tr>
-<td><a href="linux_analysis/invalid_utf8_logs.csv" target="_blank">invalid_utf8_logs.csv</a></td>
-<td>20</td>
-<td>Records containing invalid UTF-8 bytes</td>
-</tr>
-</tbody>
-</table>
-</div>
-<!-- 主要結構化資料欄位說明 -->
-<h3>Structured Log Fields</h3>
-<p>
+                <div class="table-wrap">
+                    <table class="dataset-table">
+                        <thead>
+                            <tr>
+                                <th>CSV File</th>
+                                <th>Records</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><a href="linux_analysis/parsed_logs.csv" target="_blank">parsed_logs.csv</a></td>
+                                <td>25,549</td>
+                                <td>Structured log records</td>
+                            </tr>
+                            <tr>
+                                <td><a href="linux_analysis/process_frequency.csv"
+                                        target="_blank">process_frequency.csv</a></td>
+                                <td>72</td>
+                                <td>Process frequency statistics</td>
+                            </tr>
+                            <tr>
+                                <td><a href="linux_analysis/event_frequency.csv" target="_blank">event_frequency.csv</a>
+                                </td>
+                                <td>13</td>
+                                <td>Event category statistics</td>
+                            </tr>
+                            <tr>
+                                <td><a href="linux_analysis/template_frequency.csv"
+                                        target="_blank">template_frequency.csv</a></td>
+                                <td>1,148</td>
+                                <td>Message template statistics</td>
+                            </tr>
+                            <tr>
+                                <td><a href="linux_analysis/hourly_frequency.csv"
+                                        target="_blank">hourly_frequency.csv</a></td>
+                                <td>1,124</td>
+                                <td>Hourly log counts</td>
+                            </tr>
+                            <tr>
+                                <td><a href="linux_analysis/daily_frequency.csv" target="_blank">daily_frequency.csv</a>
+                                </td>
+                                <td>263</td>
+                                <td>Daily log counts</td>
+                            </tr>
+                            <tr>
+                                <td><a href="linux_analysis/keyword_frequency.csv"
+                                        target="_blank">keyword_frequency.csv</a></td>
+                                <td>12</td>
+                                <td>Keyword occurrence statistics</td>
+                            </tr>
+                            <tr>
+                                <td><a href="linux_analysis/anomaly_windows.csv" target="_blank">anomaly_windows.csv</a>
+                                </td>
+                                <td>14</td>
+                                <td>Candidate high-density time windows</td>
+                            </tr>
+                            <tr>
+                                <td><a href="linux_analysis/unparsed_logs.csv" target="_blank">unparsed_logs.csv</a>
+                                </td>
+                                <td>18</td>
+                                <td>Unparsed original log records</td>
+                            </tr>
+                            <tr>
+                                <td><a href="linux_analysis/invalid_utf8_logs.csv"
+                                        target="_blank">invalid_utf8_logs.csv</a></td>
+                                <td>20</td>
+                                <td>Records containing invalid UTF-8 bytes</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- 主要結構化資料欄位說明 -->
+                <h3>Structured Log Fields</h3>
+                <p>
                     The main structured dataset, <code>parsed_logs.csv</code>,
                     contains eight fields that describe each successfully
                     parsed log record.
                 </p>
-<div class="table-wrap">
-<table class="dataset-table">
-<thead>
-<tr>
-<th>Field</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>line_number</td>
-<td>Original line number in the log file</td>
-</tr>
-<tr>
-<td>timestamp</td>
-<td>Time recorded in the log</td>
-</tr>
-<tr>
-<td>host</td>
-<td>Hostname associated with the record</td>
-</tr>
-<tr>
-<td>process</td>
-<td>Process or service name</td>
-</tr>
-<tr>
-<td>pid</td>
-<td>Process ID, when available</td>
-</tr>
-<tr>
-<td>event</td>
-<td>Event category assigned by classification rules</td>
-</tr>
-<tr>
-<td>template</td>
-<td>Normalized message pattern</td>
-</tr>
-<tr>
-<td>message</td>
-<td>Extracted original message content</td>
-</tr>
-</tbody>
-</table>
-</div>
-<!-- 資料處理注意事項 -->
-<div class="method-note">
-<strong>Data Limitations</strong>
-<p>
+                <div class="table-wrap">
+                    <table class="dataset-table">
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>line_number</td>
+                                <td>Original line number in the log file</td>
+                            </tr>
+                            <tr>
+                                <td>timestamp</td>
+                                <td>Time recorded in the log</td>
+                            </tr>
+                            <tr>
+                                <td>host</td>
+                                <td>Hostname associated with the record</td>
+                            </tr>
+                            <tr>
+                                <td>process</td>
+                                <td>Process or service name</td>
+                            </tr>
+                            <tr>
+                                <td>pid</td>
+                                <td>Process ID, when available</td>
+                            </tr>
+                            <tr>
+                                <td>event</td>
+                                <td>Event category assigned by classification rules</td>
+                            </tr>
+                            <tr>
+                                <td>template</td>
+                                <td>Normalized message pattern</td>
+                            </tr>
+                            <tr>
+                                <td>message</td>
+                                <td>Extracted original message content</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- 資料處理注意事項 -->
+                <div class="method-note">
+                    <strong>Data Limitations</strong>
+                    <p>
                         The timestamp fields do not contain year information.
                         Event categories and message templates are generated
                         by program-defined rules rather than provided as
@@ -369,51 +378,51 @@
                         collection and should not be added to the original
                         record count.
                     </p>
-</div>
-<!-- [FLEXIBLE] 可視實際需要增加原始日誌範例、資料流程圖或其他資料品質分析 -->
-</section>
-<!-- ========================================= -->
-<!-- 03 METHODOLOGY                            -->
-<!-- 三個研究問題各自介紹分析方法                  -->
-<!-- 不限制分析方法的呈現形式 -->
-<!-- 各組各別編輯               -->
-<!-- ========================================= -->
-<section class="report-section" id="methods">
-<div class="section-kicker">03 / APPROACH</div>
-<h2>Methodology</h2>
-<p>
+                </div>
+                <!-- [FLEXIBLE] 可視實際需要增加原始日誌範例、資料流程圖或其他資料品質分析 -->
+            </section>
+            <!-- ========================================= -->
+            <!-- 03 METHODOLOGY                            -->
+            <!-- 三個研究問題各自介紹分析方法                  -->
+            <!-- 不限制分析方法的呈現形式 -->
+            <!-- 各組各別編輯               -->
+            <!-- ========================================= -->
+            <section class="report-section" id="methods">
+                <div class="section-kicker">03 / APPROACH</div>
+                <h2>Methodology</h2>
+                <p>
                     This section describes the methods and procedures
                     used to investigate each research question.
                 </p>
-<!-- RQ1 -->
-<!-- [EDIT] RQ1組的這裡要改 -->
-<div class="insight">
-<span>RQ 01</span>
-<div>
-<h3>Activity Distribution and Temporal Changes</h3>
-<p>
+                <!-- RQ1 -->
+                <!-- [EDIT] RQ1組的這裡要改 -->
+                <div class="insight">
+                    <span>RQ 01</span>
+                    <div>
+                        <h3>Activity Distribution and Temporal Changes</h3>
+                        <p>
                             Analyze 25,549 successfully parsed Linux log records
                             covering 72 process and service labels using Python,
                             Pandas, and Matplotlib. The analysis examines process
                             frequency, temporal activity patterns, and differences
                             in process composition across selected periods.
                         </p>
-<h4>1. Process Frequency Analysis</h4>
-<p>
+                        <h4>1. Process Frequency Analysis</h4>
+                        <p>
                             Count the log records associated with each process
                             and service label, calculate their percentages relative
                             to the total number of records, and identify the ten
                             most frequently recorded log sources.
                         </p>
-<h4>2. Multi-scale Time Grouping</h4>
-<p>
+                        <h4>2. Multi-scale Time Grouping</h4>
+                        <p>
                             Aggregate log records by date and hour of day (00–23).
                             Arrange daily counts in chronological order from June 9
                             to February 28 of the following year to identify
                             concentrated high-activity periods and major hourly peaks.
                         </p>
-<h4>3. Date-group Comparison</h4>
-<p>
+                        <h4>3. Date-group Comparison</h4>
+                        <p>
                             Divide the observation period into three groups:
                             a 245-day baseline period, a 17-day high-activity
                             period from November 20 to December 6, and an isolated
@@ -421,39 +430,39 @@
                             daily averages, and process percentage distributions
                             across the three groups.
                         </p>
-<h4>4. Hourly Process Composition</h4>
-<p>
+                        <h4>4. Hourly Process Composition</h4>
+                        <p>
                             Compare the distribution of major process categories
                             across 24 hourly intervals. Examine the contributions
                             of individual process labels to the activity peaks
                             at 04:00 and 12:00.
                         </p>
-<h4>5. Raw-log Evidence and OS Interpretation</h4>
-<p>
+                        <h4>5. Raw-log Evidence and OS Interpretation</h4>
+                        <p>
                             Examine original log messages for evidence of OOM-related
                             process termination, system reboot, and scheduled
                             maintenance activities. Interpret the observed patterns
                             using operating system concepts while distinguishing
                             recorded activity from confirmed system failures.
                         </p>
-<!-- RQ1 Member 2 methodology can be added below -->
-<h4>6. Message Template Frequency Analysis (Member 2)</h4>
-<p>
+                        <!-- RQ1 Member 2 methodology can be added below -->
+                        <h4>6. Message Template Frequency Analysis (Member 2)</h4>
+                        <p>
                             Group the 25,549 successfully parsed log records by process
                             and normalized message template. Calculate the frequency of
                             each process-template pair, rank the top 15 pairs, and
                             calculate percentages using all successfully parsed records
                             as the denominator.
                         </p>
-<h4>7. Unparsed Log Classification</h4>
-<p>
+                        <h4>7. Unparsed Log Classification</h4>
+                        <p>
                             Examine the 18 records that do not match the standard log
                             format using rule-based regular expressions. Classify them
                             as Repeated Message Summary or Process Exit records, while
                             retaining the original records for inspection.
                         </p>
-<h4>8. Daily Template Time-Series Analysis</h4>
-<p>
+                        <h4>8. Daily Template Time-Series Analysis</h4>
+                        <p>
                             Select the three most frequent message templates:
                             OOM - httpd, SSH Authentication Failure, and OOM - python.
                             Aggregate their occurrence counts by month and day and
@@ -461,17 +470,17 @@
                             timestamps do not contain year information, the analysis
                             uses month-day labels.
                         </p>
-</div>
-</div>
-<!-- [EDIT] RQ1組改到這裡 -->
-<!-- RQ2 -->
-<!-- [EDIT] RQ2組的這裡要改 -->
-<div class="insight">
-<span>RQ 02</span>
-<div>
-<h3>Event Concentration and Repetition</h3>
-<!-- 填入 RQ2 實際使用的分析方法 -->
-<p>
+                    </div>
+                </div>
+                <!-- [EDIT] RQ1組改到這裡 -->
+                <!-- RQ2 -->
+                <!-- [EDIT] RQ2組的這裡要改 -->
+                <div class="insight">
+                    <span>RQ 02</span>
+                    <div>
+                        <h3>Event Concentration and Repetition</h3>
+                        <!-- 填入 RQ2 實際使用的分析方法 -->
+                        <p>
                             Two candidate event types were extracted from
                             <code>parsed_logs.csv</code> (25,549 records):
                             SSH authentication failures (3,934 records, event
@@ -481,58 +490,58 @@
                             Because timestamps contain no year, dates are
                             expressed as MM-DD.
                         </p>
-<h4>1. Multi-scale Time Grouping</h4>
-<p>
+                        <h4>1. Multi-scale Time Grouping</h4>
+                        <p>
                             Events were counted per date, per hour of day
                             (00–23), and per minute.
                         </p>
-<h4>2. Inter-event Interval (Δt)</h4>
-<p>
+                        <h4>2. Inter-event Interval (Δt)</h4>
+                        <p>
                             The time difference between consecutive events of
                             the same type was measured. For SSH, the share of
                             intervals ≤ 10 s and of same-second events
                             (Δt = 0) was computed; for OOM, the share of
                             intervals ≤ 60 s and ≤ 10 s.
                         </p>
-<h4>3. Burst-window Alignment</h4>
-<p>
+                        <h4>3. Burst-window Alignment</h4>
+                        <p>
                             Single-minute peaks were compared with the 14
                             candidate windows in <code>anomaly_windows.csv</code>
                             (threshold: at least 20 events per minute).
                         </p>
-<h4>4. Concentration Metrics</h4>
-<p>
+                        <h4>4. Concentration Metrics</h4>
+                        <p>
                             Active days, active minutes, mean events per active
                             minute, peak-minute count, cumulative share of the
                             top 5 / top 10 minutes, and the share of events
                             falling inside the candidate windows were computed
                             for both event types.
                         </p>
-<h4>5. Process Breakdown and Raw-log Evidence</h4>
-<p>
+                        <h4>5. Process Breakdown and Raw-log Evidence</h4>
+                        <p>
                             For OOM events, the terminated processes were
                             tabulated; representative raw log sequences were
                             inspected, with remote IP addresses partially
                             masked.
                         </p>
-<!-- [FLEXIBLE] 可自由增加分析步驟或相關內容 -->
-</div>
-</div>
-<!-- [EDIT] RQ2組改到這裡 -->
-<!-- RQ3 -->
-<div class="insight">
-<span>RQ 03</span>
-<div>
-<h3>Comparison of Detection Methods</h3>
-<p>
+                        <!-- [FLEXIBLE] 可自由增加分析步驟或相關內容 -->
+                    </div>
+                </div>
+                <!-- [EDIT] RQ2組改到這裡 -->
+                <!-- RQ3 -->
+                <div class="insight">
+                    <span>RQ 03</span>
+                    <div>
+                        <h3>Comparison of Detection Methods</h3>
+                        <p>
                             Three detection approaches are used to identify potential
                             abnormal events in Linux system logs. Their results are
                             compared based on detection counts, overlapping records,
                             unique findings, and possible false positives or missed events.
                         </p>
-<!-- RQ3-1: Keyword-based Detection -->
-<h4>1. Keyword-based Detection</h4>
-<p>
+                        <!-- RQ3-1: Keyword-based Detection -->
+                        <h4>1. Keyword-based Detection</h4>
+                        <p>
                             Search log messages using three error-related keywords:
                             <code>error</code>, <code>failed</code>, and
                             <code>failure</code>. Count the records matched by each
@@ -541,25 +550,25 @@
                             to identify matches that may not be directly related
                             to abnormal system behavior.
                         </p>
-<!-- RQ3-2: OS-Semantic Rule-based Detection -->
-<h4>2. OS-Semantic Rule-based Detection</h4>
-<p>
+                        <!-- RQ3-2: OS-Semantic Rule-based Detection -->
+                        <h4>2. OS-Semantic Rule-based Detection</h4>
+                        <p>
                             Apply rules based on operating system knowledge to
                             identify specific event types, including OOM Killer
                             events, SSH/PAM authentication failures, and
                             rpc.statd special logs containing unusual strings
                             or invalid UTF-8 bytes.
                         </p>
-<p>
+                        <p>
                             Compare these results with keyword-based detection
                             to identify additional records that keyword searches
                             may overlook. Examine representative log messages
                             to understand the operating system events and the
                             advantages and limitations of semantic rules.
                         </p>
-<!-- RQ3-3: Temporal Density-based Detection -->
-<h4>3. Temporal Density-based Detection</h4>
-<p>
+                        <!-- RQ3-3: Temporal Density-based Detection -->
+                        <h4>3. Temporal Density-based Detection</h4>
+                        <p>
                             Group log events into one-minute time windows and
                             count the number of selected events in each window.
                             A preliminary threshold of at least 20 events per
@@ -567,15 +576,15 @@
                             Different thresholds will also be tested to examine
                             how they affect the detection results.
                         </p>
-<p>
+                        <p>
                             Analyze the event types and original log records
                             within high-density windows to identify repeated
                             or concentrated activities. Compare these findings
                             with the results of the other two detection methods.
                         </p>
-<!-- Combined Comparison -->
-<h4>4. Combined Comparison</h4>
-<p>
+                        <!-- Combined Comparison -->
+                        <h4>4. Combined Comparison</h4>
+                        <p>
                             Integrate the results from all three approaches
                             to compare overlapping records, unique findings,
                             and their complementary contributions. Examine
@@ -583,180 +592,185 @@
                             understand the strengths and limitations of each
                             detection method.
                         </p>
-</div>
-</div>
-<!-- [FLEXIBLE] 可補充共通的分析流程、工具與參數 -->
-</section>
-<!-- ========================================= -->
-<!-- 04 RESULTS AND ANALYSIS                   -->
-<!-- 三個研究問題各自呈現實際分析結果               -->
-<!-- 各組各別編輯               -->
-<!-- ========================================= -->
-<section class="report-section" id="results">
-<div class="section-kicker">04 / RESULTS</div>
-<h2>Results and Analysis</h2>
-<p>
+                    </div>
+                </div>
+                <!-- [FLEXIBLE] 可補充共通的分析流程、工具與參數 -->
+            </section>
+            <!-- ========================================= -->
+            <!-- 04 RESULTS AND ANALYSIS                   -->
+            <!-- 三個研究問題各自呈現實際分析結果               -->
+            <!-- 各組各別編輯               -->
+            <!-- ========================================= -->
+            <section class="report-section" id="results">
+                <div class="section-kicker">04 / RESULTS</div>
+                <h2>Results and Analysis</h2>
+                <p>
                     This section presents the experimental results
                     and observations for each research question.
                     All results should be supported by actual data
                     and analysis.
                 </p>
-<!-- RQ1 RESULTS -->
-<!-- [EDIT] RQ1組的這裡要改 -->
-<div class="figure-card">
-<div class="figure-top">
-<span class="figure-no">RQ 01</span>
-<span class="figure-tag">System Activity</span>
-</div>
-<h3>Activity Distribution and Temporal Changes</h3>
-<h4>Member 1 — Linux Process Distribution and Temporal Activity Patterns</h4>
-<p>
+                <!-- RQ1 RESULTS -->
+                <!-- [EDIT] RQ1組的這裡要改 -->
+                <div class="figure-card">
+                    <div class="figure-top">
+                        <span class="figure-no">RQ 01</span>
+                        <span class="figure-tag">System Activity</span>
+                    </div>
+                    <h3>Activity Distribution and Temporal Changes</h3>
+                    <h4>Member 1 — Linux Process Distribution and Temporal Activity Patterns</h4>
+                    <p>
                         This analysis investigates 25,549 successfully parsed Linux log
                         records covering 72 process and service labels. The objective is
                         to examine process frequency distributions, temporal activity
                         patterns, and the operating system behaviors associated with
                         different activity peaks.
                     </p>
-<h4>1. Process Frequency Distribution</h4>
-<img alt="Top 10 most frequent Linux processes" src="docs/result/RQ1/RQ1_Member1_Week2_Fig1.png" style="width:100%; height:auto;"/>
-<p class="caption">
+                    <h4>1. Process Frequency Distribution</h4>
+                    <img alt="Top 10 most frequent Linux processes" src="docs/result/RQ1/RQ1_Member1_Week2_Fig1.png"
+                        style="width:100%; height:auto;" />
+                    <p class="caption">
                         Figure 1. Frequency ranking of the top ten Linux process
                         and service labels, measured in log records.
                     </p>
-<p>
+                    <p>
                         The kernel is the dominant log source, generating 13,670
                         records (53.51%), followed by sshd(pam_unix) with 4,996
                         records (19.55%) and ftpd with 3,453 records (13.52%).
                         Together, these three sources account for approximately
                         86.58% of all parsed records.
                     </p>
-<h4>2. Daily Log Activity</h4>
-<img alt="Daily Linux log frequency" src="docs/result/RQ1/RQ1_Member1_Week2_Fig2.png" style="width:100%; height:auto;"/>
-<p class="caption">
+                    <h4>2. Daily Log Activity</h4>
+                    <img alt="Daily Linux log frequency" src="docs/result/RQ1/RQ1_Member1_Week2_Fig2.png"
+                        style="width:100%; height:auto;" />
+                    <p class="caption">
                         Figure 2. Daily Linux log activity from June 9 to
                         February 28, measured in records per day.
                     </p>
-<p>
+                    <p>
                         Nine of the ten highest-activity dates occur between
                         November 20 and December 6. November 21 has the highest
                         daily count of 1,791 records. January 26 exhibits an
                         isolated activity peak of 778 records.
                     </p>
-<h4>3. Hourly Activity Distribution</h4>
-<img alt="Aggregated hourly Linux log activity" src="docs/result/RQ1/RQ1_Member1_Week2_Fig3.png" style="width:100%; height:auto;"/>
-<p class="caption">
+                    <h4>3. Hourly Activity Distribution</h4>
+                    <img alt="Aggregated hourly Linux log activity" src="docs/result/RQ1/RQ1_Member1_Week2_Fig3.png"
+                        style="width:100%; height:auto;" />
+                    <p class="caption">
                         Figure 3. Aggregated log activity across 24 hourly
                         categories, measured in cumulative log records.
                     </p>
-<p>
+                    <p>
                         The highest cumulative hourly activity occurs at 04:00,
                         with 2,401 records, followed by 12:00 with 2,059 records
                         and 14:00 with 1,510 records. These results demonstrate
                         that recorded system activity is unevenly distributed
                         throughout the day.
                     </p>
-<h4>4. Process Composition Across Date Groups</h4>
-<img alt="Process composition across different date groups" src="docs/result/RQ1/RQ1_Member1_Week3_Fig4.png" style="width:100%; height:auto;"/>
-<p class="caption">
+                    <h4>4. Process Composition Across Date Groups</h4>
+                    <img alt="Process composition across different date groups"
+                        src="docs/result/RQ1/RQ1_Member1_Week3_Fig4.png" style="width:100%; height:auto;" />
+                    <p class="caption">
                         Figure 4. Percentage distribution of major process
                         categories across the three selected date groups.
                     </p>
-<table>
-<thead>
-<tr>
-<th>Date Group</th>
-<th>Days</th>
-<th>Total Logs</th>
-<th>Daily Average</th>
-<th>Kernel Share</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Baseline Period</td>
-<td>245</td>
-<td>12,947</td>
-<td>52.8</td>
-<td>15.38%</td>
-</tr>
-<tr>
-<td>High-Activity Period</td>
-<td>17</td>
-<td>11,824</td>
-<td>695.5</td>
-<td>94.40%</td>
-</tr>
-<tr>
-<td>Isolated Daily Peak</td>
-<td>1</td>
-<td>778</td>
-<td>778.0</td>
-<td>66.45%</td>
-</tr>
-</tbody>
-</table>
-<p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date Group</th>
+                                <th>Days</th>
+                                <th>Total Logs</th>
+                                <th>Daily Average</th>
+                                <th>Kernel Share</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Baseline Period</td>
+                                <td>245</td>
+                                <td>12,947</td>
+                                <td>52.8</td>
+                                <td>15.38%</td>
+                            </tr>
+                            <tr>
+                                <td>High-Activity Period</td>
+                                <td>17</td>
+                                <td>11,824</td>
+                                <td>695.5</td>
+                                <td>94.40%</td>
+                            </tr>
+                            <tr>
+                                <td>Isolated Daily Peak</td>
+                                <td>1</td>
+                                <td>778</td>
+                                <td>778.0</td>
+                                <td>66.45%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>
                         During the concentrated high-activity period, the average
                         daily log count is approximately 13.2 times the baseline
                         average. Among the 11,824 records, 9,510 contain the phrase
                         "Out of Memory", including 8,027 records matching a
                         process termination pattern involving httpd.
                     </p>
-<p>
+                    <p>
                         In contrast, the January 26 peak is associated with
                         reboot-related messages and increased device-management
                         activity. These findings demonstrate that high log
                         density can result from different operating system
                         behaviors.
                     </p>
-<h4>5. Hourly Process Composition</h4>
-<img alt="Hourly activity breakdown by major process" src="docs/result/RQ1/RQ1_Member1_Week3_Fig5.png" style="width:100%; height:auto;"/>
-<p class="caption">
+                    <h4>5. Hourly Process Composition</h4>
+                    <img alt="Hourly activity breakdown by major process"
+                        src="docs/result/RQ1/RQ1_Member1_Week3_Fig5.png" style="width:100%; height:auto;" />
+                    <p class="caption">
                         Figure 5. Hourly distribution of major Linux process
                         categories, measured in cumulative log records.
                     </p>
-<p>
+                    <p>
                         All 231 logrotate records and 880 of the 944
                         su(pam_unix) records occur at 04:00. This concentration
                         is consistent with recurring scheduled maintenance
                         and authentication-related background activities.
                     </p>
-<p>
+                    <p>
                         The midday peak is strongly influenced by individual
                         high-activity intervals, including January 26 and
                         December 6.
                     </p>
-<h4>6. Operating System Interpretation</h4>
-<ul>
-<li>
-<strong>Memory Management:</strong>
+                    <h4>6. Operating System Interpretation</h4>
+                    <ul>
+                        <li>
+                            <strong>Memory Management:</strong>
                             Repeated OOM-related messages provide evidence of
                             memory-related process termination and help explain
                             the increase in kernel-generated log activity.
                         </li>
-<li>
-<strong>System Reboot:</strong>
+                        <li>
+                            <strong>System Reboot:</strong>
                             Shutdown and runlevel 6 messages provide evidence
                             of reboot-related activity on January 26.
                         </li>
-<li>
-<strong>Scheduled Maintenance:</strong>
+                        <li>
+                            <strong>Scheduled Maintenance:</strong>
                             The concentration of logrotate and su(pam_unix)
                             records at 04:00 is consistent with recurring
                             maintenance activities.
                         </li>
-</ul>
-<h4>7. Research Limitations</h4>
-<ul>
-<li>The dataset does not provide ground-truth failure labels.</li>
-<li>Log counts do not directly measure CPU or memory utilization.</li>
-<li>Original timestamps do not contain explicit year information.</li>
-<li>The analysis represents a single Linux host.</li>
-<li>Matching OOM records do not necessarily represent distinct incidents.</li>
-<li>Date groups are selected retrospectively for descriptive comparison.</li>
-</ul>
-<h4>8. Conclusion</h4>
-<p>
+                    </ul>
+                    <h4>7. Research Limitations</h4>
+                    <ul>
+                        <li>The dataset does not provide ground-truth failure labels.</li>
+                        <li>Log counts do not directly measure CPU or memory utilization.</li>
+                        <li>Original timestamps do not contain explicit year information.</li>
+                        <li>The analysis represents a single Linux host.</li>
+                        <li>Matching OOM records do not necessarily represent distinct incidents.</li>
+                        <li>Date groups are selected retrospectively for descriptive comparison.</li>
+                    </ul>
+                    <h4>8. Conclusion</h4>
+                    <p>
                         Linux log activity is concentrated among a small number
                         of major system components and varies considerably over
                         time. Different activity peaks are associated with
@@ -764,92 +778,96 @@
                         memory-related process termination, reboot-related
                         activity, and recurring maintenance.
                     </p>
-<p>
+                    <p>
                         Combining temporal analysis, process composition, and
                         original log messages provides a more meaningful
                         interpretation of system behavior than log frequency
                         alone.
                     </p>
-<h4>9. Reports and Reproducibility</h4>
-<ul>
-<li>
-<a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week2.md">
+                    <h4>9. Reports and Reproducibility</h4>
+                    <ul>
+                        <li>
+                            <a
+                                href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week2.md">
                                 Week 2 Preliminary Analysis Report
                             </a>
-</li>
-<li>
-<a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week2.ipynb">
+                        </li>
+                        <li>
+                            <a
+                                href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week2.ipynb">
                                 Week 2 Analysis Notebook
                             </a>
-</li>
-<li>
-<a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week3.md">
+                        </li>
+                        <li>
+                            <a
+                                href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week3.md">
                                 Week 3 Advanced Analysis Report
                             </a>
-</li>
-<li>
-<a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week3.ipynb">
+                        </li>
+                        <li>
+                            <a
+                                href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week3.ipynb">
                                 Week 3 Advanced Analysis Notebook
                             </a>
-</li>
-<li>
-<a href="https://github.com/logpai/loghub/tree/master/Linux">
+                        </li>
+                        <li>
+                            <a href="https://github.com/logpai/loghub/tree/master/Linux">
                                 Original Loghub Linux Dataset
                             </a>
-</li>
-</ul>
-<p>
+                        </li>
+                    </ul>
+                    <p>
                         The analyses can be reproduced using Python, Pandas,
                         and Matplotlib by executing the associated notebooks.
                     </p>
-<p>
-<strong>Contributor:</strong> YU-HSIN CHIANG (1140352),
+                    <p>
+                        <strong>Contributor:</strong> YU-HSIN CHIANG (1140352),
                         RQ1 Member 1.
                     </p>
-</div>
-<!-- [EDIT] RQ1組改到這裡 -->
-<!-- MEMBER 2 RQ1 RESULTS: added without changing Member 1 content -->
-<div class="figure-card">
-<div class="figure-top">
-<span class="figure-no">RQ 01</span>
-<span class="figure-tag">Message Template Analysis</span>
-</div>
-<h3>Member 2 — Message Template Frequency and Unparsed Log Analysis</h3>
-<p>
+                </div>
+                <!-- [EDIT] RQ1組改到這裡 -->
+                <!-- MEMBER 2 RQ1 RESULTS: added without changing Member 1 content -->
+                <div class="figure-card">
+                    <div class="figure-top">
+                        <span class="figure-no">RQ 01</span>
+                        <span class="figure-tag">Message Template Analysis</span>
+                    </div>
+                    <h3>Member 2 — Message Template Frequency and Unparsed Log Analysis</h3>
+                    <p>
                         This analysis examines recurring Linux log message templates,
                         their daily frequency patterns, and records that do not match
                         the standard parsing format. The dataset contains 25,549
                         successfully parsed records and 1,148 unique process-template
                         pairs.
                     </p>
-<h4>1. Top Three Message Templates</h4>
-<table class="dataset-table">
-<thead>
-<tr>
-<th>Message Template</th>
-<th>Frequency</th>
-<th>Percentage of Parsed Records</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>OOM - httpd</td>
-<td>8,903</td>
-<td>34.85%</td>
-</tr>
-<tr>
-<td>SSH Authentication Failure</td>
-<td>1,597</td>
-<td>6.25%</td>
-</tr>
-<tr>
-<td>OOM - python</td>
-<td>1,153</td>
-<td>4.51%</td>
-</tr>
-</tbody>
-</table>
-<p>
+                    <h4>1. Top Three Message Templates</h4>
+                    <table class="dataset-table">
+                        <thead>
+                            <tr>
+                                <th>Message Template</th>
+                                <th>Frequency</th>
+                                <th>Percentage of Parsed Records</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>OOM - httpd</td>
+                                <td>8,903</td>
+                                <td>34.85%</td>
+                            </tr>
+                            <tr>
+                                <td>SSH Authentication Failure</td>
+                                <td>1,597</td>
+                                <td>6.25%</td>
+                            </tr>
+                            <tr>
+                                <td>OOM - python</td>
+                                <td>1,153</td>
+                                <td>4.51%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>
                         The most frequent template records the Linux kernel terminating
                         an httpd process through the OOM Killer. It appears 8,903 times,
                         accounting for 34.85% of successfully parsed records. The high
@@ -857,46 +875,47 @@
                         a prominent pattern in this dataset; it does not by itself
                         identify the underlying cause of memory pressure.
                     </p>
-<h4>2. Unparsed Log Classification</h4>
-<p>
+                    <h4>2. Unparsed Log Classification</h4>
+                    <p>
                         Eighteen records could not be parsed using the standard log
                         format. Thirteen are Repeated Message Summary records (72.22%),
                         and five are Process Exit records (27.78%). These records still
                         contain useful system information and are retained for separate
                         classification rather than discarded.
                     </p>
-<table class="dataset-table">
-<thead>
-<tr>
-<th>Category</th>
-<th>Count</th>
-<th>Percentage</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Repeated Message Summary</td>
-<td>13</td>
-<td>72.22%</td>
-</tr>
-<tr>
-<td>Process Exit</td>
-<td>5</td>
-<td>27.78%</td>
-</tr>
-<tr>
-<th>Total</th>
-<th>18</th>
-<th>100%</th>
-</tr>
-</tbody>
-</table>
-<h4>3. Daily Frequency of the Top Three Templates</h4>
-<img alt="Daily frequency of the three most frequent Linux log templates" src="docs/result/RQ1/Member2_fig2_template_daily_trend.png" style="width:100%; height:auto;"/>
-<p class="caption">
+                    <table class="dataset-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Count</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Repeated Message Summary</td>
+                                <td>13</td>
+                                <td>72.22%</td>
+                            </tr>
+                            <tr>
+                                <td>Process Exit</td>
+                                <td>5</td>
+                                <td>27.78%</td>
+                            </tr>
+                            <tr>
+                                <th>Total</th>
+                                <th>18</th>
+                                <th>100%</th>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h4>3. Daily Frequency of the Top Three Templates</h4>
+                    <img alt="Daily frequency of the three most frequent Linux log templates"
+                        src="docs/result/RQ1/Member2_fig2_template_daily_trend.png" style="width:100%; height:auto;" />
+                    <p class="caption">
                         Figure 6. Daily frequency of the top three Linux log templates.
                     </p>
-<p>
+                    <p>
                         The httpd OOM template shows pronounced peaks between November
                         and early December, with the largest daily count exceeding
                         1,600 records. SSH authentication failures are distributed
@@ -906,8 +925,8 @@
                         frequencies and do not independently establish the causes of
                         memory pressure or authentication failures.
                     </p>
-<h4>4. Interpretation and Limitations</h4>
-<p>
+                    <h4>4. Interpretation and Limitations</h4>
+                    <p>
                         Message-template analysis provides more detailed information
                         about recurring system events than process-level counts alone.
                         The unparsed records also demonstrate that Linux logs can use
@@ -916,37 +935,38 @@
                         predefined text patterns, and the available logs do not provide
                         enough context to determine the cause or impact of every event.
                     </p>
-</div>
-<!-- RQ2 RESULTS -->
-<!-- [EDIT] RQ2組的這裡要改 -->
-<div class="figure-card">
-<div class="figure-top">
-<span class="figure-no">RQ 02</span>
-<span class="figure-tag">Event Investigation</span>
-</div>
-<h3>Event Concentration and Repetition</h3>
-<h4>SSH Authentication Failures</h4>
-<p>
+                </div>
+                <!-- RQ2 RESULTS -->
+                <!-- [EDIT] RQ2組的這裡要改 -->
+                <div class="figure-card">
+                    <div class="figure-top">
+                        <span class="figure-no">RQ 02</span>
+                        <span class="figure-tag">Event Investigation</span>
+                    </div>
+                    <h3>Event Concentration and Repetition</h3>
+                    <h4>SSH Authentication Failures</h4>
+                    <p>
                         The 3,934 SSH authentication failures are spread over
                         177 different dates and only 507 active minutes
                         (7.76 failures per active minute on average), which
                         indicates repeated failures packed into short bursts.
                     </p>
-<img alt="Hourly distribution of SSH authentication failures" class="result-figure" src="docs/result/RQ2/fig1_ssh_hourly.svg">
-<p class="caption">
+                    <img alt="Hourly distribution of SSH authentication failures" class="result-figure"
+                        src="docs/result/RQ2/fig1_ssh_hourly.svg">
+                    <p class="caption">
                         Figure RQ2-1. Number of SSH authentication failures per
                         hour of day (N = 3,934 records).
                     </p>
-<p>
-<strong>Short-interval repetition.</strong>
+                    <p>
+                        <strong>Short-interval repetition.</strong>
                         Of 3,933 consecutive failure pairs, 3,424 (87.06%) are
                         separated by 10 seconds or less, and 2,121 (53.93%)
                         occur within the same second. This pattern is more
                         consistent with automated repeated attempts than with
                         manual password entry.
                     </p>
-<p>
-<strong>Time-of-day and date concentration.</strong>
+                    <p>
+                        <strong>Time-of-day and date concentration.</strong>
                         Failures peak at 14:00 (289 records, 7.35%); the
                         10:00–16:00 range holds 1,577 records (40.09%) and the
                         04:00–07:00 range holds 884 (22.47%). The lowest
@@ -956,82 +976,82 @@
                         recurring across the period rather than dominated by one
                         day.
                     </p>
-<div class="table-wrap">
-<table class="dataset-table">
-<thead>
-<tr>
-<th>Rank</th>
-<th>Minute</th>
-<th>SSH Failures</th>
-<th>Share of All SSH Failures</th>
-<th>In anomaly_windows.csv</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>08-29 07:23</td>
-<td>50</td>
-<td>1.27%</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>2</td>
-<td>07-10 16:02</td>
-<td>46</td>
-<td>1.17%</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>3</td>
-<td>10-15 15:50</td>
-<td>40</td>
-<td>1.02%</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>4</td>
-<td>09-25 14:06</td>
-<td>31</td>
-<td>0.79%</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>5</td>
-<td>08-29 07:22</td>
-<td>30</td>
-<td>0.76%</td>
-<td>Yes</td>
-</tr>
-</tbody>
-</table>
-</div>
-<p class="caption">
+                    <div class="table-wrap">
+                        <table class="dataset-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Minute</th>
+                                    <th>SSH Failures</th>
+                                    <th>Share of All SSH Failures</th>
+                                    <th>In anomaly_windows.csv</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>08-29 07:23</td>
+                                    <td>50</td>
+                                    <td>1.27%</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>07-10 16:02</td>
+                                    <td>46</td>
+                                    <td>1.17%</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>10-15 15:50</td>
+                                    <td>40</td>
+                                    <td>1.02%</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>09-25 14:06</td>
+                                    <td>31</td>
+                                    <td>0.79%</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>08-29 07:22</td>
+                                    <td>30</td>
+                                    <td>0.76%</td>
+                                    <td>Yes</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="caption">
                         Table RQ2-1. The five densest one-minute windows of SSH
                         authentication failures.
                     </p>
-<p>
+                    <p>
                         13 of the 14 candidate windows in
                         <code>anomaly_windows.csv</code> are SSH failure bursts
                         (373 records, 9.48% of all SSH failures). The remaining
                         window (06-30 20:53) is an
                         <em>Other Error/Failure</em> window.
                     </p>
-<p><strong>Representative raw log (window 02-05 18:17, lines 24459–24464):</strong></p>
-<pre><code>Feb 05 18:17:26 sshd(pam_unix): authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.154.xxx.xxx  user=root
+                    <p><strong>Representative raw log (window 02-05 18:17, lines 24459–24464):</strong></p>
+                    <pre><code>Feb 05 18:17:26 sshd(pam_unix): authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=211.154.xxx.xxx  user=root
 Feb 05 18:17:26 sshd(pam_unix): authentication failure; ... rhost=211.154.xxx.xxx  user=root
 Feb 05 18:17:27 sshd(pam_unix): authentication failure; ... rhost=211.154.xxx.xxx  user=root
 Feb 05 18:17:36 sshd(pam_unix): authentication failure; ... rhost=211.154.xxx.xxx  user=root
 Feb 05 18:17:36 sshd(pam_unix): authentication failure; ... rhost=211.154.xxx.xxx  user=root
 Feb 05 18:17:36 sshd(pam_unix): authentication failure; ... rhost=211.154.xxx.xxx  user=root</code></pre>
-<p>
+                    <p>
                         The same remote host repeatedly fails to authenticate as
                         <code>root</code>: six failures within ten seconds, three
                         of them in the same second.
                     </p>
-<h4>OOM Events and Concentration Comparison</h4>
-<p>
-<strong>Concentration over days.</strong>
+                    <h4>OOM Events and Concentration Comparison</h4>
+                    <p>
+                        <strong>Concentration over days.</strong>
                         All 10,404 OOM Killer records (40.72% of parsed
                         records) fall within 24 dates between 11-15 and 12-09;
                         no OOM record appears on any other date. 11-21 alone has
@@ -1039,104 +1059,106 @@ Feb 05 18:17:36 sshd(pam_unix): authentication failure; ... rhost=211.154.xxx.xx
                         (11-21, 12-04, 12-03, 11-20, 12-05) contain 5,536
                         records (53.21%).
                     </p>
-<p>
-<strong>Repetition.</strong>
+                    <p>
+                        <strong>Repetition.</strong>
                         Of 10,403 consecutive OOM pairs, 8,389 (80.64%) are
                         within 60 seconds and 5,613 (53.96%) within 10 seconds,
                         so OOM kills recur continuously over hours rather than
                         appearing as isolated events. The densest minute
                         (11-21 12:40) contains only 11 records.
                     </p>
-<img alt="Processes terminated by the Linux OOM Killer" class="result-figure" src="docs/result/RQ2/fig2_oom_processes.svg">
-<p class="caption">
+                    <img alt="Processes terminated by the Linux OOM Killer" class="result-figure"
+                        src="docs/result/RQ2/fig2_oom_processes.svg">
+                    <p class="caption">
                         Figure RQ2-2. Processes terminated by the OOM Killer
                         (10,404 events, 20 distinct process names).
                     </p>
-<p>
-<strong>Affected processes.</strong>
-<code>httpd</code> accounts for 8,903 kills (85.57%),
+                    <p>
+                        <strong>Affected processes.</strong>
+                        <code>httpd</code> accounts for 8,903 kills (85.57%),
                         followed by <code>python</code> (1,153; 11.08%),
                         <code>sendmail</code> (230; 2.21%), <code>mrtg</code>
                         (50; 0.48%) and <code>mysqld</code> (25; 0.24%). These
                         five processes make up 99.58% of all OOM kills.
                     </p>
-<p><strong>Representative raw log (Dec 05 11:05–11:06, lines 20175–20181):</strong></p>
-<pre><code>Dec 05 11:05:41 kernel: Out of Memory: Killed process 5603 (httpd).
+                    <p><strong>Representative raw log (Dec 05 11:05–11:06, lines 20175–20181):</strong></p>
+                    <pre><code>Dec 05 11:05:41 kernel: Out of Memory: Killed process 5603 (httpd).
 Dec 05 11:05:52 kernel: Out of Memory: Killed process 5601 (python).
 Dec 05 11:06:03 kernel: Out of Memory: Killed process 5604 (httpd).
 Dec 05 11:06:08 kernel: Out of Memory: Killed process 5082 (sendmail).
 Dec 05 11:06:14 kernel: Out of Memory: Killed process 5204 (sendmail).
 Dec 05 11:06:19 kernel: Out of Memory: Killed process 5321 (sendmail).
 Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
-<p>
+                    <p>
                         Within 43 seconds the kernel terminates four different
                         services, one every 5–11 seconds, which shows that
                         memory pressure affected several daemons at once.
                     </p>
-<h4>SSH vs. OOM: Temporal Concentration</h4>
-<div class="table-wrap">
-<table class="dataset-table">
-<thead>
-<tr>
-<th>Metric</th>
-<th>SSH Authentication Failure</th>
-<th>OOM Killer</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Total events</td>
-<td>3,934</td>
-<td>10,404</td>
-</tr>
-<tr>
-<td>Active days</td>
-<td>177</td>
-<td>24</td>
-</tr>
-<tr>
-<td>Active minutes</td>
-<td>507</td>
-<td>3,276</td>
-</tr>
-<tr>
-<td>Mean events per active minute</td>
-<td>7.76</td>
-<td>3.18</td>
-</tr>
-<tr>
-<td>Peak minute</td>
-<td>50 (08-29 07:23)</td>
-<td>11 (11-21 12:40)</td>
-</tr>
-<tr>
-<td>Top 5 minutes (cumulative share)</td>
-<td>197 (5.01%)</td>
-<td>51 (0.49%)</td>
-</tr>
-<tr>
-<td>Top 10 minutes (cumulative share)</td>
-<td>313 (7.96%)</td>
-<td>101 (0.97%)</td>
-</tr>
-<tr>
-<td>Inside the 14 candidate windows</td>
-<td>373 (9.48%)</td>
-<td>0 (0.00%)</td>
-</tr>
-</tbody>
-</table>
-</div>
-<p class="caption">
+                    <h4>SSH vs. OOM: Temporal Concentration</h4>
+                    <div class="table-wrap">
+                        <table class="dataset-table">
+                            <thead>
+                                <tr>
+                                    <th>Metric</th>
+                                    <th>SSH Authentication Failure</th>
+                                    <th>OOM Killer</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Total events</td>
+                                    <td>3,934</td>
+                                    <td>10,404</td>
+                                </tr>
+                                <tr>
+                                    <td>Active days</td>
+                                    <td>177</td>
+                                    <td>24</td>
+                                </tr>
+                                <tr>
+                                    <td>Active minutes</td>
+                                    <td>507</td>
+                                    <td>3,276</td>
+                                </tr>
+                                <tr>
+                                    <td>Mean events per active minute</td>
+                                    <td>7.76</td>
+                                    <td>3.18</td>
+                                </tr>
+                                <tr>
+                                    <td>Peak minute</td>
+                                    <td>50 (08-29 07:23)</td>
+                                    <td>11 (11-21 12:40)</td>
+                                </tr>
+                                <tr>
+                                    <td>Top 5 minutes (cumulative share)</td>
+                                    <td>197 (5.01%)</td>
+                                    <td>51 (0.49%)</td>
+                                </tr>
+                                <tr>
+                                    <td>Top 10 minutes (cumulative share)</td>
+                                    <td>313 (7.96%)</td>
+                                    <td>101 (0.97%)</td>
+                                </tr>
+                                <tr>
+                                    <td>Inside the 14 candidate windows</td>
+                                    <td>373 (9.48%)</td>
+                                    <td>0 (0.00%)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="caption">
                         Table RQ2-2. Concentration metrics of SSH authentication
                         failures and OOM events.
                     </p>
-<img alt="Temporal concentration comparison of SSH failures and OOM events" class="result-figure" src="docs/result/RQ2/fig3_ssh_vs_oom_concentration.svg">
-<p class="caption">
+                    <img alt="Temporal concentration comparison of SSH failures and OOM events" class="result-figure"
+                        src="docs/result/RQ2/fig3_ssh_vs_oom_concentration.svg">
+                    <p class="caption">
                         Figure RQ2-3. Share of events in the peak minutes and in
                         the candidate anomaly windows (%).
                     </p>
-<p>
+                    <p>
                         The two event types show opposite temporal shapes. SSH
                         failures are <strong>micro-scale bursts</strong>: they
                         are spread over many days, but a few minutes carry up to
@@ -1147,114 +1169,115 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                         Consequently, the 20-events-per-minute threshold
                         captures SSH bursts but detects none of the OOM events.
                     </p>
-<p class="caption">
+                    <p class="caption">
                         Note: counts are log records, not distinct incidents or
                         attackers, and the logs alone cannot confirm a
                         successful intrusion or the root cause of the memory
                         exhaustion.
                     </p>
-</img></img></img></div>
-<!-- [EDIT] RQ2組改到這裡 -->
-<!-- RQ3 RESULTS -->
-<div class="figure-card">
-<div class="figure-top">
-<span class="figure-no">RQ 03</span>
-<span class="figure-tag">Detection Comparison</span>
-</div>
-<h3>Comparison of Detection Methods</h3>
-<p>
+                    </img></img></img>
+                </div>
+                <!-- [EDIT] RQ2組改到這裡 -->
+                <!-- RQ3 RESULTS -->
+                <div class="figure-card">
+                    <div class="figure-top">
+                        <span class="figure-no">RQ 03</span>
+                        <span class="figure-tag">Detection Comparison</span>
+                    </div>
+                    <h3>Comparison of Detection Methods</h3>
+                    <p>
                         This analysis compares three detection approaches
                         to investigate their differences in identifying
                         potential abnormal events in Linux system logs.
                     </p>
-<!-- ========================================= -->
-<!-- RQ3-1 KEYWORD-BASED DETECTION             -->
-<!-- ========================================= -->
-<h4>3-1. Keyword-based Detection</h4>
-<p>
+                    <!-- ========================================= -->
+                    <!-- RQ3-1 KEYWORD-BASED DETECTION             -->
+                    <!-- ========================================= -->
+                    <h4>3-1. Keyword-based Detection</h4>
+                    <p>
                         Three error-related keywords, <code>error</code>,
                         <code>failed</code>, and <code>failure</code>,
                         were used to search 25,549 parsed log records.
                         Their detection counts, overlapping records,
                         and unique findings were compared.
                     </p>
-<div class="table-wrap">
-<table class="dataset-table">
-<thead>
-<tr>
-<th>Keyword</th>
-<th>Records</th>
-<th>Percentage</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>error</code></td>
-<td>21</td>
-<td>0.0822%</td>
-</tr>
-<tr>
-<td><code>failed</code></td>
-<td>116</td>
-<td>0.4540%</td>
-</tr>
-<tr>
-<td><code>failure</code></td>
-<td>4,032</td>
-<td>15.7814%</td>
-</tr>
-<tr>
-<td><strong>At least one keyword</strong></td>
-<td><strong>4,161</strong></td>
-<td><strong>16.29%</strong></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p class="caption">
+                    <div class="table-wrap">
+                        <table class="dataset-table">
+                            <thead>
+                                <tr>
+                                    <th>Keyword</th>
+                                    <th>Records</th>
+                                    <th>Percentage</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>error</code></td>
+                                    <td>21</td>
+                                    <td>0.0822%</td>
+                                </tr>
+                                <tr>
+                                    <td><code>failed</code></td>
+                                    <td>116</td>
+                                    <td>0.4540%</td>
+                                </tr>
+                                <tr>
+                                    <td><code>failure</code></td>
+                                    <td>4,032</td>
+                                    <td>15.7814%</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>At least one keyword</strong></td>
+                                    <td><strong>4,161</strong></td>
+                                    <td><strong>16.29%</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="caption">
                         Table 1. Detection counts of the three error-related keywords.
                     </p>
-<div class="table-wrap">
-<table class="dataset-table">
-<thead>
-<tr>
-<th>Matching Combination</th>
-<th>Records</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Only <code>error</code></td>
-<td>21</td>
-</tr>
-<tr>
-<td>Only <code>failed</code></td>
-<td>108</td>
-</tr>
-<tr>
-<td>Only <code>failure</code></td>
-<td>4,024</td>
-</tr>
-<tr>
-<td><code>failed</code> + <code>failure</code></td>
-<td>8</td>
-</tr>
-<tr>
-<td>Other combinations</td>
-<td>0</td>
-</tr>
-<tr>
-<td><strong>Total</strong></td>
-<td><strong>4,161</strong></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p class="caption">
+                    <div class="table-wrap">
+                        <table class="dataset-table">
+                            <thead>
+                                <tr>
+                                    <th>Matching Combination</th>
+                                    <th>Records</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Only <code>error</code></td>
+                                    <td>21</td>
+                                </tr>
+                                <tr>
+                                    <td>Only <code>failed</code></td>
+                                    <td>108</td>
+                                </tr>
+                                <tr>
+                                    <td>Only <code>failure</code></td>
+                                    <td>4,024</td>
+                                </tr>
+                                <tr>
+                                    <td><code>failed</code> + <code>failure</code></td>
+                                    <td>8</td>
+                                </tr>
+                                <tr>
+                                    <td>Other combinations</td>
+                                    <td>0</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Total</strong></td>
+                                    <td><strong>4,161</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="caption">
                         Table 2. Overlapping and unique detection results among keywords.
                     </p>
-<p>
-<code>failure</code> identifies the most records,
+                    <p>
+                        <code>failure</code> identifies the most records,
                         mainly from SSH/PAM authentication failures.
                         <code>failed</code> covers different authentication,
                         service, and kernel-related issues. Although
@@ -1262,58 +1285,59 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                         unusual <code>rpc.statd</code> messages worth further
                         investigation.
                     </p>
-<p>
+                    <p>
                         These results show that different keywords provide
                         different detection ranges. Keyword matches are useful
                         for preliminary screening, but do not necessarily
                         indicate confirmed system abnormalities.
                     </p>
-<!-- ========================================= -->
-<!-- RQ3-2 OS-SEMANTIC RULE-BASED DETECTION    -->
-<!-- ========================================= -->
-<h4>3-2. OS-Semantic Rule-based Detection</h4>
-<p>
+                    <!-- ========================================= -->
+                    <!-- RQ3-2 OS-SEMANTIC RULE-BASED DETECTION    -->
+                    <!-- ========================================= -->
+                    <h4>3-2. OS-Semantic Rule-based Detection</h4>
+                    <p>
                         This analysis applies operating system knowledge
                         to identify specific events that may not be fully
                         detected by keyword-based searches. Three event
                         types are examined: OOM Killer, SSH/PAM authentication
                         failures, and rpc.statd special logs.
                     </p>
-<!-- Semantic rule detection counts -->
-<div class="table-wrap">
-<table class="dataset-table">
-<thead>
-<tr>
-<th>Event Type</th>
-<th>Detected Records</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>OOM Killer</td>
-<td>10,404</td>
-</tr>
-<tr>
-<td>SSH/PAM Authentication Failure</td>
-<td>3,934</td>
-</tr>
-<tr>
-<td>rpc.statd Special Logs</td>
-<td>20</td>
-</tr>
-</tbody>
-</table>
-</div>
-<p class="caption">
+                    <!-- Semantic rule detection counts -->
+                    <div class="table-wrap">
+                        <table class="dataset-table">
+                            <thead>
+                                <tr>
+                                    <th>Event Type</th>
+                                    <th>Detected Records</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>OOM Killer</td>
+                                    <td>10,404</td>
+                                </tr>
+                                <tr>
+                                    <td>SSH/PAM Authentication Failure</td>
+                                    <td>3,934</td>
+                                </tr>
+                                <tr>
+                                    <td>rpc.statd Special Logs</td>
+                                    <td>20</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="caption">
                         Table 3. Number of records detected by each OS-semantic rule.
                     </p>
-<!-- Keyword and semantic detection comparison -->
-<img alt="Comparison between keyword detection and OS-semantic rules" class="result-figure" src="docs/result/RQ3/output/figure2_keyword_comparison.png">
-<p class="caption">
+                    <!-- Keyword and semantic detection comparison -->
+                    <img alt="Comparison between keyword detection and OS-semantic rules" class="result-figure"
+                        src="docs/result/RQ3/output/figure2_keyword_comparison.png">
+                    <p class="caption">
                         Figure 1. Comparison of keyword detection results
                         and OS-semantic rule-based detection.
                     </p>
-<p>
+                    <p>
                         The comparison shows that all 10,404 OOM Killer records
                         were missed by the three keywords. For SSH/PAM
                         authentication failures, 3,923 records were detected
@@ -1321,10 +1345,10 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                         All 20 rpc.statd special logs also matched the keyword
                         <code>error</code>.
                     </p>
-<!-- Representative findings -->
-<h4>Representative Findings</h4>
-<p>
-<strong>OOM Killer:</strong>
+                    <!-- Representative findings -->
+                    <h4>Representative Findings</h4>
+                    <p>
+                        <strong>OOM Killer:</strong>
                         A total of 10,404 records contain
                         <code>Out of Memory: Killed process</code>.
                         None of these records matched <code>error</code>,
@@ -1332,8 +1356,8 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                         This demonstrates that important memory-related
                         system events may not contain conventional error keywords.
                     </p>
-<p>
-<strong>SSH/PAM Authentication Failure:</strong>
+                    <p>
+                        <strong>SSH/PAM Authentication Failure:</strong>
                         Among 3,934 detected records, 11 were missed by
                         keyword-based detection because their messages used
                         the plural form <code>failures</code> instead of
@@ -1341,8 +1365,8 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                         identify these records based on their process and
                         authentication-related message content.
                     </p>
-<p>
-<strong>rpc.statd Special Logs:</strong>
+                    <p>
+                        <strong>rpc.statd Special Logs:</strong>
                         The 20 records contain unusual format strings,
                         including <code>%8x</code>, <code>%62716x</code>,
                         <code>%hn</code>, and <code>%51859x</code>,
@@ -1353,18 +1377,18 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                         attack-related patterns. However, the logs alone
                         cannot confirm a successful attack or system compromise.
                     </p>
-<p>
+                    <p>
                         Overall, OS-semantic rule-based detection can identify
                         important system events that keyword searches may miss,
                         while also providing more specific interpretations
                         of unusual log messages.
                     </p>
-<!-- [EDIT] RQ3-2 的補充觀察或研究限制可放在這裡 -->
-<!-- ========================================= -->
-<!-- RQ3-3 TEMPORAL DENSITY-BASED DETECTION   -->
-<!-- ========================================= -->
-<h4>3-3. Temporal Density-based Detection</h4>
-<p>
+                    <!-- [EDIT] RQ3-2 的補充觀察或研究限制可放在這裡 -->
+                    <!-- ========================================= -->
+                    <!-- RQ3-3 TEMPORAL DENSITY-BASED DETECTION   -->
+                    <!-- ========================================= -->
+                    <h4>3-3. Temporal Density-based Detection</h4>
+                    <p>
                         This analysis examines the temporal distribution of
                         Linux system logs across 25,549 parsed records to
                         identify high-density burst windows. Using a baseline
@@ -1376,52 +1400,53 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                         this method highlights periods of concentrated system
                         activity for further inspection.
                     </p>
-<!-- Top 3 burst windows table -->
-<div class="table-wrap">
-<table class="dataset-table">
-<thead>
-<tr>
-<th>Rank</th>
-<th>Time Window</th>
-<th>Total Logs</th>
-<th>Peak / Min</th>
-<th>Pattern</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Top 1</td>
-<td><code>2006-01-26 12:22:00 ~ 2006-01-26 12:24:00</code></td>
-<td>612</td>
-<td>514</td>
-<td>Mixed Events</td>
-</tr>
-<tr>
-<td>Top 2</td>
-<td><code>2005-12-06 12:20:00 ~ 2005-12-06 12:25:00</code></td>
-<td>369</td>
-<td>150</td>
-<td>Mixed Events</td>
-</tr>
-<tr>
-<td>Top 3</td>
-<td><code>2005-10-25 10:06:00 ~ 2005-10-25 10:11:00</code></td>
-<td>365</td>
-<td>185</td>
-<td>Mixed Events</td>
-</tr>
-</tbody>
-</table>
-</div>
-<p class="caption">
+                    <!-- Top 3 burst windows table -->
+                    <div class="table-wrap">
+                        <table class="dataset-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Time Window</th>
+                                    <th>Total Logs</th>
+                                    <th>Peak / Min</th>
+                                    <th>Pattern</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Top 1</td>
+                                    <td><code>2006-01-26 12:22:00 ~ 2006-01-26 12:24:00</code></td>
+                                    <td>612</td>
+                                    <td>514</td>
+                                    <td>Mixed Events</td>
+                                </tr>
+                                <tr>
+                                    <td>Top 2</td>
+                                    <td><code>2005-12-06 12:20:00 ~ 2005-12-06 12:25:00</code></td>
+                                    <td>369</td>
+                                    <td>150</td>
+                                    <td>Mixed Events</td>
+                                </tr>
+                                <tr>
+                                    <td>Top 3</td>
+                                    <td><code>2005-10-25 10:06:00 ~ 2005-10-25 10:11:00</code></td>
+                                    <td>365</td>
+                                    <td>185</td>
+                                    <td>Mixed Events</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="caption">
                         Table 4. Top 3 high-density burst windows detected under the baseline setting (1min window,
                         threshold ≥ 20 logs/min).
                     </p>
-<img alt="Comparison of Top 3 high-density burst windows" class="result-figure" src="docs/result/RQ3/rq3-3_chart1_top3_burst_windows.png">
-<p class="caption">
+                    <img alt="Comparison of Top 3 high-density burst windows" class="result-figure"
+                        src="docs/result/RQ3/rq3-3_chart1_top3_burst_windows.png">
+                    <p class="caption">
                         Figure 2. Comparison of Top 3 high-density burst windows by total logs and peak rate.
                     </p>
-<p>
+                    <p>
                         Under the baseline setting, 224 candidate windows were
                         identified, covering 9,125 log records. All Top 3 burst
                         windows exhibit a mixed-event pattern rather than being
@@ -1430,70 +1455,72 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                         <code>udev</code> alongside <code>gpm</code> and
                         <code>squid</code> activity.
                     </p>
-<img alt="Top event types across the Top 3 burst windows" class="result-figure" src="docs/result/RQ3/rq3-3_chart2_top3_event_types.png">
-<p class="caption">
+                    <img alt="Top event types across the Top 3 burst windows" class="result-figure"
+                        src="docs/result/RQ3/rq3-3_chart2_top3_event_types.png">
+                    <p class="caption">
                         Figure 3. Combined top event types within the Top 3 high-density burst windows.
                     </p>
-<!-- Sensitivity analysis table -->
-<div class="table-wrap">
-<table class="dataset-table">
-<thead>
-<tr>
-<th>Time Window</th>
-<th>Density Threshold</th>
-<th>Candidate Windows</th>
-<th>Detected Logs</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>1min</code></td>
-<td>10</td>
-<td>472</td>
-<td>12,494</td>
-</tr>
-<tr>
-<td><code>1min</code></td>
-<td>20</td>
-<td>224</td>
-<td>9,125</td>
-</tr>
-<tr>
-<td><code>1min</code></td>
-<td>30</td>
-<td>49</td>
-<td>5,004</td>
-</tr>
-<tr>
-<td><code>1min</code></td>
-<td>50</td>
-<td>23</td>
-<td>3,703</td>
-</tr>
-<tr>
-<td><code>5min</code></td>
-<td>50</td>
-<td>27</td>
-<td>4,880</td>
-</tr>
-<tr>
-<td><code>5min</code></td>
-<td>100</td>
-<td>13</td>
-<td>3,652</td>
-</tr>
-</tbody>
-</table>
-</div>
-<p class="caption">
+                    <!-- Sensitivity analysis table -->
+                    <div class="table-wrap">
+                        <table class="dataset-table">
+                            <thead>
+                                <tr>
+                                    <th>Time Window</th>
+                                    <th>Density Threshold</th>
+                                    <th>Candidate Windows</th>
+                                    <th>Detected Logs</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>1min</code></td>
+                                    <td>10</td>
+                                    <td>472</td>
+                                    <td>12,494</td>
+                                </tr>
+                                <tr>
+                                    <td><code>1min</code></td>
+                                    <td>20</td>
+                                    <td>224</td>
+                                    <td>9,125</td>
+                                </tr>
+                                <tr>
+                                    <td><code>1min</code></td>
+                                    <td>30</td>
+                                    <td>49</td>
+                                    <td>5,004</td>
+                                </tr>
+                                <tr>
+                                    <td><code>1min</code></td>
+                                    <td>50</td>
+                                    <td>23</td>
+                                    <td>3,703</td>
+                                </tr>
+                                <tr>
+                                    <td><code>5min</code></td>
+                                    <td>50</td>
+                                    <td>27</td>
+                                    <td>4,880</td>
+                                </tr>
+                                <tr>
+                                    <td><code>5min</code></td>
+                                    <td>100</td>
+                                    <td>13</td>
+                                    <td>3,652</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="caption">
                         Table 5. Sensitivity comparison across different time windows and density thresholds.
                     </p>
-<img alt="Sensitivity analysis of window size and density threshold" class="result-figure" src="docs/result/RQ3/rq3-3_chart3_sensitivity_analysis.png"/>
-<p class="caption">
+                    <img alt="Sensitivity analysis of window size and density threshold" class="result-figure"
+                        src="docs/result/RQ3/rq3-3_chart3_sensitivity_analysis.png" />
+                    <p class="caption">
                         Figure 4. Sensitivity analysis comparing candidate windows and detected log counts across window
                         sizes and thresholds.
                     </p>
-<p>
+                    <p>
                         Increasing the <code>1min</code> threshold from 20 to 30
                         sharply reduces candidate windows from 224 to 49,
                         indicating substantial moderate clustering between 20
@@ -1501,10 +1528,10 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                         smooths short single-minute spikes and retains intervals
                         with more sustained activity.
                     </p>
-<!-- Representative findings -->
-<h4>Representative Findings</h4>
-<p>
-<strong>High-Frequency Routine Device and Kernel Logs (Potential False Positives / Missed by
+                    <!-- Representative findings -->
+                    <h4>Representative Findings</h4>
+                    <p>
+                        <strong>High-Frequency Routine Device and Kernel Logs (Potential False Positives / Missed by
                             Keywords):</strong>
                         Within the Top 3 burst windows, several repeated messages
                         appear benign on their own without explicit error
@@ -1519,23 +1546,24 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                         While individual entries look routine, their rapid
                         co-occurrence drives up local event density.
                     </p>
-<!-- [EDIT] 放入每分鐘事件分布、不同門檻比較及候選時間區段分析 -->
-<!-- ========================================= -->
-<!-- OVERALL COMPARISON                        -->
-<!-- ========================================= -->
-<h4>Overall Comparison</h4>
-<!-- [EDIT] 三種偵測方法的整合比較圖 -->
-<img alt="Exclusive Detection Regions of Three Detection Methods" class="result-figure" src="docs/result/RQ3/output/integration_figure2_overlap_regions.png"/>
-<p class="caption">
+                    <!-- [EDIT] 放入每分鐘事件分布、不同門檻比較及候選時間區段分析 -->
+                    <!-- ========================================= -->
+                    <!-- OVERALL COMPARISON                        -->
+                    <!-- ========================================= -->
+                    <h4>Overall Comparison</h4>
+                    <!-- [EDIT] 三種偵測方法的整合比較圖 -->
+                    <img alt="Exclusive Detection Regions of Three Detection Methods" class="result-figure"
+                        src="docs/result/RQ3/output/integration_figure2_overlap_regions.png" />
+                    <p class="caption">
                         Figure 5. Exclusive detection regions and overlaps
                         among the three detection methods.
                     </p>
-<!-- [EDIT] 整合三種偵測方法的結果、互補性與限制 -->
-<p>
+                    <!-- [EDIT] 整合三種偵測方法的結果、互補性與限制 -->
+                    <p>
                         The three detection methods identified 4,161,
                         14,358, and 9,125 log records, respectively.
                         Based on record-level matching, they collectively
-                        covered 22,362 unique records, representing 87.50%
+                        covered 22,362 unique records, representing 87.53%
                         of the 25,549 parsed log records. A total of 1,068
                         records were detected by all three methods.
 
@@ -1557,24 +1585,24 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                         and detected records should not be treated as
                         confirmed system failures or attacks.
                     </p>
-</img></img></img></div>
-<!-- [FLEXIBLE] 可複製 figure-card 增加更多分析成果 -->
-<!-- [OPTIONAL] 若某個研究問題有多項成果，可自行增加內容 -->
-</section>
-<!-- ========================================= -->
-<!-- 05 DISCUSSION                             -->
-<!-- [EDIT] 綜合討論與研究限制                    -->
-<!-- 共同編輯               -->
-<!-- ========================================= -->
-<section class="report-section" id="discussion">
-<div class="section-kicker">05 / DISCUSSION</div>
-<h2>Discussion</h2>
-<div class="insight">
-<span>FINDINGS</span>
-<div>
-<h3>Overall Findings</h3>
-<h4>1. Relationship Between System Activity and Candidate Events</h4>
-<p>
+                </div>
+                <!-- [FLEXIBLE] 可複製 figure-card 增加更多分析成果 -->
+                <!-- [OPTIONAL] 若某個研究問題有多項成果，可自行增加內容 -->
+            </section>
+            <!-- ========================================= -->
+            <!-- 05 DISCUSSION                             -->
+            <!-- [EDIT] 綜合討論與研究限制                    -->
+            <!-- 共同編輯               -->
+            <!-- ========================================= -->
+            <section class="report-section" id="discussion">
+                <div class="section-kicker">05 / DISCUSSION</div>
+                <h2>Discussion</h2>
+                <div class="insight">
+                    <span>FINDINGS</span>
+                    <div>
+                        <h3>Overall Findings</h3>
+                        <h4>1. Relationship Between System Activity and Candidate Events</h4>
+                        <p>
                             The results of RQ1 and RQ2 reveal a strong relationship
                             between overall system activity and specific event patterns.
                             RQ1 identifies a concentrated high-activity period from
@@ -1586,7 +1614,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             memory-related process termination is a major contributor
                             to the increase in kernel log activity.
                         </p>
-<p>
+                        <p>
                             Message-template analysis further supports this finding:
                             the most frequent template records the termination of
                             httpd by the OOM Killer, appearing 8,903 times.
@@ -1598,8 +1626,8 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             These findings demonstrate that event concentration
                             depends strongly on the time scale of analysis.
                         </p>
-<!-- Member 2 RQ1 discussion addition; existing discussion retained -->
-<p>
+                        <!-- Member 2 RQ1 discussion addition; existing discussion retained -->
+                        <p>
                             Further message-template analysis identifies three
                             prominent patterns: OOM - httpd (8,903 records), SSH
                             Authentication Failure (1,597 records), and OOM - python
@@ -1612,7 +1640,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             process-level results by distinguishing recurring message
                             types within the same system component.
                         </p>
-<p>
+                        <p>
                             The unparsed-log investigation also identifies 18 records
                             that do not follow the standard log format. Thirteen are
                             Repeated Message Summary records (72.22%), and five are
@@ -1621,8 +1649,15 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             information in a different structure and should be
                             preserved for separate classification.
                         </p>
-<p>Template frequency should therefore be interpreted as a measure of recurring recorded message patterns rather than a direct measure of incident severity or the number of independent incidents. The dominance of the httpd OOM template shows that this message pattern is repeatedly recorded, while the different daily distributions of SSH authentication failures and python OOM messages show why frequency alone is not enough to describe system behavior. Reading the template counts together with their daily trends and the separately classified unparsed records provides a more balanced interpretation of the dataset.</p><h4>2. Complementarity of Detection Methods</h4>
-<p>
+                        <p>Template frequency should therefore be interpreted as a measure of recurring recorded message
+                            patterns rather than a direct measure of incident severity or the number of independent
+                            incidents. The dominance of the httpd OOM template shows that this message pattern is
+                            repeatedly recorded, while the different daily distributions of SSH authentication failures
+                            and python OOM messages show why frequency alone is not enough to describe system behavior.
+                            Reading the template counts together with their daily trends and the separately classified
+                            unparsed records provides a more balanced interpretation of the dataset.</p>
+                        <h4>2. Complementarity of Detection Methods</h4>
+                        <p>
                             RQ3 demonstrates that keyword-based detection,
                             OS-semantic rule-based detection, and temporal
                             density-based detection identify different aspects
@@ -1631,7 +1666,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             and temporal density-based detection identifies
                             9,117 records.
                         </p>
-<p>
+                        <p>
                             The selected keywords fail to identify all 10,404
                             OOM Killer records because these messages do not
                             contain the specified keywords. OS-semantic rules
@@ -1640,7 +1675,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             rules remain dependent on predefined conditions
                             and may overlook unfamiliar event types.
                         </p>
-<p>
+                        <p>
                             Temporal density-based detection identifies concentrated
                             activity regardless of specific error keywords.
                             For example, the January 26 activity peak identified
@@ -1649,7 +1684,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             device-management activities associated with system
                             reboot and initialization.
                         </p>
-<p>
+                        <p>
                             The three methods collectively identify 22,354 unique
                             log records, accounting for approximately 87.50%
                             of the dataset. Their complementary results demonstrate
@@ -1658,14 +1693,14 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             However, detection coverage should not be interpreted
                             as detection accuracy.
                         </p>
-</div>
-</div>
-<div class="insight">
-<span>OS INTERPRETATION</span>
-<div>
-<h3>Operating System Interpretation</h3>
-<h4>1. Memory Management and Process Termination</h4>
-<p>
+                    </div>
+                </div>
+                <div class="insight">
+                    <span>OS INTERPRETATION</span>
+                    <div>
+                        <h3>Operating System Interpretation</h3>
+                        <h4>1. Memory Management and Process Termination</h4>
+                        <p>
                             The concentration of OOM Killer records reflects
                             the role of the Linux kernel in memory management
                             and resource protection. When memory allocation
@@ -1678,8 +1713,8 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             leak, increased workload, or another resource-related
                             condition.
                         </p>
-<h4>2. Authentication and Access Control</h4>
-<p>
+                        <h4>2. Authentication and Access Control</h4>
+                        <p>
                             SSH authentication failures reflect the operation
                             of remote-access services and PAM authentication
                             mechanisms. The short intervals between repeated
@@ -1689,8 +1724,8 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             However, repeated authentication failures do not
                             establish that unauthorized access was successful.
                         </p>
-<h4>3. System Reboot and Scheduled Maintenance</h4>
-<p>
+                        <h4>3. System Reboot and Scheduled Maintenance</h4>
+                        <p>
                             High log density is not necessarily associated
                             with abnormal system behavior. The January 26 peak
                             includes reboot-related messages, kernel initialization,
@@ -1700,7 +1735,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             scheduled maintenance and authentication-related
                             background activities.
                         </p>
-<p>
+                        <p>
                             These examples explain why temporal density-based
                             detection can identify routine-looking system
                             activities as candidate abnormal periods.
@@ -1709,14 +1744,14 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             pressure, authentication activity, and routine
                             system operations.
                         </p>
-</div>
-</div>
-<div class="insight">
-<span>LIMITATIONS</span>
-<div>
-<h3>Limitations</h3>
-<h4>1. Dataset Scope and Log Parsing</h4>
-<p>
+                    </div>
+                </div>
+                <div class="insight">
+                    <span>LIMITATIONS</span>
+                    <div>
+                        <h3>Limitations</h3>
+                        <h4>1. Dataset Scope and Log Parsing</h4>
+                        <p>
                             The dataset represents a single Linux host and
                             contains 25,549 successfully parsed log records.
                             Another 18 records could not be parsed.
@@ -1726,8 +1761,8 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             also merge distinct events or separate semantically
                             similar messages, affecting frequency statistics.
                         </p>
-<h4>2. Timestamp and Resource Measurement Limitations</h4>
-<p>
+                        <h4>2. Timestamp and Resource Measurement Limitations</h4>
+                        <p>
                             The original timestamps do not contain explicit
                             year information and provide only second-level
                             time precision. Records sharing the same timestamp
@@ -1737,8 +1772,8 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             memory consumption, network traffic, or process
                             execution time.
                         </p>
-<h4>3. Detection Rules and Time-window Sensitivity</h4>
-<p>
+                        <h4>3. Detection Rules and Time-window Sensitivity</h4>
+                        <p>
                             Detection results depend on keyword selection,
                             semantic rules, time-window length, and density
                             thresholds. The 14 candidate failure-event windows
@@ -1746,7 +1781,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             the 224 overall log-density candidate windows
                             identified in RQ3.
                         </p>
-<p>
+                        <p>
                             In RQ2, none of the OOM Killer records fall within
                             the 14 candidate failure-event windows, despite
                             their high overall frequency. This illustrates
@@ -1755,8 +1790,8 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             log-density detection may identify routine
                             system initialization as a high-density period.
                         </p>
-<h4>4. Absence of Ground-truth Anomaly Labels</h4>
-<p>
+                        <h4>4. Absence of Ground-truth Anomaly Labels</h4>
+                        <p>
                             The dataset does not provide complete ground-truth
                             anomaly labels. Therefore, the accuracy, precision,
                             and recall of the three detection methods cannot
@@ -1764,7 +1799,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             recorded messages rather than necessarily distinct
                             incidents.
                         </p>
-<p>
+                        <p>
                             The results support conclusions about activity
                             distribution, recurring event patterns, temporal
                             concentration, and the complementary coverage
@@ -1775,28 +1810,28 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             of the operating system. Further system measurements
                             and manual investigation are required.
                         </p>
-</div>
-</div>
-</section>
-<!-- ========================================= -->
-<!-- 06 WHAT WE LEARNED                        -->
-<!-- [EDIT] 專題學習心得   -->
-<!-- 共同編輯               -->
-<!-- ========================================= -->
-<section class="report-section" id="learning">
-<div class="section-kicker">06 / LESSONS</div>
-<h2>What We Learned</h2>
-<p>
+                    </div>
+                </div>
+            </section>
+            <!-- ========================================= -->
+            <!-- 06 WHAT WE LEARNED                        -->
+            <!-- [EDIT] 專題學習心得   -->
+            <!-- 共同編輯               -->
+            <!-- ========================================= -->
+            <section class="report-section" id="learning">
+                <div class="section-kicker">06 / LESSONS</div>
+                <h2>What We Learned</h2>
+                <p>
                     This project provides an opportunity to understand
                     real-world operating system logs and investigate
                     system behavior through data analysis.
                 </p>
-<!-- [EDIT] 可新增專題過程中的技術學習與收穫 -->
-<div class="learning-grid">
-<div>
-<b>01</b>
-<h3>Data Processing</h3>
-<p>
+                <!-- [EDIT] 可新增專題過程中的技術學習與收穫 -->
+                <div class="learning-grid">
+                    <div>
+                        <b>01</b>
+                        <h3>Data Processing</h3>
+                        <p>
                             Raw Linux system logs are semi-structured and contain noise, missing year fields, and
                             occasional encoding anomalies (such as invalid UTF-8 bytes). We learned how to design
                             regular expressions to parse raw text into structured schemas and normalize recurring
@@ -1804,58 +1839,58 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             lines for inspection.
 
                         </p>
-</div>
-<div>
-<b>02</b>
-<h3>System Analysis</h3>
-<p>
+                    </div>
+                    <div>
+                        <b>02</b>
+                        <h3>System Analysis</h3>
+                        <p>
                             System log activity is heavily driven by core components such as the kernel, sshd, and ftpd,
                             exhibiting distinct daily and hourly patterns. By combining temporal analysis with process
                             composition, we learned to distinguish routine scheduled maintenance (such as 04:00
                             logrotate tasks) from isolated events like system reboots.
 
                         </p>
-</div>
-<div>
-<b>03</b>
-<h3>Anomaly Investigation</h3>
-<p>
+                    </div>
+                    <div>
+                        <b>03</b>
+                        <h3>Anomaly Investigation</h3>
+                        <p>
                             Effective anomaly detection requires combining temporal analysis and OS context rather than
                             relying solely on keyword counts.
 
                         </p>
-</div>
-<div>
-<b>04</b>
-<h3>Reproducibility</h3>
-<p>
+                    </div>
+                    <div>
+                        <b>04</b>
+                        <h3>Reproducibility</h3>
+                        <p>
                             Modular Python scripts, standardized intermediate files, and clear documentation allow
                             independent verification and reliable team collaboration.
 
                         </p>
-</div>
-</div>
-</section>
-<!-- ========================================= -->
-<!-- 07 CONCLUSION                             -->
-<!-- 三個研究問題各自整理研究結論                  -->
-<!-- 各組各別編輯               -->
-<!-- ========================================= -->
-<section class="report-section" id="conclusion">
-<div class="section-kicker">07 / CONCLUSION</div>
-<h2>Conclusion</h2>
-<p>
+                    </div>
+                </div>
+            </section>
+            <!-- ========================================= -->
+            <!-- 07 CONCLUSION                             -->
+            <!-- 三個研究問題各自整理研究結論                  -->
+            <!-- 各組各別編輯               -->
+            <!-- ========================================= -->
+            <section class="report-section" id="conclusion">
+                <div class="section-kicker">07 / CONCLUSION</div>
+                <h2>Conclusion</h2>
+                <p>
                     This section summarizes the major findings
                     of the project and answers the three research questions.
                 </p>
-<!-- RQ1 CONCLUSION -->
-<!-- [EDIT] RQ1組的這裡要改 -->
-<div class="insight">
-<span>RQ 01</span>
-<div>
-<h3>Activity Distribution and Temporal Changes</h3>
-<!-- [EDIT] 根據 RQ1 實際結果撰寫結論 -->
-<p>
+                <!-- RQ1 CONCLUSION -->
+                <!-- [EDIT] RQ1組的這裡要改 -->
+                <div class="insight">
+                    <span>RQ 01</span>
+                    <div>
+                        <h3>Activity Distribution and Temporal Changes</h3>
+                        <!-- [EDIT] 根據 RQ1 實際結果撰寫結論 -->
+                        <p>
                             Among 25,549 parsed Linux log records, the kernel
                             (53.51%), SSH authentication services (19.55%),
                             and FTP services (13.52%) account for approximately
@@ -1872,8 +1907,8 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             Log frequency alone does not establish resource
                             utilization or confirmed system failures.
                         </p>
-<!-- Member 2 RQ1 conclusion addition; Member 1 conclusion retained -->
-<p>
+                        <!-- Member 2 RQ1 conclusion addition; Member 1 conclusion retained -->
+                        <p>
                             Message-template analysis further identifies the httpd
                             OOM message as the most frequent template, appearing
                             8,903 times (34.85% of parsed records). SSH authentication
@@ -1886,17 +1921,17 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             non-standard log records to obtain a more complete view of
                             Linux system behavior.
                         </p>
-</div>
-</div>
-<!-- [EDIT] RQ1組改到這裡 -->
-<!-- RQ2 CONCLUSION -->
-<!-- [EDIT] RQ2組的這裡要改 -->
-<div class="insight">
-<span>RQ 02</span>
-<div>
-<h3>Event Concentration and Repetition</h3>
-<!-- [EDIT] 根據 RQ2 實際結果撰寫結論 -->
-<p>
+                    </div>
+                </div>
+                <!-- [EDIT] RQ1組改到這裡 -->
+                <!-- RQ2 CONCLUSION -->
+                <!-- [EDIT] RQ2組的這裡要改 -->
+                <div class="insight">
+                    <span>RQ 02</span>
+                    <div>
+                        <h3>Event Concentration and Repetition</h3>
+                        <!-- [EDIT] 根據 RQ2 實際結果撰寫結論 -->
+                        <p>
                             SSH authentication failures are short-interval
                             repeated events (87.06% of consecutive failures
                             within 10 seconds; 13 of the 14 candidate windows)
@@ -1909,51 +1944,61 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             Neither result alone confirms an intrusion or a
                             root cause.
                         </p>
-</div>
-</div>
-<!-- [EDIT] RQ2組改到這裡 -->
-<!-- RQ3 CONCLUSION -->
-<div class="insight">
-<span>RQ 03</span>
-<div>
-<h3>Comparison of Detection Methods</h3>
-<h4>1. Keyword Search Alone May Miss Important OS Events</h4>
-<ul>
-    <li>All 10,404 OOM log records matched none of <code>error</code>, <code>failed</code>, or <code>failure</code>.</li>
-    <li>Out of 3,934 SSH/PAM authentication failure records, 11 were missed by keyword search because their messages used the plural form <code>failures</code>.</li>
-    <li>Log analysis cannot rely solely on text keywords; it also requires understanding the actual meaning of operating system events.</li>
-</ul>
+                    </div>
+                </div>
+                <!-- [EDIT] RQ2組改到這裡 -->
+                <!-- RQ3 CONCLUSION -->
+                <div class="insight">
+                    <span>RQ 03</span>
+                    <div>
+                        <h3>Comparison of Detection Methods</h3>
+                        <h4>1. Keyword Search Alone May Miss Important OS Events</h4>
+                        <ul>
+                            <li>All 10,404 OOM log records matched none of <code>error</code>, <code>failed</code>, or
+                                <code>failure</code>.</li>
+                            <li>Out of 3,934 SSH/PAM authentication failure records, 11 were missed by keyword search
+                                because their messages used the plural form <code>failures</code>.</li>
+                            <li>Log analysis cannot rely solely on text keywords; it also requires understanding the
+                                actual meaning of operating system events.</li>
+                        </ul>
 
-<h4>2. OS Semantic Analysis Provides Deeper Interpretation Than Text Search</h4>
-<p style="font-size: 16px; line-height: 1.7;">Analyzing the 20 special <code>rpc.statd</code> records revealed unusual format strings and anomalous byte sequences. These patterns exhibit characteristics associated with a Format String Attack; however, they can only be described as suspicious indicators, as these logs alone cannot prove a successful attack.</p>
+                        <h4>2. OS Semantic Analysis Provides Deeper Interpretation Than Text Search</h4>
+                        <p style="font-size: 16px; line-height: 1.7;">Analyzing the 20 special <code>rpc.statd</code>
+                            records revealed unusual format strings and anomalous byte sequences. These patterns exhibit
+                            characteristics associated with a Format String Attack; however, they can only be described
+                            as suspicious indicators, as these logs alone cannot prove a successful attack.</p>
 
-<h4>3. The Three Detection Approaches Are Complementary</h4>
-<ul>
-    <li><strong>RQ3-1 Keyword-based Detection:</strong> 
-        4,161 detected records — filters logs based on error keywords in the message text.
-    </li>
-    <li><strong>RQ3-2 OS-Semantic Rule-based Detection:</strong> 
-        14,358 detected records — identifies logs based on operating system event semantics such as OOM and SSH/PAM.
-    </li>
-    <li><strong>RQ3-3 Temporal Density-based Detection:</strong> 
-        9,125 detected records — identifies high-activity intervals based on temporal distribution and event density.
-    </li>
-    
-</ul>
-<h4>Combined Results:</h4> 
-<p style="font-size: 16px; line-height: 1.7;">All three methods jointly detected 1,068 records, 
-    while RQ3-2 uniquely detected 10,332 records and RQ3-3 uniquely detected 7,786 records. 
-    The union across all three methods is 22,362 records, accounting for 87.50% of the 25,549 records. 
-    This shows that different methods can identify system logs worthy of investigation from distinct perspectives.
-</p>
-</div>
-</div>
-<!-- 整體研究結論 -->
-<div class="insight">
-<span>OVERALL</span>
-<div>
-<h3>Overall Conclusion</h3>
-<p>
+                        <h4>3. The Three Detection Approaches Are Complementary</h4>
+                        <ul>
+                            <li><strong>RQ3-1 Keyword-based Detection:</strong>
+                                4,161 detected records — filters logs based on error keywords in the message text.
+                            </li>
+                            <li><strong>RQ3-2 OS-Semantic Rule-based Detection:</strong>
+                                14,358 detected records — identifies logs based on operating system event semantics such
+                                as OOM and SSH/PAM.
+                            </li>
+                            <li><strong>RQ3-3 Temporal Density-based Detection:</strong>
+                                9,125 detected records — identifies high-activity intervals based on temporal
+                                distribution and event density.
+                            </li>
+
+                        </ul>
+                        <h4>Combined Results:</h4>
+                        <p style="font-size: 16px; line-height: 1.7;">All three methods jointly detected 1,068 records,
+                            while RQ3-2 uniquely detected 10,332 records and RQ3-3 uniquely detected 7,786 records.
+                            The union across all three methods is 22,362 records, accounting for 87.50% of the 25,549
+                            records.
+                            This shows that different methods can identify system logs worthy of investigation from
+                            distinct perspectives.
+                        </p>
+                    </div>
+                </div>
+                <!-- 整體研究結論 -->
+                <div class="insight">
+                    <span>OVERALL</span>
+                    <div>
+                        <h3>Overall Conclusion</h3>
+                        <p>
                             This project shows that Linux system logs, when parsed
                             into structured records and examined at multiple time
                             scales, reveal clearly distinguishable operating system
@@ -1972,7 +2017,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             Killer events form a sustained episode of 10,404 kills
                             confined to 24 dates.
                         </p>
-<p>
+                        <p>
                             RQ3 demonstrated that the three detection methods capture
                             different subsets of events. Keyword search missed all
                             10,404 OOM records and 11 SSH/PAM failures written in the
@@ -1985,7 +2030,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             three methods together covered 22,354 unique records
                             (87.50%).
                         </p>
-<p>
+                        <p>
                             Taken together, the three research questions show that no
                             single indicator is sufficient for interpreting system
                             logs. The same OOM episode that drives the RQ1
@@ -2001,8 +2046,8 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             temporal patterns at an appropriate scale, and inspection
                             of the original log messages.
                         </p>
-<p>
-<strong>Key Limitations:</strong> The analysis is based
+                        <p>
+                            <strong>Key Limitations:</strong> The analysis is based
                             on a single Linux host with no year information in
                             timestamps and no ground-truth anomaly labels. Log counts
                             represent recorded messages rather than distinct
@@ -2016,27 +2061,27 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             datasets, resource metrics such as CPU and memory usage,
                             and logs from multiple hosts to validate these findings.
                         </p>
-</div>
-</div>
-</section>
-<!-- ========================================= -->
-<!-- 08 REPRODUCIBILITY                        -->
-<!-- [EDIT] 程式碼、執行指令與重現方式             -->
-<!-- 各組各別編輯               -->
-<!-- ========================================= -->
-<section class="report-section" id="reproduce">
-<div class="section-kicker">08 / REPRODUCIBILITY</div>
-<h2>Code and Reproducibility</h2>
-<p>
+                    </div>
+                </div>
+            </section>
+            <!-- ========================================= -->
+            <!-- 08 REPRODUCIBILITY                        -->
+            <!-- [EDIT] 程式碼、執行指令與重現方式             -->
+            <!-- 各組各別編輯               -->
+            <!-- ========================================= -->
+            <section class="report-section" id="reproduce">
+                <div class="section-kicker">08 / REPRODUCIBILITY</div>
+                <h2>Code and Reproducibility</h2>
+                <p>
                     This section provides the source code, dependencies,
                     and instructions for reproducing the analyses
                     conducted for the three research questions.
                 </p>
-<!-- ========================================= -->
-<!-- DATA PREPROCESSING                        -->
-<!-- ========================================= -->
-<h4>Data Preprocessing</h4>
-<p>
+                <!-- ========================================= -->
+                <!-- DATA PREPROCESSING                        -->
+                <!-- ========================================= -->
+                <h4>Data Preprocessing</h4>
+                <p>
                     Process the original Linux system logs and convert
                     raw log entries into structured data.
 
@@ -2045,168 +2090,173 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                     and generates statistical summaries for subsequent
                     research questions.
                 </p>
-<!-- 執行資料前處理 -->
-<pre><code>
+                <!-- 執行資料前處理 -->
+                <pre><code>
 # Run Linux log preprocessing
 ./.venv/bin/python src/analyze_linux.py dataset/Linux.log
 </code></pre>
-<p>
+                <p>
                     The preprocessing program generates structured
                     log records, frequency statistics, anomaly windows,
                     and a summary report.
                 </p>
-<!-- 資料前處理輸出檔案 -->
-<ul>
-<li><code>linux_analysis/summary.txt</code></li>
-<li><code>linux_analysis/parsed_logs.csv</code></li>
-<li><code>linux_analysis/process_frequency.csv</code></li>
-<li><code>linux_analysis/event_frequency.csv</code></li>
-<li><code>linux_analysis/template_frequency.csv</code></li>
-<li><code>linux_analysis/hourly_frequency.csv</code></li>
-<li><code>linux_analysis/daily_frequency.csv</code></li>
-<li><code>linux_analysis/keyword_frequency.csv</code></li>
-<li><code>linux_analysis/anomaly_windows.csv</code></li>
-<li><code>linux_analysis/unparsed_logs.csv</code></li>
-</ul>
-<!-- [EDIT] RQ1 執行方式 -->
-<!-- [EDIT] RQ1組的這裡要改 -->
-<h3>RQ1 – Activity Distribution and Temporal Changes</h3>
-<p>
+                <!-- 資料前處理輸出檔案 -->
+                <ul>
+                    <li><code>linux_analysis/summary.txt</code></li>
+                    <li><code>linux_analysis/parsed_logs.csv</code></li>
+                    <li><code>linux_analysis/process_frequency.csv</code></li>
+                    <li><code>linux_analysis/event_frequency.csv</code></li>
+                    <li><code>linux_analysis/template_frequency.csv</code></li>
+                    <li><code>linux_analysis/hourly_frequency.csv</code></li>
+                    <li><code>linux_analysis/daily_frequency.csv</code></li>
+                    <li><code>linux_analysis/keyword_frequency.csv</code></li>
+                    <li><code>linux_analysis/anomaly_windows.csv</code></li>
+                    <li><code>linux_analysis/unparsed_logs.csv</code></li>
+                </ul>
+                <!-- [EDIT] RQ1 執行方式 -->
+                <!-- [EDIT] RQ1組的這裡要改 -->
+                <h3>RQ1 – Activity Distribution and Temporal Changes</h3>
+                <p>
                     Analyze the distribution of Linux system activities,
                     frequently occurring processes and events, and
                     changes in event patterns over time.
                 </p>
-<h4>RQ1 Member 1 – Linux Process Distribution and Temporal Activity Patterns</h4>
-<p>
+                <h4>RQ1 Member 1 – Linux Process Distribution and Temporal Activity Patterns</h4>
+                <p>
                     The analysis is implemented using Python, Pandas, and Matplotlib.
                     Both notebooks retrieve the required CSV datasets directly from
                     the project repository.
                 </p>
-<h4>Required Python Packages</h4>
-<pre><code>pip install pandas matplotlib</code></pre>
-<h4>Week 2 – Preliminary Analysis</h4>
-<p>
+                <h4>Required Python Packages</h4>
+                <pre><code>pip install pandas matplotlib</code></pre>
+                <h4>Week 2 – Preliminary Analysis</h4>
+                <p>
                     Open the following notebook in Google Colab and select
                     Runtime &gt; Run all to reproduce the process frequency ranking,
                     daily activity trends, and hourly activity distribution.
                 </p>
-<ul>
-<li>
-<a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week2.ipynb" rel="noopener" target="_blank">
+                <ul>
+                    <li>
+                        <a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week2.ipynb"
+                            rel="noopener" target="_blank">
                             Week 2 Analysis Notebook
                         </a>
-</li>
-</ul>
-<p>Required input datasets:</p>
-<ul>
-<li><code>linux_analysis/process_frequency.csv</code></li>
-<li><code>linux_analysis/daily_frequency.csv</code></li>
-<li><code>linux_analysis/hourly_frequency.csv</code></li>
-</ul>
-<p>Corresponding visualization files:</p>
-<ul>
-<li><code>docs/result/RQ1/RQ1_Member1_Week2_Fig1.png</code></li>
-<li><code>docs/result/RQ1/RQ1_Member1_Week2_Fig2.png</code></li>
-<li><code>docs/result/RQ1/RQ1_Member1_Week2_Fig3.png</code></li>
-</ul>
-<h4>Week 3 – Advanced Analysis</h4>
-<p>
+                    </li>
+                </ul>
+                <p>Required input datasets:</p>
+                <ul>
+                    <li><code>linux_analysis/process_frequency.csv</code></li>
+                    <li><code>linux_analysis/daily_frequency.csv</code></li>
+                    <li><code>linux_analysis/hourly_frequency.csv</code></li>
+                </ul>
+                <p>Corresponding visualization files:</p>
+                <ul>
+                    <li><code>docs/result/RQ1/RQ1_Member1_Week2_Fig1.png</code></li>
+                    <li><code>docs/result/RQ1/RQ1_Member1_Week2_Fig2.png</code></li>
+                    <li><code>docs/result/RQ1/RQ1_Member1_Week2_Fig3.png</code></li>
+                </ul>
+                <h4>Week 3 – Advanced Analysis</h4>
+                <p>
                     Open the following notebook in Google Colab and select
                     Runtime &gt; Run all to reproduce the date-group comparisons,
                     hourly process composition, and message-level evidence checks.
                 </p>
-<ul>
-<li>
-<a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week3.ipynb" rel="noopener" target="_blank">
+                <ul>
+                    <li>
+                        <a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ1/RQ1_Member1_Week3.ipynb"
+                            rel="noopener" target="_blank">
                             Week 3 Advanced Analysis Notebook
                         </a>
-</li>
-</ul>
-<p>Required input dataset:</p>
-<ul>
-<li><code>linux_analysis/parsed_logs.csv</code></li>
-</ul>
-<p>Corresponding visualization files:</p>
-<ul>
-<li><code>docs/result/RQ1/RQ1_Member1_Week3_Fig4.png</code></li>
-<li><code>docs/result/RQ1/RQ1_Member1_Week3_Fig5.png</code></li>
-</ul>
-<p>
+                    </li>
+                </ul>
+                <p>Required input dataset:</p>
+                <ul>
+                    <li><code>linux_analysis/parsed_logs.csv</code></li>
+                </ul>
+                <p>Corresponding visualization files:</p>
+                <ul>
+                    <li><code>docs/result/RQ1/RQ1_Member1_Week3_Fig4.png</code></li>
+                    <li><code>docs/result/RQ1/RQ1_Member1_Week3_Fig5.png</code></li>
+                </ul>
+                <p>
                     Successful execution reproduces the statistical results and all
                     five figures. The notebooks also include data consistency checks
                     to verify the analysis results.
                 </p>
-<!-- [EDIT] RQ1組改到這裡 -->
-<!-- [EDIT] RQ2 執行方式 -->
-<!-- [EDIT] RQ2組的這裡要改 -->
-<h3>RQ2 – Event Concentration and Repetition</h3>
-<p>
+                <!-- [EDIT] RQ1組改到這裡 -->
+                <!-- [EDIT] RQ2 執行方式 -->
+                <!-- [EDIT] RQ2組的這裡要改 -->
+                <h3>RQ2 – Event Concentration and Repetition</h3>
+                <p>
                     Investigate potential abnormal events, including
                     SSH authentication failures and OOM events.
                     Examine their occurrence, temporal concentration,
                     and repeated patterns.
                 </p>
-<p>
+                <p>
                     The RQ2 analysis consists of two independent Python scripts that use only the
                     Python standard library, so no additional packages are required. Both scripts
                     read <code>parsed_logs.csv</code> and <code>anomaly_windows.csv</code>
                     generated by the preprocessing step, so the preprocessing program must be
                     executed first. The scripts can be run from the project root directory.
                 </p>
-<h4>RQ2-1 – SSH Authentication Failures</h4>
-<p>
+                <h4>RQ2-1 – SSH Authentication Failures</h4>
+                <p>
                     Extract the 3,934 SSH authentication failure records and count them by date,
                     hour of day, and minute. The analysis measures the time intervals between
                     consecutive failures, identifies the densest one-minute windows, and compares
                     them with the candidate windows in <code>anomaly_windows.csv</code>.
                 </p>
-<pre><code>
+                <pre><code>
 # Run RQ2-1 SSH authentication failure analysis
 ./.venv/bin/python docs/result/RQ2/member3_ssh_analysis.py
 </code></pre>
-<p>The analysis generates the following files in <code>docs/result/RQ2/</code>:</p>
-<ul>
-<li><code>docs/result/RQ2/member3_ssh_results.txt</code></li>
-<li><code>docs/result/RQ2/fig1_ssh_hourly.svg</code></li>
-</ul>
-<h4>RQ2-2 – OOM Events and Concentration Comparison</h4>
-<p>
+                <p>The analysis generates the following files in <code>docs/result/RQ2/</code>:</p>
+                <ul>
+                    <li><code>docs/result/RQ2/member3_ssh_results.txt</code></li>
+                    <li><code>docs/result/RQ2/fig1_ssh_hourly.svg</code></li>
+                </ul>
+                <h4>RQ2-2 – OOM Events and Concentration Comparison</h4>
+                <p>
                     Extract the 10,404 OOM Killer records and analyze their daily distribution,
                     repetition intervals, and terminated processes. The script also recalculates
                     the SSH concentration metrics and compares the temporal concentration of
                     SSH authentication failures and OOM events.
                 </p>
-<pre><code>
+                <pre><code>
 # Run RQ2-2 OOM event analysis and SSH vs. OOM comparison
 ./.venv/bin/python docs/result/RQ2/member4_oom_analysis.py
 </code></pre>
-<p>The analysis generates the following files in <code>docs/result/RQ2/</code>:</p>
-<ul>
-<li><code>docs/result/RQ2/member4_oom_results.txt</code></li>
-<li><code>docs/result/RQ2/fig2_oom_processes.svg</code></li>
-<li><code>docs/result/RQ2/fig3_ssh_vs_oom_concentration.svg</code></li>
-</ul>
-<p>Required input datasets:</p>
-<ul>
-<li><code>linux_analysis/parsed_logs.csv</code></li>
-<li><code>linux_analysis/anomaly_windows.csv</code></li>
-</ul>
-<p>Analysis reports and consolidated results:</p>
-<ul>
-<li><a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ2/member3_ssh.md">SSH
+                <p>The analysis generates the following files in <code>docs/result/RQ2/</code>:</p>
+                <ul>
+                    <li><code>docs/result/RQ2/member4_oom_results.txt</code></li>
+                    <li><code>docs/result/RQ2/fig2_oom_processes.svg</code></li>
+                    <li><code>docs/result/RQ2/fig3_ssh_vs_oom_concentration.svg</code></li>
+                </ul>
+                <p>Required input datasets:</p>
+                <ul>
+                    <li><code>linux_analysis/parsed_logs.csv</code></li>
+                    <li><code>linux_analysis/anomaly_windows.csv</code></li>
+                </ul>
+                <p>Analysis reports and consolidated results:</p>
+                <ul>
+                    <li><a
+                            href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ2/member3_ssh.md">SSH
                             Authentication Failure Report</a></li>
-<li><a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ2/member4_oom.md">OOM
+                    <li><a
+                            href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ2/member4_oom.md">OOM
                             Event Report</a></li>
-<li><a href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ2/rq2_results.txt">Consolidated
+                    <li><a
+                            href="https://github.com/yiqiaolin/OS-Final-Project/blob/main/docs/result/RQ2/rq2_results.txt">Consolidated
                             RQ2 Results (rq2_results.txt)</a></li>
-</ul>
-<!-- [EDIT] RQ2組改到這裡 -->
-<!-- [EDIT] RQ3 執行方式 -->
-<!-- ========================================= -->
-<!-- RQ3 CODE AND REPRODUCIBILITY              -->
-<!-- ========================================= -->
-<h3>RQ3 – Comparison of Detection Methods</h3>
-<p>
+                </ul>
+                <!-- [EDIT] RQ2組改到這裡 -->
+                <!-- [EDIT] RQ3 執行方式 -->
+                <!-- ========================================= -->
+                <!-- RQ3 CODE AND REPRODUCIBILITY              -->
+                <!-- ========================================= -->
+                <h3>RQ3 – Comparison of Detection Methods</h3>
+                <p>
                     This section provides the source code and execution
                     instructions for the three detection methods and
                     their integrated comparison.
@@ -2215,11 +2265,11 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                     OS-semantic rule-based detection, and temporal
                     density-based detection.
                 </p>
-<!-- ========================================= -->
-<!-- RQ3-1 KEYWORD-BASED DETECTION              -->
-<!-- ========================================= -->
-<h4>RQ3-1 – Keyword-based Detection</h4>
-<p>
+                <!-- ========================================= -->
+                <!-- RQ3-1 KEYWORD-BASED DETECTION              -->
+                <!-- ========================================= -->
+                <h4>RQ3-1 – Keyword-based Detection</h4>
+                <p>
                     Perform keyword-based detection on parsed Linux
                     system logs. Search for the keywords
                     <code>error</code>, <code>failed</code>, and
@@ -2229,32 +2279,32 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                     The analysis compares keyword frequencies,
                     overlapping records, and unique detection results.
                 </p>
-<!-- 執行關鍵字偵測 -->
-<pre><code>
+                <!-- 執行關鍵字偵測 -->
+                <pre><code>
 # Run RQ3-1 keyword detection
 ./.venv/bin/python docs/result/RQ3/RQ3_1_keyword_detection.py
 </code></pre>
-<!-- 產生 RQ3-1 視覺化圖表 -->
-<pre><code>
+                <!-- 產生 RQ3-1 視覺化圖表 -->
+                <pre><code>
 # Generate RQ3-1 visualization charts
 ./.venv/bin/python docs/result/RQ3/RQ3_1_visualization.py
 </code></pre>
-<p>
+                <p>
                     The analysis generates keyword detection records
                     and visualization results, including keyword
                     frequency and overlap comparisons.
                 </p>
-<!-- RQ3-1 輸出檔案 -->
-<ul>
-<li><code>docs/result/RQ3/output/keyword_matches.csv</code></li>
-<li><code>docs/result/RQ3/output/figure1_keyword_frequency.png</code></li>
-<li><code>docs/result/RQ3/output/figure2_keyword_overlap.png</code></li>
-</ul>
-<!-- ========================================= -->
-<!-- RQ3-2 OS-SEMANTIC RULE-BASED DETECTION     -->
-<!-- ========================================= -->
-<h4>RQ3-2 – OS-Semantic Rule-based Detection</h4>
-<p>
+                <!-- RQ3-1 輸出檔案 -->
+                <ul>
+                    <li><code>docs/result/RQ3/output/keyword_matches.csv</code></li>
+                    <li><code>docs/result/RQ3/output/figure1_keyword_frequency.png</code></li>
+                    <li><code>docs/result/RQ3/output/figure2_keyword_overlap.png</code></li>
+                </ul>
+                <!-- ========================================= -->
+                <!-- RQ3-2 OS-SEMANTIC RULE-BASED DETECTION     -->
+                <!-- ========================================= -->
+                <h4>RQ3-2 – OS-Semantic Rule-based Detection</h4>
+                <p>
                     Apply operating-system semantic rules to identify
                     potential abnormal events, including OOM Killer,
                     SSH/PAM authentication failures, and rpc.statd
@@ -2264,32 +2314,32 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                     keyword-based results to identify events that
                     keyword searching may have missed.
                 </p>
-<!-- 執行 OS 語意規則偵測 -->
-<pre><code>
+                <!-- 執行 OS 語意規則偵測 -->
+                <pre><code>
 # Run RQ3-2 semantic detection
 ./.venv/bin/python docs/result/RQ3/RQ3_2_semantic_detection.py
 </code></pre>
-<!-- 產生 RQ3-2 視覺化圖表 -->
-<pre><code>
+                <!-- 產生 RQ3-2 視覺化圖表 -->
+                <pre><code>
 # Generate RQ3-2 visualization charts
 ./.venv/bin/python docs/result/RQ3/RQ3_2_visualization.py
 </code></pre>
-<p>
+                <p>
                     The analysis generates semantic detection statistics
                     and visualizations comparing OS-semantic rules
                     with keyword-based detection.
                 </p>
-<!-- RQ3-2 輸出檔案 -->
-<ul>
-<li><code>docs/result/RQ3/output/semantic_detection_summary.csv</code></li>
-<li><code>docs/result/RQ3/output/figure1_semantic_detection.png</code></li>
-<li><code>docs/result/RQ3/output/figure2_keyword_comparison.png</code></li>
-</ul>
-<!-- ========================================= -->
-<!-- RQ3-3 TEMPORAL DENSITY-BASED DETECTION     -->
-<!-- ========================================= -->
-<h4>RQ3-3 – Temporal Density-based Detection</h4>
-<p>
+                <!-- RQ3-2 輸出檔案 -->
+                <ul>
+                    <li><code>docs/result/RQ3/output/semantic_detection_summary.csv</code></li>
+                    <li><code>docs/result/RQ3/output/figure1_semantic_detection.png</code></li>
+                    <li><code>docs/result/RQ3/output/figure2_keyword_comparison.png</code></li>
+                </ul>
+                <!-- ========================================= -->
+                <!-- RQ3-3 TEMPORAL DENSITY-BASED DETECTION     -->
+                <!-- ========================================= -->
+                <h4>RQ3-3 – Temporal Density-based Detection</h4>
+                <p>
                     Analyze the temporal distribution of Linux system
                     logs by grouping records into time windows and
                     identifying high-density periods.
@@ -2301,52 +2351,52 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                     detection results to different time windows
                     and density thresholds.
                 </p>
-<!-- 執行時間密度偵測 -->
-<pre><code>
+                <!-- 執行時間密度偵測 -->
+                <pre><code>
 # Run RQ3-3 temporal density detection
 ./.venv/bin/python docs/result/RQ3/rq3_3_temporal_density.py
 </code></pre>
-<!-- 分析前三大突發時間區段 -->
-<pre><code>
+                <!-- 分析前三大突發時間區段 -->
+                <pre><code>
 # Analyze the top three burst windows
 ./.venv/bin/python "docs/result/RQ3/rq3-3_top3_analysis(all).py"
 </code></pre>
-<!-- 分析前三大突發區段的事件 -->
-<pre><code>
+                <!-- 分析前三大突發區段的事件 -->
+                <pre><code>
 # Analyze top events in burst windows
 ./.venv/bin/python "docs/result/RQ3/rq3-3_run_top3_events(top10).py"
 </code></pre>
-<p>
+                <p>
                     The analysis generates candidate burst windows,
                     temporal density results, event composition
                     statistics, and sensitivity analysis charts.
                 </p>
-<!-- RQ3-3 輸出檔案 -->
-<h5>Temporal Density Detection</h5>
-<ul>
-<li><code>docs/result/RQ3/output/rq3_3_temporal_burst_results.csv</code></li>
-<li><code>docs/result/RQ3/output/rq3_3_candidate_windows.csv</code></li>
-<li><code>docs/result/RQ3/output/rq3_3_sensitivity_analysis.csv</code></li>
-<li><code>docs/result/RQ3/output/rq3_3_events_per_minute.png</code></li>
-</ul>
-<h5>Top 3 Burst Window Analysis</h5>
-<ul>
-<li><code>docs/result/RQ3/output/top3_windows.csv</code></li>
-<li><code>docs/result/RQ3/output/top3_overall_events.csv</code></li>
-<li><code>docs/result/RQ3/output/top3_repeated_messages.csv</code></li>
-<li><code>docs/result/RQ3/output/top3_windows_detail.csv</code></li>
-</ul>
-<h5>Visualization Charts</h5>
-<ul>
-<li><code>docs/result/RQ3/rq3-3_chart1_top3_burst_windows.png</code></li>
-<li><code>docs/result/RQ3/rq3-3_chart2_top3_event_types.png</code></li>
-<li><code>docs/result/RQ3/rq3-3_chart3_sensitivity_analysis.png</code></li>
-</ul>
-<!-- ========================================= -->
-<!-- RQ3-4 INTEGRATION AND COMPARISON           -->
-<!-- ========================================= -->
-<h4>RQ3-4 – Integration and Comparison of Detection Methods</h4>
-<p>
+                <!-- RQ3-3 輸出檔案 -->
+                <h5>Temporal Density Detection</h5>
+                <ul>
+                    <li><code>docs/result/RQ3/output/rq3_3_temporal_burst_results.csv</code></li>
+                    <li><code>docs/result/RQ3/output/rq3_3_candidate_windows.csv</code></li>
+                    <li><code>docs/result/RQ3/output/rq3_3_sensitivity_analysis.csv</code></li>
+                    <li><code>docs/result/RQ3/output/rq3_3_events_per_minute.png</code></li>
+                </ul>
+                <h5>Top 3 Burst Window Analysis</h5>
+                <ul>
+                    <li><code>docs/result/RQ3/output/top3_windows.csv</code></li>
+                    <li><code>docs/result/RQ3/output/top3_overall_events.csv</code></li>
+                    <li><code>docs/result/RQ3/output/top3_repeated_messages.csv</code></li>
+                    <li><code>docs/result/RQ3/output/top3_windows_detail.csv</code></li>
+                </ul>
+                <h5>Visualization Charts</h5>
+                <ul>
+                    <li><code>docs/result/RQ3/rq3-3_chart1_top3_burst_windows.png</code></li>
+                    <li><code>docs/result/RQ3/rq3-3_chart2_top3_event_types.png</code></li>
+                    <li><code>docs/result/RQ3/rq3-3_chart3_sensitivity_analysis.png</code></li>
+                </ul>
+                <!-- ========================================= -->
+                <!-- RQ3-4 INTEGRATION AND COMPARISON           -->
+                <!-- ========================================= -->
+                <h4>RQ3-4 – Integration and Comparison of Detection Methods</h4>
+                <p>
                     Integrate the detection results from RQ3-1,
                     RQ3-2, and RQ3-3 to compare their detection
                     coverage, overlapping records, and unique findings.
@@ -2355,92 +2405,93 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                     to match individual log records across different
                     detection methods.
                 </p>
-<!-- 執行三種偵測方法的整合比較 -->
-<pre><code>
+                <!-- 執行三種偵測方法的整合比較 -->
+                <pre><code>
 # Run RQ3 integration and comparison
 ./.venv/bin/python docs/result/RQ3/RQ3_Integration.py
 </code></pre>
-<p>
+                <p>
                     The integration program generates summary statistics,
                     overlap comparisons, exclusive detection regions,
                     and detailed detection records.
                 </p>
-<!-- RQ3-4 輸出檔案 -->
-<ul>
-<li><code>docs/result/RQ3/output/integration_method_summary.csv</code></li>
-<li><code>docs/result/RQ3/output/integration_overlap_summary.csv</code></li>
-<li><code>docs/result/RQ3/output/integration_venn_regions.csv</code></li>
-<li><code>docs/result/RQ3/output/integration_detection_details.csv</code></li>
-<li><code>docs/result/RQ3/output/integration_figure1_method_comparison.png</code></li>
-<li><code>docs/result/RQ3/output/integration_figure2_overlap_regions.png</code></li>
-</ul>
-<p>
+                <!-- RQ3-4 輸出檔案 -->
+                <ul>
+                    <li><code>docs/result/RQ3/output/integration_method_summary.csv</code></li>
+                    <li><code>docs/result/RQ3/output/integration_overlap_summary.csv</code></li>
+                    <li><code>docs/result/RQ3/output/integration_venn_regions.csv</code></li>
+                    <li><code>docs/result/RQ3/output/integration_detection_details.csv</code></li>
+                    <li><code>docs/result/RQ3/output/integration_figure1_method_comparison.png</code></li>
+                    <li><code>docs/result/RQ3/output/integration_figure2_overlap_regions.png</code></li>
+                </ul>
+                <p>
                     The integration analysis requires the output
                     files from all three detection methods to be
                     available before execution.
                 </p>
-<!-- GitHub Repository -->
-<h3>Source Code</h3>
-<p>
+                <!-- GitHub Repository -->
+                <h3>Source Code</h3>
+                <p>
                     The source code, dataset files, and analysis scripts
                     are available in the project repository.
                 </p>
-<p>
-<a class="pill-link" href="https://github.com/yiqiaolin/OS-Final-Project" target="_blank">
+                <p>
+                    <a class="pill-link" href="https://github.com/yiqiaolin/OS-Final-Project" target="_blank">
                         Project Repository ↗
                     </a>
-</p>
-<!-- [FLEXIBLE] 可補充 Python 版本、套件版本及資料來源 -->
-<!-- [FLEXIBLE] 可增加實際執行結果、輸出檔案及補充說明 -->
-</section>
-<!-- ========================================= -->
-<!-- 09 REFERENCES AND TEAM CONTRIBUTIONS      -->
-<!-- [EDIT] 參考資料與七位組員分工                  -->
-<!-- 共同編輯               -->
-<!-- ========================================= -->
-<section class="report-section" id="references">
-<div class="section-kicker">09 / REFERENCES</div>
-<h2>References and Team Contributions</h2>
-<h3>References</h3>
-<!-- [EDIT] 新增實際使用的資料來源、文件與研究 -->
-<ol class="refs">
-<li><a href="https://github.com/logpai/loghub" target="_blank">Loghub</a> — Public collection of
+                </p>
+                <!-- [FLEXIBLE] 可補充 Python 版本、套件版本及資料來源 -->
+                <!-- [FLEXIBLE] 可增加實際執行結果、輸出檔案及補充說明 -->
+            </section>
+            <!-- ========================================= -->
+            <!-- 09 REFERENCES AND TEAM CONTRIBUTIONS      -->
+            <!-- [EDIT] 參考資料與七位組員分工                  -->
+            <!-- 共同編輯               -->
+            <!-- ========================================= -->
+            <section class="report-section" id="references">
+                <div class="section-kicker">09 / REFERENCES</div>
+                <h2>References and Team Contributions</h2>
+                <h3>References</h3>
+                <!-- [EDIT] 新增實際使用的資料來源、文件與研究 -->
+                <ol class="refs">
+                    <li><a href="https://github.com/logpai/loghub" target="_blank">Loghub</a> — Public collection of
                         system logs.</li>
-<li><a href="https://pandas.pydata.org/docs/" target="_blank">Pandas Documentation</a> — Data
+                    <li><a href="https://pandas.pydata.org/docs/" target="_blank">Pandas Documentation</a> — Data
                         processing and analysis.</li>
-<li><a href="https://matplotlib.org/stable/" target="_blank">Matplotlib Documentation</a> — Data
+                    <li><a href="https://matplotlib.org/stable/" target="_blank">Matplotlib Documentation</a> — Data
                         visualization.</li>
-<li><a href="https://kernel.org" target="_blank">Linux Kernel Documentation: OOM Handling</a> —
+                    <li><a href="https://kernel.org" target="_blank">Linux Kernel Documentation: OOM Handling</a> —
                         Kernel memory management and OOM Killer mechanism.</li>
-</ol>
-<!-- [EDIT] 填入七位組員的實際姓名與工作內容 -->
-<div class="aside-card">
-<h3>Team Contributions</h3>
-<p>
+                </ol>
+                <!-- [EDIT] 填入七位組員的實際姓名與工作內容 -->
+                <div class="aside-card">
+                    <h3>Team Contributions</h3>
+                    <p>
                         Describe each member's contribution to the project,
                         including data preparation, programming, analysis,
                         interpretation, and documentation.
                     </p>
-<!-- [EDIT] 可依照實際分工增加或刪除成員 -->
-<ul>
-<li>姜羽芯(1140352) — Discussion (RQ1–RQ3), RQ1 (Linux Process and Temporal Activity Analysis)</li>
-<li>蕭歆嬡(1140340) — Discussion (RQ1), RQ1 (Log Template and Unparsed Log Analysis)</li>
-<li>謝睿涵(1140451) — Overall Conclusion, RQ2(SSH) </li>
-<li>王鳳儀(1140458) — What we learn, RQ2(OOM) </li>
-<li>林以喬(1140449) — Data preparation, RQ3(3-1, 3-2, 3-4)</li>
-<li>賴宥蓁(1140358) — Overview, RQ3(3-3, 3-4)</li>
-</ul>
-</div>
-</section>
-<!-- ========================================= -->
-<!-- FOOTER                                    -->
-<!-- [EDIT] 可修改專題名稱與學期資訊               -->
-<!-- ========================================= -->
-<footer>
-<span>OS Final Project · Linux System Log Analysis</span>
-<span>Operating Systems</span>
-</footer>
-</div>
-</main>
+                    <!-- [EDIT] 可依照實際分工增加或刪除成員 -->
+                    <ul>
+                        <li>姜羽芯(1140352) — Discussion (RQ1–RQ3), RQ1 (Linux Process and Temporal Activity Analysis)</li>
+                        <li>蕭歆嬡(1140340) — Discussion (RQ1), RQ1 (Log Template and Unparsed Log Analysis)</li>
+                        <li>謝睿涵(1140451) — Overall Conclusion, RQ2(SSH) </li>
+                        <li>王鳳儀(1140458) — What we learn, RQ2(OOM) </li>
+                        <li>林以喬(1140449) — Data preparation, RQ3(3-1, 3-2, 3-4)</li>
+                        <li>賴宥蓁(1140358) — Overview, RQ3(3-3, 3-4)</li>
+                    </ul>
+                </div>
+            </section>
+            <!-- ========================================= -->
+            <!-- FOOTER                                    -->
+            <!-- [EDIT] 可修改專題名稱與學期資訊               -->
+            <!-- ========================================= -->
+            <footer>
+                <span>OS Final Project · Linux System Log Analysis</span>
+                <span>Operating Systems</span>
+            </footer>
+        </div>
+    </main>
 </body>
+
 </html>
