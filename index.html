@@ -2206,7 +2206,7 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             Log frequency alone does not establish resource
                             utilization or confirmed system failures.
                         </p>
-
+                        
                         <!-- Member 2 RQ1 conclusion addition; Member 1 conclusion retained -->
                         <p>
                             Message-template analysis further identifies the httpd
@@ -2253,36 +2253,57 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                 <!-- [EDIT] RQ2組改到這裡 -->
 
 
-                <!-- RQ3 CONCLUSION -->
+                                <!-- RQ3 CONCLUSION -->
                 <div class="insight">
                     <span>RQ 03</span>
 
                     <div>
                         <h3>Comparison of Detection Methods</h3>
 
-                        <!-- [EDIT] 根據 RQ3 實際結果撰寫結論 -->
-                        <h4>1. Keyword Search Alone May Miss Important OS Events</h4>
-                        <ul>
-                           <li>All 10,404 OOM log records matched none of <code>error</code>, <code>failed</code>, or <code>failure</code>.</li>
-                           <li>Out of 3,934 SSH/PAM authentication failure records, 11 were missed by keyword search because their messages used the plural form <code>failures</code>.</li>
-                           <li>Log analysis cannot rely solely on text keywords; it also requires understanding the actual meaning of operating system events.</li>
-                        </ul>
-
-                        <h4>2. OS Semantic Analysis Provides Deeper Interpretation Than Text Search</h4>
-                        <p style="font-size: 16px; line-height: 1.7;">Analyzing the 20 special <code>rpc.statd</code> records revealed unusual format strings and anomalous byte sequences. These patterns exhibit characteristics associated with a Format String Attack; however, they can only be described as suspicious indicators, as these logs alone cannot prove a successful attack.</p>
-
-                        <h4>3. The Three Detection Approaches Are Complementary</h4>
-                        <ul>
-                           <li><strong>RQ3-1 Keyword-based Detection:</strong> 4,161 detected records — filters logs based on error keywords in the message text.</li>
-                           <li><strong>RQ3-2 OS-Semantic Rule-based Detection:</strong> 14,358 detected records — identifies logs based on operating system event semantics such as OOM and SSH/PAM.</li>
-                           <li><strong>RQ3-3 Temporal Density-based Detection:</strong> 9,125 detected records — identifies high-activity intervals based on temporal distribution and event density.</li>
-                        </ul>
-                        <h4>Combined Results:</h4>
-                        <p style="font-size: 16px; line-height: 1.7;">All three methods jointly detected 1,068 records, while RQ3-2 uniquely detected 10,332 records and RQ3-3 uniquely detected 7,778 records. The union across all three methods is 22,354 records, accounting for 87.50% of the 25,549 records. This shows that different methods can identify system logs worthy of investigation from distinct perspectives.</p>
+                        <p>
+                            <strong>1. Keyword search alone may miss important OS events.</strong>
+                            All 10,404 OOM log records matched none of <code>error</code>,
+                            <code>failed</code>, or <code>failure</code>. Out of 3,934
+                            SSH/PAM authentication failure records, 11 were missed by
+                            keyword search because their messages used the plural form
+                            <code>failures</code>. Log analysis cannot rely solely on text
+                            keywords; it also requires understanding the actual meaning of
+                            operating system events.
+                        </p>
+                        
+                        <p>
+                            <strong>2. OS semantic analysis provides deeper interpretation than text search.</strong>
+                            Analyzing the 20 special <code>rpc.statd</code> records revealed
+                            unusual format strings and anomalous byte sequences. These
+                            patterns exhibit characteristics associated with a Format String
+                            Attack; however, they can only be described as suspicious
+                            indicators, as these logs alone cannot prove a successful attack.
+                        </p>
+                        
+                        <p>
+                            <strong>3. The three detection approaches are complementary.</strong>
+                            Keyword-based detection (RQ3-1) identified 4,161 records by
+                            filtering logs based on error keywords in the message text.
+                            OS-semantic rule-based detection (RQ3-2) identified 14,358
+                            records based on operating system event semantics such as OOM
+                            and SSH/PAM. Temporal density-based detection (RQ3-3) identified
+                            9,125 records as high-activity intervals based on temporal
+                            distribution and event density.
+                        </p>
+                        
+                        <p>
+                            <strong>Combined results.</strong>
+                            All three methods jointly detected 1,068 records, while RQ3-2
+                            uniquely detected 10,332 records and RQ3-3 uniquely detected
+                            7,778 records. The union across all three methods is 22,354
+                            records, accounting for 87.50% of the 25,549 records. This shows
+                            that different methods can identify system logs worthy of
+                            investigation from distinct perspectives.
+                        </p>
                     </div>
                 </div>
 
-                               <!-- 整體研究結論 -->
+                                               <!-- 整體研究結論 -->
                 <div class="insight">
                     <span>OVERALL</span>
 
@@ -2290,54 +2311,70 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                         <h3>Overall Conclusion</h3>
 
                         <p>
-                            This project shows that Linux system logs, when
-                            parsed into structured records and examined at
-                            multiple time scales, reveal clearly distinguishable
-                            operating system behaviors. RQ1 found that log
-                            activity is dominated by a few components (kernel,
-                            sshd, and ftpd account for 86.58% of records) and
-                            that activity peaks arise from different causes:
-                            memory-related process termination, system reboot,
-                            and scheduled maintenance. RQ2 showed that candidate
-                            abnormal events differ in their temporal shape:
-                            SSH authentication failures form short, repeated
-                            bursts within minutes across 177 dates, whereas OOM
-                            Killer events form a sustained episode confined to
-                            24 dates. RQ3 demonstrated that keyword matching,
-                            OS-semantic rules, and temporal density detection
-                            capture different subsets of events and together
-                            cover 22,354 unique records (87.50%), with each
-                            method contributing findings the others miss.
+                            This project shows that Linux system logs, when parsed
+                            into structured records and examined at multiple time
+                            scales, reveal clearly distinguishable operating system
+                            behaviors. RQ1 found that log activity is dominated by a
+                            few components (kernel, sshd, and ftpd account for 86.58%
+                            of records) and that activity peaks arise from different
+                            causes: memory-related process termination during the
+                            November 20 – December 6 high-activity period, system
+                            reboot on January 26, and scheduled maintenance at 04:00.
+                            Template-level analysis further identified the httpd OOM
+                            message as the most frequent template (8,903 records,
+                            34.85%). RQ2 showed that candidate abnormal events differ
+                            in their temporal shape: SSH authentication failures form
+                            short, repeated bursts (87.06% of consecutive failures
+                            within 10 seconds) spread across 177 dates, whereas OOM
+                            Killer events form a sustained episode of 10,404 kills
+                            confined to 24 dates.
                         </p>
-
+                        
                         <p>
-                            Taken together, the results indicate that no single
-                            indicator is sufficient for interpreting system
-                            logs. Log frequency, error keywords, and event
-                            density each provide only a partial view; the 10,404
-                            OOM records missed by keywords and the routine
-                            reboot activity flagged by density detection both
-                            illustrate this. Meaningful interpretation requires
-                            combining message content, operating system
-                            semantics, temporal patterns, and inspection of the
-                            original log messages.
+                            RQ3 demonstrated that the three detection methods capture
+                            different subsets of events. Keyword search missed all
+                            10,404 OOM records and 11 SSH/PAM failures written in the
+                            plural form <code>failures</code>, while OS-semantic rules
+                            recognized these events and revealed suspicious
+                            format-string patterns in 20 <code>rpc.statd</code>
+                            records. Only 1,068 records were detected by all three
+                            methods; OS-semantic rules uniquely identified 10,332
+                            records and temporal density detection 7,778, and the
+                            three methods together covered 22,354 unique records
+                            (87.50%).
                         </p>
-
+                        
                         <p>
-                            <strong>Key Limitations:</strong> The analysis is
-                            based on a single Linux host with no year
-                            information in timestamps and no ground-truth
-                            anomaly labels. Log counts represent recorded
-                            messages rather than distinct incidents, and the
-                            results depend on parsing rules, keyword choices,
-                            semantic rules, and window or threshold settings.
-                            The findings therefore identify candidate events
-                            and behavioral patterns for further investigation,
-                            but cannot confirm successful attacks, the root
-                            cause of memory exhaustion, or detection accuracy.
-                            Future work could incorporate labeled datasets,
-                            resource metrics such as CPU and memory usage, and
-                            logs from multiple hosts to validate these findings.
+                            Taken together, the three research questions show that no
+                            single indicator is sufficient for interpreting system
+                            logs. The same OOM episode that drives the RQ1
+                            high-activity period was missed entirely by the
+                            20-events-per-minute threshold in RQ2 and by error
+                            keywords in RQ3, and was recognized only through
+                            OS-semantic rules and day-level temporal analysis.
+                            Conversely, density detection flagged the routine
+                            January 26 reboot as a high-density period. Log frequency,
+                            error keywords, and event density each provide only a
+                            partial view; meaningful interpretation requires
+                            combining message content, operating system semantics,
+                            temporal patterns at an appropriate scale, and inspection
+                            of the original log messages.
+                        </p>
+                        
+                        <p>
+                            <strong>Key Limitations:</strong> The analysis is based
+                            on a single Linux host with no year information in
+                            timestamps and no ground-truth anomaly labels. Log counts
+                            represent recorded messages rather than distinct
+                            incidents, and the results depend on parsing rules,
+                            keyword choices, semantic rules, and window or threshold
+                            settings. The findings therefore identify candidate
+                            events and behavioral patterns for further
+                            investigation, but cannot confirm successful attacks,
+                            the root cause of memory exhaustion, or detection
+                            accuracy. Future work could incorporate labeled
+                            datasets, resource metrics such as CPU and memory usage,
+                            and logs from multiple hosts to validate these findings.
                         </p>
                     </div>
                 </div>
