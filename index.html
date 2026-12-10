@@ -1792,36 +1792,24 @@ system failure or security incident occurred.
                         <h3>Comparison of Detection Methods</h3>
 
                         <!-- [EDIT] 根據 RQ3 實際結果撰寫結論 -->
-                        <p>
-                            Across 25,549 parsed Linux log records, keyword
-                            matching (4,161; <code>failure</code>: 4,032,
-                            <code>failed</code>: 116, <code>error</code>: 21),
-                            OS-semantic rules (14,358; including 10,404 OOM
-                            Killer logs missed by the three keywords, 3,934
-                            SSH/PAM authentication failure logs with 11 missed
-                            plural <code>failures</code> cases, and 20
-                            <code>rpc.statd</code> format-string/byte-sequence
-                            logs), and temporal density detection (9,117 across
-                            224 <code>1min</code> windows at &ge; 20 logs/min,
-                            with Top 3 mixed-event bursts containing
-                            routine-looking <code>udev</code> and
-                            <code>kernel</code> entries) jointly cover 22,354
-                            unique records (87.50%, with 1,068 shared and 30,
-                            10,332, and 7,778 exclusive records), demonstrating
-                            complementary coverage across the three approaches.
-                        </p>
+                        <h4>1. Keyword Search Alone May Miss Important OS Events</h4>
+<ul>
+    <li>All 10,404 OOM log records matched none of <code>error</code>, <code>failed</code>, or <code>failure</code>.</li>
+    <li>Out of 3,934 SSH/PAM authentication failure records, 11 were missed by keyword search because their messages used the plural form <code>failures</code>.</li>
+    <li>Log analysis cannot rely solely on text keywords; it also requires understanding the actual meaning of operating system events.</li>
+</ul>
 
-                        <!-- [EDIT] 研究限制 -->
-                        <p>
-                            <strong>Key Limitation:</strong> Because the dataset
-                            lacks complete ground-truth anomaly labels, log
-                            counts do not represent distinct events or actual
-                            attacks, and detections remain sensitive to keyword
-                            selection, predefined rules, and time-window or
-                            density-threshold settings, results serve as
-                            candidates for further inspection rather than
-                            confirmed failures or attacks.
-                        </p>
+<h4>2. OS Semantic Analysis Provides Deeper Interpretation Than Text Search</h4>
+<p style="font-size: 16px; line-height: 1.7;">Analyzing the 20 special <code>rpc.statd</code> records revealed unusual format strings and anomalous byte sequences. These patterns exhibit characteristics associated with a Format String Attack; however, they can only be described as suspicious indicators, as these logs alone cannot prove a successful attack.</p>
+
+<h4>3. The Three Detection Approaches Are Complementary</h4>
+<ul>
+    <li><strong>RQ3-1 Keyword-based Detection:</strong> 4,161 detected records — filters logs based on error keywords in the message text.</li>
+    <li><strong>RQ3-2 OS-Semantic Rule-based Detection:</strong> 14,358 detected records — identifies logs based on operating system event semantics such as OOM and SSH/PAM.</li>
+    <li><strong>RQ3-3 Temporal Density-based Detection:</strong> 9,117 detected records — identifies high-activity intervals based on temporal distribution and event density.</li>
+</ul>
+<h4>Combined Results:</h4>
+<p style="font-size: 16px; line-height: 1.7;">All three methods jointly detected 1,068 records, while RQ3-2 uniquely detected 10,332 records and RQ3-3 uniquely detected 7,778 records. The union across all three methods is 22,354 records, accounting for 87.50% of the 25,549 records. This shows that different methods can identify system logs worthy of investigation from distinct perspectives.</p>
                     </div>
                 </div>
 
