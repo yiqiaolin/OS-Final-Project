@@ -13,13 +13,13 @@
 ### 3. 分析結果
 
 #### 3.1 高密度突發時間區段（Top 3 by `total_logs`）
-在 `1min` 窗口與 `20` 筆/分門檻下共偵測出 224 個候選時間區段（涵蓋 9,117 筆日誌）。依 `total_logs` 排序的前三大高密度時段如下：
+在 `1min` 窗口與 `20` 筆/分門檻下共偵測出 224 個候選時間區段（涵蓋 9,125 筆日誌）。依 `total_logs` 排序的前三大高密度時段如下：
 
 | 排名 | 時間區段 | 總日誌數（`total_logs`） | 單分鐘峰值 | 型態 |
 | :--- | :--- | :---: | :---: | :--- |
-| Top 1 | `2006-01-26 12:22:00 ~ 2006-01-26 12:24:00` | 612 | 513 | 多事件混合 |
+| Top 1 | `2006-01-26 12:22:00 ~ 2006-01-26 12:24:00` | 612 | 514 | 多事件混合 |
 | Top 2 | `2005-12-06 12:20:00 ~ 2005-12-06 12:25:00` | 369 | 150 | 多事件混合 |
-| Top 3 | `2005-10-25 10:06:00 ~ 2005-10-25 10:11:00` | 365 | 184 | 多事件混合 |
+| Top 3 | `2005-10-25 10:06:00 ~ 2005-10-25 10:11:00` | 365 | 185 | 多事件混合 |
 
 ![圖 1 前三大高密度突發時間區段比較](rq3-3_chart1_top3_burst_windows.png)
 
@@ -41,13 +41,21 @@ Top 3 區段中單一精準模板佔比普遍不高（多落在 0.5%～2.3% 之�
 
 | 區段 | Process | 代表性原始 `message` | 區段內出現次數與佔比 |
 | :--- | :--- | :--- | :--- |
+| Top 1 | `udev` | `creating device node '/udev/vcsa1'` | 2 筆（0.3%） |
+| Top 1 | `kernel` | `SELinux: initialized (dev , type tmpfs), uses transition SIDs` | 2 筆（0.3%） |
+| Top 1 | `kernel` | `PCI: Found IRQ 5 for device 0000:01:0c.0` | 2 筆（0.3%） |
+| Top 1 | `kernel` | `3c59x: Donald Becker and others. www.scyld.com/network/vortex.html` | 2 筆（0.3%） |
+| Top 1 | `kernel` | `EXT3-fs: mounted filesystem with ordered data mode.` | 2 筆（0.3%） |
 | Top 2 | `udev` | `creating device node '/udev/vcs1'` | 3 筆（0.8%） |
 | Top 2 | `udev` | `creating device node '/udev/vcsa1'` | 3 筆（0.8%） |
-| Top 2 | `kernel` | `PCI: Found IRQ 5 for device 0000:01:0c.0` | 2 筆（0.5%） |
-| Top 2 | `kernel` | `0000:01:0c.0: 3Com PCI 3c905C Tornado at 0xec80. Vers LK1.1.19` | 2 筆（0.5%） |
-| Top 3 | `udev` | `creating device node '/udev/vcsa3'` | 2 筆（0.5%） |
-| Top 3 | `udev` | `removing device node '/udev/vcsa3'` / `removing device node '/udev/vcsa4'` | 各 2 筆（各 0.5%） |
-| Top 1 | `kernel` | `EXT3-fs: mounted filesystem with ordered data mode.` / `SELinux: initialized (dev , type tmpfs), uses transition SIDs` | 各 2 筆（各 0.3%） |
+| Top 2 | `udev` | `creating device node '/udev/vcs2'` | 2 筆（0.5%） |
+| Top 2 | `kernel` | `3c59x: Donald Becker and others. www.scyld.com/network/vortex.html` | 2 筆（0.5%） |
+| Top 2 | `udev` | `creating device node '/udev/vcsa5'` | 2 筆（0.5%） |
+| Top 3 | `udev` | `removing device node '/udev/vcs5'` | 2 筆（0.5%） |
+| Top 3 | `udev` | `removing device node '/udev/vcs6'` | 2 筆（0.5%） |
+| Top 3 | `udev` | `removing device node '/udev/vcs7'` | 2 筆（0.5%） |
+| Top 3 | `kernel` | `EXT3-fs: mounted filesystem with ordered data mode.` | 2 筆（0.5%） |
+| Top 3 | `gpm` | `imps2: Auto-detected intellimouse PS/2` | 2 筆（0.5%） |
 
 這類裝置節點建立／移除、核心初始化與狀態提示訊息，單看單筆多屬一般系統狀態紀錄，但在高密度區段中與其他核心、稽核或裝置事件交錯湧現，會推升整體事件密度，成為時間密度偵測能夠捕捉的特徵。
 
@@ -55,17 +63,17 @@ Top 3 區段中單一精準模板佔比普遍不高（多落在 0.5%～2.3% 之�
 
 | 時間窗口 | 密度門檻 | 候選時間窗數量 | 偵測日誌總數 |
 | :--- | :---: | :---: | :---: |
-| `1min` | 10 | 472 | 12,486 |
-| `1min` | 20 | 224 | 9,117 |
-| `1min` | 30 | 49 | 4,996 |
-| `1min` | 50 | 23 | 3,695 |
-| `5min` | 50 | 27 | 4,872 |
-| `5min` | 100 | 13 | 3,644 |
+| `1min` | 10 | 472 | 12,494 |
+| `1min` | 20 | 224 | 9,125 |
+| `1min` | 30 | 49 | 5,004 |
+| `1min` | 50 | 23 | 3,703 |
+| `5min` | 50 | 27 | 4,880 |
+| `5min` | 100 | 13 | 3,652 |
 
 ![圖 3 不同時間窗口與密度門檻之偵測敏感度比較](rq3-3_chart3_sensitivity_analysis.png)
 
 調整密度門檻與時間窗口大小會明顯改變偵測結果：
-* 在 `1min` 窗口下，門檻從 10 提高至 20、30、50 時，候選時間窗由 472 個降至 224、49 與 23 個，涵蓋日誌數由 12,486 筆降至 9,117、4,996 與 3,695 筆；其中門檻由 20 升至 30 時區段數大幅下降，顯示資料中存在不少介於 20～29 筆/分的中度聚集。
+* 在 `1min` 窗口下，門檻從 10 提高至 20、30、50 時，候選時間窗由 472 個降至 224、49 與 23 個，涵蓋日誌數由 12,494 筆降至 9,125、5,004 與 3,703 筆；其中門檻由 20 升至 30 時區段數大幅下降，顯示資料中存在不少介於 20～29 筆/分的中度聚集。
 * 將窗口放寬至 `5min` 時，即使維持相同平均速率（如平均 10 筆/分：`1min` 門檻 10 為 472 個區段 vs `5min` 門檻 50 為 27 個區段；平均 20 筆/分：`1min` 門檻 20 為 224 個區段 vs `5min` 門檻 100 為 13 個區段），數量仍顯著縮減，說明較寬窗口會平滑短暫單分鐘尖峰，偏向保留持續性較強或總量較高的區段。
 
 ### 4. 討論
