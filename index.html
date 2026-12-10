@@ -1577,17 +1577,17 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                     <!-- [EDIT] 整合三種偵測方法的結果、互補性與限制 -->
                     <p>
                         The three detection methods identified 4,161,
-                        14,358, and 9,117 log records, respectively.
-                        Based on record-level matching, they collectively
-                        covered 22,354 unique records, representing 87.50%
+14,358, and 9,125 log records, respectively.
+Based on record-level matching, they collectively
+covered 22,362 unique records, representing 87.53%
                         of the 25,549 parsed log records. A total of 1,068
                         records were detected by all three methods.
 
                         In terms of exclusive detection results,
                         OS-semantic rule-based detection identified
-                        10,332 unique records, while temporal density-based
-                        detection identified 7,778 and keyword-based
-                        detection identified 30. These results demonstrate
+10,332 unique records, while temporal density-based
+detection identified 7,786 and keyword-based
+detection identified 30. These results demonstrate
                         that the three approaches provide complementary
                         perspectives by examining log content, OS event
                         characteristics, and temporal patterns.
@@ -2043,10 +2043,10 @@ Dec 05 11:06:24 kernel: Out of Memory: Killed process 5574 (mrtg).</code></pre>
                             recognized these events and revealed suspicious
                             format-string patterns in 20 <code>rpc.statd</code>
                             records. Only 1,068 records were detected by all three
-                            methods; OS-semantic rules uniquely identified 10,332
-                            records and temporal density detection 7,778, and the
-                            three methods together covered 22,354 unique records
-                            (87.50%).
+methods; OS-semantic rules uniquely identified 10,332
+records and temporal density detection 7,786, and the
+three methods together covered 22,362 unique records
+(87.53%).
                         </p>
                         <p>
                             Taken together, the three research questions show that no
