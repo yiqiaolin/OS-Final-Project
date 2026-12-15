@@ -449,7 +449,10 @@ main {
     color: #506269;
     margin: 0
 }
-
+.insight li {
+    font-size: 13px;
+    color: #506269;
+}
 .learning-grid>div {
     padding: 22px;
     background: #f0f6f2;
