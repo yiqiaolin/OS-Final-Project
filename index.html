@@ -1854,7 +1854,7 @@ detection identified 30. These results demonstrate
                     <div>
                         <h3>Activity Distribution and Temporal Changes</h3>
                         <!-- [EDIT] 根據 RQ1 實際結果撰寫結論 -->
-                        <p>
+                        <p style="font-size: 16px; line-height: 1.7;">
                             Among 25,549 parsed Linux log records, the kernel
                             (53.51%), SSH authentication services (19.55%),
                             and FTP services (13.52%) account for approximately
@@ -1872,7 +1872,7 @@ detection identified 30. These results demonstrate
                             utilization or confirmed system failures.
                         </p>
                         <!-- Member 2 RQ1 conclusion addition; Member 1 conclusion retained -->
-                        <p>
+                        <p style="font-size: 16px; line-height: 1.7;">
                             Message-template analysis further identifies the httpd
                             OOM message as the most frequent template, appearing
                             8,903 times (34.85% of parsed records). SSH authentication
@@ -1895,7 +1895,7 @@ detection identified 30. These results demonstrate
                     <div>
                         <h3>Event Concentration and Repetition</h3>
                         <!-- [EDIT] 根據 RQ2 實際結果撰寫結論 -->
-                        <p>
+                        <p style="font-size: 16px; line-height: 1.7;">
                             SSH authentication failures are short-interval
                             repeated events (87.06% of consecutive failures
                             within 10 seconds; 13 of the 14 candidate windows)
@@ -1925,13 +1925,13 @@ detection identified 30. These results demonstrate
                             <li>Log analysis cannot rely solely on text keywords; it also requires understanding the
                                 actual meaning of operating system events.</li>
                         </ul>
-
+            
                         <h4>2. OS Semantic Analysis Provides Deeper Interpretation Than Text Search</h4>
                         <p style="font-size: 16px; line-height: 1.7;">Analyzing the 20 special <code>rpc.statd</code>
                             records revealed unusual format strings and anomalous byte sequences. These patterns exhibit
                             characteristics associated with a Format String Attack; however, they can only be described
                             as suspicious indicators, as these logs alone cannot prove a successful attack.</p>
-
+            
                         <h4>3. The Three Detection Approaches Are Complementary</h4>
                         <ul>
                             <li><strong>RQ3-1 Keyword-based Detection:</strong>
@@ -1945,7 +1945,7 @@ detection identified 30. These results demonstrate
                                 9,125 detected records — identifies high-activity intervals based on temporal
                                 distribution and event density.
                             </li>
-
+            
                         </ul>
                         <h4>Combined Results:</h4>
                         <p style="font-size: 16px; line-height: 1.7;">All three methods jointly detected 1,068 records,
@@ -1962,7 +1962,7 @@ detection identified 30. These results demonstrate
                     <span>OVERALL</span>
                     <div>
                         <h3>Overall Conclusion</h3>
-                        <p>
+                        <p style="font-size: 16px; line-height: 1.7;">
                             This project shows that Linux system logs, when parsed
                             into structured records and examined at multiple time
                             scales, reveal clearly distinguishable operating system
@@ -1981,7 +1981,7 @@ detection identified 30. These results demonstrate
                             Killer events form a sustained episode of 10,404 kills
                             confined to 24 dates.
                         </p>
-                        <p>
+                        <p style="font-size: 16px; line-height: 1.7;">
                             RQ3 demonstrated that the three detection methods capture
                             different subsets of events. Keyword search missed all
                             10,404 OOM records and 11 SSH/PAM failures written in the
@@ -1989,12 +1989,12 @@ detection identified 30. These results demonstrate
                             recognized these events and revealed suspicious
                             format-string patterns in 20 <code>rpc.statd</code>
                             records. Only 1,068 records were detected by all three
-methods; OS-semantic rules uniquely identified 10,332
-records and temporal density detection 7,786, and the
-three methods together covered 22,362 unique records
-(87.53%).
+                            methods; OS-semantic rules uniquely identified 10,332
+                            records and temporal density detection 7,786, and the
+                            three methods together covered 22,362 unique records
+                            (87.53%).
                         </p>
-                        <p>
+                        <p style="font-size: 16px; line-height: 1.7;">
                             Taken together, the three research questions show that no
                             single indicator is sufficient for interpreting system
                             logs. The same OOM episode that drives the RQ1
@@ -2010,7 +2010,7 @@ three methods together covered 22,362 unique records
                             temporal patterns at an appropriate scale, and inspection
                             of the original log messages.
                         </p>
-                        <p>
+                        <p style="font-size: 16px; line-height: 1.7;">
                             <strong>Key Limitations:</strong> The analysis is based
                             on a single Linux host with no year information in
                             timestamps and no ground-truth anomaly labels. Log counts
